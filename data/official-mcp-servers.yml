@@ -703,3 +703,27 @@
     - enterprise-data
   last_checked: 2026-05-20
   notes: Sentry provides an official MCP server plus MCP monitoring for tool executions, resources, prompts, transport usage, latency, and failures.
+
+- name: SeoByAgents MCP
+  organization: SeoByAgents
+  service_scope: global
+  category: official-mcp-server
+  role:
+    - remote-server
+    - seo-research
+    - ai-visibility
+  protocols:
+    - streamable-http
+    - oauth
+  official_links:
+    - https://seobyagents.com/docs
+    - https://github.com/SeoByAgents/seobyagents
+    - https://seobyagents.com/mcp
+    - https://seobyagents.com/pricing
+  evidence_level: A
+  risk_tags:
+    - payment
+    - write-actions
+    - third-party-apps
+  last_checked: 2026-12-15
+  notes: Vendor-hosted keyword, SERP, domain, backlink and AI-visibility research with OAuth or Bearer authentication, per-call prices and account spend limits. Account activation and paid research credits are required. The MIT client and skills connect to a proprietary backend. The general endpoint also exposes project changes, report sharing and paid backlink-purchase actions.
