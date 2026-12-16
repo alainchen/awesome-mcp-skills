@@ -703,3 +703,24 @@
     - enterprise-data
   last_checked: 2026-05-20
   notes: Sentry provides an official MCP server plus MCP monitoring for tool executions, resources, prompts, transport usage, latency, and failures.
+
+- name: NeoMundi Measurement MCP
+  organization: NeoMundi
+  service_scope: global
+  category: official-mcp-server
+  role:
+    - local-server
+    - self-hosted-server
+    - observability
+  protocols:
+    - stdio
+    - streamable-http
+  official_links:
+    - https://github.com/neomundi-io/neomundi-measurement-mcp
+    - https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md
+  evidence_level: A
+  risk_tags:
+    - telemetry
+    - user-content
+  last_checked: 2026-12-16
+  notes: First-party adapter for NeoMundi behavior measurement, distributed as a local stdio plugin or self-hosted over authenticated Streamable HTTP. Measurement requires a NeoMundi API credential.
