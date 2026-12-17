@@ -464,6 +464,8 @@
   mcp_status: not-confirmed
   skill_status: none-found
   evidence_level: X
+  supporting_links:
+    - https://github.com/jd-opensource/jd-aipay-skill
   risk_tags: [cookies-scraping, payment, personal-data]
   last_checked: 2026-12-17
-  notes: No official public MCP servers or Agent Skills confirmed for consumer JD, Taobao, Tmall, 1688, or Cainiao; visible tools are third-party wrappers.
+  notes: Consumer JD, Taobao, Tmall, 1688, and Cainiao have no official MCP servers (only third-party wrappers); JD publishes a narrow B2B payment skill (`jd-opensource/jd-aipay-skill`).

@@ -86,7 +86,8 @@ An **official-first**, evidence-graded index of Model Context Protocol (MCP) ser
 ## Why This Index
 
 - **Official-First Discipline:** Every main-table entry is backed by first-party vendor documentation, repositories, or hosted endpoints with an explicit evidence grade (\`A\`/\`B\`/\`C\`).
-- **Dual-Edition Clarity:** Separates service/API editions (\`global\`, \`mainland-china\`, \`international\`, \`mainland-china / international\`) with verified regional domains rather than conflating company headquarters with API endpoints.
+- **Frontier AI Labs, Neolabs & AI-for-AI Spotlight:** Dedicated coverage of frontier AI labs, 2024–2026 research neolabs, AI-for-AI infrastructure (sandboxes, evals, tracing, inference, AI search), and official 3D/game engines.
+- **Dual-Edition & Regional Clarity:** Separates service/API editions (\`global\`, \`mainland-china\`, \`international\`, \`mainland-china / international\`) with verified domains, plus dedicated China/Japan/Korea coverage.
 - **Anti-Spoof Verification Matrix:** Tracks major Chinese super-apps and explicitly flags community-only/scraping wrappers (\`X\`) so developers and agents do not mistake unofficial cookie-based tools for official MCP servers.
 - **Machine-Readable By Design:** Structured YAML source data compiles deterministically into bilingual READMEs, [\`dist/index.json\`](dist/index.json), and [\`llms.txt\`](llms.txt) for AI agents.
 
@@ -224,7 +225,8 @@ export function renderChinese(datasets) {
 ## 项目特点
 
 - **官方优先与证据分级**：主表所有条目均有第一方官方文档、官方仓库或官方托管端点背书，并标注证据等级（\`A\`/\`B\`/\`C\`）。
-- **国内/海外双版本透明对照**：按服务/API 实际归属标注 \`service_scope\`，并在 \`editions\` 中明确区分中国大陆与海外域名及账号体系。
+- **前沿实验室、Neolabs 与 AI-for-AI 专区**：独立呈现前沿大模型实验室、2024–2026 新锐研究实验室（Neolabs）、AI-for-AI 基础设施（沙箱、评测、追踪、推理、AI 搜索）及官方 3D/游戏引擎生态。
+- **国内/海外双版本与亚太覆盖**：按服务/API 实际归属标注 \`service_scope\`，在 \`editions\` 中明确区分中国大陆与海外域名，并覆盖中日韩一线官方平台。
 - **中国区垂直应用真假官方核查表**：明确区分“已官方支持”“仅官方 Skill/部分官方”与“仅第三方封装（含 Cookie/风控风险）”，防止开发者与 Agent 误信假官方实现。
 - **面向 Agent 的机器可读产物**：结构化 YAML 源数据自动编译为中英双语 README、[\`dist/index.json\`](dist/index.json) 与 [\`llms.txt\`](llms.txt)。
 

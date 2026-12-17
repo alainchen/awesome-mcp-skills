@@ -932,3 +932,964 @@
   evidence_level: B
   last_checked: 2026-12-17
   notes: Official Meituan open-source SKILL.md client skill for Meituan Paotui errands; consumer Waimai/Dianping skills remain community-only.
+
+# ==============================================================================
+# v1.1 Expansion — Frontier Labs, Neolabs & AI-for-AI Skills (ai-lab-skills)
+# ==============================================================================
+
+- id: thinking-machines-skills
+  name: Thinking Machines Lab Tinker Skills
+  organization: Thinking Machines Lab
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, marketplace]
+  official_links:
+    - https://github.com/thinking-machines-lab/tinker-cookbook
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Frontier AI neolab's official Claude Code plugin marketplace and skills (`/tinker:research`, `/tinker:debug`, `/tinker:rollout-ui`) in `tinker-cookbook`.
+
+- id: world-labs-skills
+  name: World Labs Agent Skills
+  organization: World Labs
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.atlas.worldlabs.ai/
+  repo: https://github.com/worldlabsai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Spatial intelligence neolab's official `worldlabsai/skills` repository pairing SKILL.md workflows with the Atlas MCP server.
+
+- id: harmonic-aristotle-skills
+  name: Harmonic Aristotle Agent Skill
+  organization: Harmonic
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [cli-package]
+  official_links:
+    - https://aristotle.harmonic.fun/agent-setup.md
+    - https://pypi.org/project/aristotlelib/
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official agent setup skill and CLI (`aristotlelib`) guiding coding agents through formal Lean 4 verification on Harmonic's Aristotle engine.
+
+- id: parallel-web-skills
+  name: Parallel Web Systems Agent Skills
+  organization: Parallel Web Systems
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions, cli-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.parallel.ai/
+  repo: https://github.com/parallel-web/parallel-agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official AI web-search and deep-research SKILL.md plugins complementing Parallel's hosted Search and Task MCP servers.
+
+- id: huggingface-skills
+  name: Hugging Face Skills
+  organization: Hugging Face
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://huggingface.co/docs/hub/agents-mcp
+  repo: https://github.com/huggingface/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Hugging Face modular TRL, training, evaluation, and Hub workflow skills installable via `hf skills add`.
+
+- id: elevenlabs-skills
+  name: ElevenLabs Agent Skills & Plugin
+  organization: ElevenLabs
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions, cli-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://elevenlabs.io/docs/eleven-api/resources/agent-tooling
+    - https://github.com/elevenlabs/plugin
+  repo: https://github.com/elevenlabs/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official ElevenLabs SKILL.md library and agent plugin for voice synthesis, audio pipelines, and conversational voice agents.
+
+- id: cartesia-skills
+  name: Cartesia Agent Skills
+  organization: Cartesia
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.cartesia.ai/
+  repo: https://github.com/cartesia-ai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Cartesia SKILL.md library for low-latency Sonic voice synthesis and real-time voice-agent integration.
+
+- id: deepgram-skills
+  name: Deepgram Agent Skills
+  organization: Deepgram
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://developers.deepgram.com/
+  repo: https://github.com/deepgram/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Deepgram SKILL.md skills for streaming STT, TTS, and voice-agent API integration.
+
+- id: assemblyai-skills
+  name: AssemblyAI Agent Skill
+  organization: AssemblyAI
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://www.assemblyai.com/docs/
+  repo: https://github.com/AssemblyAI/assemblyai-skill
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official AssemblyAI SKILL.md package for audio transcription, speaker diarization, and speech intelligence workflows.
+
+- id: kling-ai-skills
+  name: Kling AI Agent Skills
+  organization: Kuaishou / Kling AI
+  service_scope: mainland-china / international
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://github.com/klingai-tech/claude-plugin
+    - https://github.com/klingai-tech/claude-plugin-cn
+  repo: https://github.com/klingai-tech/skills
+  editions:
+    - name: Kling AI Mainland China
+      service_scope: mainland-china
+      domains: [klingai.com]
+    - name: Kling AI Global
+      service_scope: international
+      domains: [kling.ai]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Kling AI video/image generation SKILL.md skills and regional Claude plugins for China and Global accounts.
+
+- id: stepfun-skills
+  name: StepFun StepAudio Skills
+  organization: StepFun
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://github.com/stepfun-ai/StepAudio-Skills
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official StepFun SKILL.md package covering TTS, ASR, and Step-Audio-R1 speech model workflows.
+
+- id: modal-skills
+  name: Modal Agent Skills (Modal Dojo)
+  organization: Modal Labs
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://modal.com/docs
+  repo: https://github.com/modal-labs/modal-dojo
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Modal serverless GPU and Sandbox skills distributed via `modal skills install` and `modal-labs/modal-dojo`.
+
+- id: wandb-skills
+  name: Weights & Biases Agent Skills
+  organization: Weights & Biases
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.wandb.ai/
+  repo: https://github.com/wandb/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `wandb/skills` SKILL.md library for ML experiment analysis, model registry tasks, and Weave tracing.
+
+- id: fal-ai-skills
+  name: Fal.ai Agent Skills
+  organization: Fal.ai
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://fal.ai/docs
+  repo: https://github.com/fal-ai-community/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Fal.ai managed SKILL.md plugins for generative image, video, audio, and 3D model pipelines.
+
+- id: baseten-skills
+  name: Baseten Agent Skills
+  organization: Baseten
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://github.com/basetenlabs/baseten-skills
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official `basetenlabs/baseten-skills` SKILL.md library for Truss model packaging, deployment, and production inference.
+
+- id: langchain-skills
+  name: LangChain & LangSmith Skills
+  organization: LangChain
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://python.langchain.com/docs/concepts/mcp/
+  repo: https://github.com/langchain-ai/langchain-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official LangChain, LangGraph, and LangSmith SKILL.md workflows and agent plugins in `langchain-ai/langchain-skills`.
+
+- id: pydantic-skills
+  name: Pydantic AI & Logfire Skills
+  organization: Pydantic
+  service_scope: global
+  tier: core
+  category: ai-lab-skills
+  skill_format: [SKILL.md, plugins-extensions, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://pydantic.dev/docs/logfire/guides/mcp-server
+  repo: https://github.com/pydantic/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `pydantic/skills` plugin suite pairing Logfire tracing and Pydantic AI agent best practices with MCP.
+
+- id: mastra-skills
+  name: Mastra Agent Skills
+  organization: Mastra
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, platform-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://mastra.ai/docs/connections/mcp
+  repo: https://github.com/mastra-ai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `mastra-ai/skills` SKILL.md packages for building TypeScript AI agents, workflows, and MCP servers with Mastra.
+
+- id: letta-skills
+  name: Letta Agent Skills
+  organization: Letta
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.letta.com/v1-sdk/tools/mcp-tools
+  repo: https://github.com/letta-ai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Letta SKILL.md library and agent-scoped `${MEMORY_DIR}/skills/` support inside Letta Code.
+
+- id: daytona-skills
+  name: Daytona Agent Skills
+  organization: Daytona
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [built-in]
+  official_links:
+    - https://www.daytona.io/docs/en/agent-skills
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official Daytona Agent Skills documentation for managing stateful AI agent sandboxes and preview environments.
+
+- id: browser-use-skills
+  name: Browser Use Harness Skills
+  organization: Browser Use
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.browser-use.com/integrations/mcp-server
+  repo: https://github.com/browser-use/browser-harness
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `browser-use/browser-harness` SKILL.md workflows for autonomous browser tasks alongside Browser Use MCP.
+
+- id: langfuse-skills
+  name: Langfuse Agent Skills
+  organization: Langfuse
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://langfuse.com/docs/api-and-data-platform/features/mcp-server
+  repo: https://github.com/langfuse/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `langfuse/skills` SKILL.md library also auto-delivered via the Langfuse MCP Skills extension.
+
+- id: braintrust-skills
+  name: Braintrust Agent Skills
+  organization: Braintrust
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://www.braintrust.dev/docs
+  repo: https://github.com/braintrustdata/braintrust-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official closed-loop AI evaluation SKILL.md workflows (`agent-auto-improvement`, `skill-health`, instrumentation audits).
+
+- id: firecrawl-skills
+  name: Firecrawl Agent Skills
+  organization: Firecrawl
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, cli-skills, mcp-backed-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.firecrawl.dev/mcp-server
+  repo: https://github.com/firecrawl/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `firecrawl/skills` SKILL.md library also served natively via the `io.modelcontextprotocol/skills` MCP extension.
+
+- id: exa-skills
+  name: Exa Agent Skills
+  organization: Exa
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.exa.ai/reference/exa-mcp
+  repo: https://github.com/exa-labs/exa-mcp-server
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `exa-agent` and search `SKILL.md` skills bundled in `exa-labs/exa-mcp-server` for multi-step neural research.
+
+- id: tavily-skills
+  name: Tavily Agent Skills
+  organization: Tavily
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.tavily.com/documentation/mcp
+  repo: https://github.com/tavily-ai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `tavily-ai/skills` SKILL.md library paired with Tavily Search MCP and `docs.tavily.com/agents.md`.
+
+- id: apify-skills
+  name: Apify Agent Skills
+  organization: Apify
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.apify.com/platform/integrations/mcp
+  repo: https://github.com/apify/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `apify/agent-skills` progressive-disclosure SKILL.md packages for Actor scraping and automation workflows.
+
+- id: bright-data-skills
+  name: Bright Data Agent Skills
+  organization: Bright Data
+  service_scope: global
+  tier: ecosystem
+  category: ai-lab-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.brightdata.com/mcp-server/overview
+  repo: https://github.com/brightdata/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `brightdata/skills` SKILL.md workflows for SERP search, web extraction, and structured dataset queries.
+
+# ==============================================================================
+# v1.1 Expansion — New Frontier Agent Hosts & Harnesses (agent-host)
+# ==============================================================================
+
+- id: mistral-vibe-skills
+  name: Mistral Vibe Skills & Plugins
+  organization: Mistral AI
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.mistral.ai/vibe/code/cli/skills/
+  repo: https://github.com/mistralai/mistral-vibe
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Mistral Vibe CLI and work host supporting `.vibe/skills/` SKILL.md packages and modular plugins.
+
+- id: xai-grok-build-skills
+  name: xAI Grok Build Skills & Plugins
+  organization: xAI
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.x.ai/build/overview
+  repo: https://github.com/xai-org/grok-build
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-source Rust `grok-build` agent harness loading `.grok/skills/` SKILL.md packages and native plugin bundles.
+
+- id: poolside-skills
+  name: Poolside Agent CLI Skills
+  organization: Poolside
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.poolside.ai/configure/skills
+    - https://docs.poolside.ai/configure/mcp-servers
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Poolside's `pool` agent CLI natively discovers open-standard SKILL.md files in `.agents/skills/` and `~/.config/poolside/skills/`.
+
+- id: nous-hermes-skills
+  name: Nous Research Hermes Agent Skills
+  organization: Nous Research
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://hermes-agent.nousresearch.com/
+  repo: https://github.com/NousResearch/hermes-agent
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-source Hermes Agent runtime supporting modular SKILL.md packages and community/official extension plugins.
+
+- id: prime-intellect-skills
+  name: Prime Intellect Agent Skills
+  organization: Prime Intellect
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://github.com/PrimeIntellect-ai/prime-agent
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Open-source `prime-agent` harness pairing SKILL.md skills with REPL-integrated OAuth/PKCE MCP tools.
+
+- id: factory-droid-skills
+  name: Factory Droid Skills & Plugins
+  organization: Factory
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.factory.ai/cli/configuration/skills
+    - https://docs.factory.ai/cli/configuration/mcp
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Factory Droid harness natively supporting `.factory/skills/` SKILL.md creation (`/create-skill`), plugins, and MCP integration.
+
+- id: augment-code-skills
+  name: Augment Code Agent Skills
+  organization: Augment Code
+  service_scope: global
+  tier: ecosystem
+  category: agent-host
+  skill_format: [SKILL.md]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.augmentcode.com/cli/skills
+    - https://docs.augmentcode.com/setup-augment/mcp
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Enterprise codebase agent supporting open-standard SKILL.md across `.augment/skills/`, `.claude/skills/`, and `.agents/skills/`.
+
+# ==============================================================================
+# v1.1 Expansion — High-Pedigree Dev, Data, SaaS, 3D & APAC Vendor Skills
+# ==============================================================================
+
+- id: gitlab-skills
+  name: GitLab Agent Skills
+  organization: GitLab
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://docs.gitlab.com/user/duo_agent_platform/customize/agent_skills/
+  repo: https://gitlab.com/gitlab-org/ai/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official GitLab Duo SKILL.md skills and `glab skills install` workflow covering DevSecOps, MR reviews, and CI pipelines.
+
+- id: clickhouse-skills
+  name: ClickHouse Agent Skills
+  organization: ClickHouse
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://clickhouse.com/docs/use-cases/AI/MCP
+  repo: https://github.com/ClickHouse/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `ClickHouse/agent-skills` SKILL.md best practices for schema design, query optimization, and OLAP operations.
+
+- id: convex-skills
+  name: Convex Agent Skills
+  organization: Convex
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.convex.dev/ai/convex-mcp-server
+  repo: https://github.com/convex/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `convex/agent-skills` suite (`convex-design`, `convex-setup-auth`, `convex-security-audit`, `convex-migration-helper`).
+
+- id: planetscale-skills
+  name: PlanetScale Agent Skills
+  organization: PlanetScale
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://planetscale.com/docs/connect/mcp
+  repo: https://github.com/planetscale/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `planetscale/skills` operational SKILL.md packages for MySQL/Vitess and Postgres branching and query tuning.
+
+- id: turso-skills
+  name: Turso Agent Skills
+  organization: Turso
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.turso.tech/integrations/mcp
+  repo: https://github.com/tursodatabase/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `tursodatabase/agent-skills` SKILL.md packages for edge SQLite/libSQL and Turso Cloud workflows.
+
+- id: pinecone-skills
+  name: Pinecone Agent Skills
+  organization: Pinecone
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.pinecone.io/guides/operations/mcp-server
+  repo: https://github.com/pinecone-io/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `pinecone-io/skills` SKILL.md library for vector index design, RAG retrieval, and reranking best practices.
+
+- id: clerk-skills
+  name: Clerk Agent Skills
+  organization: Clerk
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://clerk.com/docs
+  repo: https://github.com/clerk/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `clerk/skills` SKILL.md library for adding authentication, organizations, and billing to modern web apps.
+
+- id: workos-skills
+  name: WorkOS Agent Skills
+  organization: WorkOS
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://workos.com/docs
+  repo: https://github.com/workos/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `workos/skills` library for AuthKit, enterprise SSO, Directory Sync, and MCP OAuth 2.1 integration.
+
+- id: auth0-skills
+  name: Auth0 Agent Skills
+  organization: Auth0 (Okta)
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://auth0.com/docs
+  repo: https://github.com/auth0/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official cross-agent `auth0/agent-skills` library for Auth0 authentication, tenant setup, and Auth for MCP patterns.
+
+- id: resend-skills
+  name: Resend Agent Skills
+  organization: Resend
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://resend.com/docs/mcp-server
+  repo: https://github.com/resend/resend-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `resend/resend-skills` SKILL.md library for transactional email, React Email templates, and webhook setup.
+
+- id: fly-io-skills
+  name: Fly.io Agent Skills
+  organization: Fly.io
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://fly.io/docs/model-context-protocol/
+  repo: https://github.com/superfly/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `superfly/skills` SKILL.md library for deploying apps, Machines, volumes, and remote MCP servers on Fly.io.
+
+- id: railway-skills
+  name: Railway Agent Skills
+  organization: Railway
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://docs.railway.com/reference/mcp-server
+  repo: https://github.com/railwayapp/railway-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `railwayapp/railway-skills` (`use-railway`) SKILL.md workflows for full-stack Railway deployments and CLI management.
+
+- id: buildkite-skills
+  name: Buildkite Agent Skills
+  organization: Buildkite
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://buildkite.com/docs/apis/mcp-server
+  repo: https://github.com/buildkite/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official modular `buildkite/skills` SKILL.md library for CI pipeline authoring, build triage, and log diagnosis.
+
+- id: semgrep-skills
+  name: Semgrep Security Skills
+  organization: Semgrep
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, checks-hooks]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://semgrep.dev/docs/
+  repo: https://github.com/semgrep/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `semgrep/skills` SKILL.md guardrails and hooks for automated AppSec and SAST verification in coding agents.
+
+- id: launchdarkly-skills
+  name: LaunchDarkly Agent Skills
+  organization: LaunchDarkly
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://launchdarkly.com/docs
+  repo: https://github.com/launchdarkly/ai-tooling
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `launchdarkly/ai-tooling` SKILL.md packages (`flag-cleanup`, `guarded-rollout`) for feature flag lifecycle automation.
+
+- id: dbt-skills
+  name: dbt Agent Skills
+  organization: dbt Labs
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.getdbt.com/docs/dbt-ai/about-mcp
+  repo: https://github.com/dbt-labs/dbt-agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `dbt-labs/dbt-agent-skills` SKILL.md workflows for analytics engineering, Semantic Layer queries, and model migrations.
+
+- id: airtable-skills
+  name: Airtable Agent Skills
+  organization: Airtable
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://airtable.com/developers/agents/mcp/getting-started
+  repo: https://github.com/Airtable/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `Airtable/skills` SKILL.md and plugin library paired with Airtable's hosted OAuth MCP server.
+
+- id: miro-skills
+  name: Miro AI Skills
+  organization: Miro
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://developers.miro.com/docs
+  repo: https://github.com/miroapp/miro-ai
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `miroapp/miro-ai` SKILL.md workflows (`miro-code-review`, `miro-code-spec`, `miro-code-explain-on-board`) backed by Miro MCP.
+
+- id: amplitude-skills
+  name: Amplitude Builder Skills
+  organization: Amplitude
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://amplitude.com/docs/amplitude-ai/amplitude-mcp
+  repo: https://github.com/amplitude/builder-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `amplitude/builder-skills` SKILL.md workflows for anomaly diagnosis, tracking-plan audits, and experiment monitoring.
+
+- id: mixpanel-skills
+  name: Mixpanel AI Plugins & Skills
+  organization: Mixpanel
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.mixpanel.com/docs/mcp
+  repo: https://github.com/mixpanel/ai-plugins
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `mixpanel/ai-plugins` SKILL.md and Claude Code plugin marketplace pairing product analytics workflows with Mixpanel MCP.
+
+- id: fivetran-skills
+  name: Fivetran Agent Skills
+  organization: Fivetran
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://fivetran.com/docs/mcp-server/
+  repo: https://github.com/fivetran/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `fivetran/skills` SKILL.md plugins for ELT pipeline management and warehouse analytics.
+
+- id: ramp-skills
+  name: Ramp Agent Skills
+  organization: Ramp
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.ramp.com/developer-api/v1/ramp-mcp
+  repo: https://github.com/ramp-public/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `ramp-public/skills` SKILL.md workflows complementing Ramp's hosted corporate finance MCP server.
+
+- id: coinbase-skills
+  name: Coinbase Agent Skills
+  organization: Coinbase
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.cdp.coinbase.com/ai-agents/cdp-for-agents/cdp-mcp
+  repo: https://github.com/coinbase/agents
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official multi-skill SKILL.md router (`coinbase`, `coinbase-cli`, `coinbase-mcp`, `wallet-mcp`) for CDP and x402 agent workflows.
+
+- id: unity-skills
+  name: Unity Official Agent Skills
+  organization: Unity Technologies
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills, prompt-workflows]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.4/manual/integration/unity-mcp-get-started.html
+  repo: https://github.com/Unity-Technologies/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `Unity-Technologies/skills` SKILL.md library for Unity CLI, UI Toolkit, and BIRP-to-URP migration workflows.
+
+- id: adobe-skills
+  name: Adobe Official Agent Skills
+  organization: Adobe
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://experienceleague.adobe.com/en/docs/target/using/mcp/target-mcp
+  repo: https://github.com/adobe/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Apache-2.0 `adobe/skills` SKILL.md plugins spanning Creative Cloud, Illustrator, AEM, and Adobe Commerce.
+
+- id: freee-skills
+  name: freee API Agent Skill
+  organization: freee K.K.
+  service_scope: international
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://github.com/freee/freee-mcp/blob/main/README.md
+  repo: https://github.com/freee/freee-mcp
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `freee-api-skill` SKILL.md bundled in `freee/freee-mcp` (`npx skills add freee/freee-mcp`) for Japan accounting and HR APIs.
+
+- id: trigger-dev-skills
+  name: Trigger.dev Agent Skills
+  organization: Trigger.dev
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://trigger.dev/docs
+  repo: https://github.com/triggerdotdev/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `triggerdotdev/skills` SKILL.md library for durable TypeScript background jobs and AI workflows.
+
+- id: inngest-skills
+  name: Inngest Agent Skills & Plugin
+  organization: Inngest
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo]
+  official_links:
+    - https://www.inngest.com/docs/ai-dev-tools/mcp
+  repo: https://github.com/inngest/inngest-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `inngest/inngest-skills` repository and Claude Code plugin bundling 14 durable-function SKILL.md guides.

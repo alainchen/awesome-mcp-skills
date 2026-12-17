@@ -3,49 +3,59 @@
   "repository": "https://github.com/alainchen/awesome-mcp-skills",
   "last_verified": "2026-12-17",
   "stats": {
-    "total_entries": 172,
-    "official_mcp_servers": 88,
-    "agent_skills": 55,
+    "total_entries": 351,
+    "official_mcp_servers": 197,
+    "agent_skills": 118,
     "china_vertical_apps": 25,
     "china_vertical_official_or_partial": 17,
     "china_vertical_non_official": 8,
-    "watchlist": 4,
+    "watchlist": 11,
     "mcp_by_category": {
-      "standard-registry": 6,
+      "standard-registry": 10,
       "platform-gateway": 22,
-      "dev-cloud": 14,
-      "data-observability": 11,
-      "workplace-saas": 22,
-      "browser-search": 3,
-      "commerce-vertical": 10
+      "dev-cloud": 34,
+      "data-observability": 31,
+      "workplace-saas": 31,
+      "browser-search": 9,
+      "commerce-vertical": 18,
+      "ai-labs-neolabs": 36,
+      "creative-3d": 6
     },
     "mcp_by_scope": {
-      "global": 60,
-      "mainland-china / international": 12,
-      "mainland-china": 16
+      "global": 163,
+      "mainland-china / international": 13,
+      "mainland-china": 17,
+      "international": 4
     },
     "skills_by_category": {
       "open-standard": 4,
-      "agent-host": 29,
-      "vendor-skills": 22
+      "agent-host": 36,
+      "vendor-skills": 50,
+      "ai-lab-skills": 28
     },
     "skills_by_scope": {
-      "global": 33,
+      "global": 94,
       "mainland-china": 13,
-      "mainland-china / international": 9
+      "mainland-china / international": 10,
+      "international": 1
     }
   },
   "taxonomy": {
     "mcp_categories": [
       {
         "id": "standard-registry",
-        "en": "Protocol Standards, Registries & Directories",
-        "zh": "协议标准、官方注册表与目录"
+        "en": "Protocol Standards, Registries & Gateways",
+        "zh": "协议标准、官方注册表与网关"
+      },
+      {
+        "id": "ai-labs-neolabs",
+        "en": "Frontier AI Labs, Neolabs & AI-for-AI Infrastructure",
+        "zh": "前沿 AI 实验室、Neolabs 与 AI-for-AI 基础设施"
       },
       {
         "id": "platform-gateway",
-        "en": "Cloud, AI & Agent Platforms / Gateways",
-        "zh": "云平台、模型平台与 Agent 网关/市场"
+        "en": "Cloud, Model & Enterprise Agent Platforms",
+        "zh": "云平台、大模型平台与企业级 Agent 平台"
       },
       {
         "id": "dev-cloud",
@@ -58,19 +68,24 @@
         "zh": "数据库、数据平台与可观测性"
       },
       {
+        "id": "browser-search",
+        "en": "Browser Automation & AI Web Search Infrastructure",
+        "zh": "浏览器自动化与 AI 网页搜索基础设施"
+      },
+      {
         "id": "workplace-saas",
         "en": "Workplace, Collaboration, CRM & Design",
         "zh": "办公协作、项目管理、CRM 与设计"
       },
       {
-        "id": "browser-search",
-        "en": "Browser Automation & Web Infrastructure",
-        "zh": "浏览器自动化与网页基础设施"
+        "id": "creative-3d",
+        "en": "3D, Game Engines & Creative Production",
+        "zh": "3D、游戏引擎与专业创作套件"
       },
       {
         "id": "commerce-vertical",
-        "en": "Commerce, Payments, Mobility, Maps & Vertical Services",
-        "zh": "商业支付、出行地图与垂直生活服务"
+        "en": "Commerce, Fintech, Mobility, Maps & Vertical Services",
+        "zh": "商业支付、金融科技、出行地图与垂直服务"
       }
     ],
     "skill_categories": [
@@ -78,6 +93,11 @@
         "id": "open-standard",
         "en": "Open Standards & Distribution Hubs",
         "zh": "开放标准与分发枢纽"
+      },
+      {
+        "id": "ai-lab-skills",
+        "en": "Frontier Labs, Neolabs & AI-for-AI Skills",
+        "zh": "前沿实验室、Neolabs 与 AI-for-AI 技能库"
       },
       {
         "id": "agent-host",
@@ -3108,6 +3128,3424 @@
       ],
       "last_checked": "2026-12-17",
       "notes": "Official Kuaidi100 MCP server for parcel trace lookup, delivery ETA, and shipping price estimation."
+    },
+    {
+      "id": "huggingface-mcp",
+      "name": "Hugging Face MCP Server",
+      "organization": "Hugging Face",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "registry"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://huggingface.co/docs/hub/agents-mcp",
+        "https://huggingface.co/blog/building-hf-mcp"
+      ],
+      "repo": "https://github.com/evalstate/hf-mcp-server",
+      "endpoint": "https://huggingface.co/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted Hugging Face Hub MCP server (`hf.co/mcp`) for searching models, datasets, papers, Spaces, and invoking Gradio MCP apps."
+    },
+    {
+      "id": "mistral-vibe-mcp",
+      "name": "Mistral Vibe MCP",
+      "organization": "Mistral AI",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration",
+        "gateway"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.mistral.ai/vibe/",
+        "https://docs.mistral.ai/vibe/code/cli/mcp-servers/"
+      ],
+      "repo": "https://github.com/mistralai/mistral-vibe",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Mistral AI's unified work and CLI coding agent supporting native `vibe mcp` client servers and Vibe Work Connectors."
+    },
+    {
+      "id": "xai-grok-build-mcp",
+      "name": "xAI Grok Build & Docs MCP",
+      "organization": "xAI",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "none",
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.x.ai/build/overview"
+      ],
+      "repo": "https://github.com/xai-org/grok-build",
+      "endpoint": "https://docs.x.ai/api/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Open-source Rust `grok-build` coding agent harness with native MCP client support plus xAI's public hosted Docs MCP endpoint."
+    },
+    {
+      "id": "perplexity-mcp",
+      "name": "Perplexity MCP Server",
+      "organization": "Perplexity",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.perplexity.ai/guides/mcp-server"
+      ],
+      "repo": "https://github.com/perplexityai/modelcontextprotocol",
+      "endpoint": "https://api.perplexity.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and local MCP server exposing Perplexity Sonar web search, reasoning, and deep research endpoints."
+    },
+    {
+      "id": "parallel-web-mcp",
+      "name": "Parallel Web Systems MCP",
+      "organization": "Parallel Web Systems",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "none",
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.parallel.ai/",
+        "https://parallel.ai/mcp"
+      ],
+      "repo": "https://github.com/parallel-web/search-mcp",
+      "endpoint": "https://mcp.parallel.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "AI web-scale search and deep-research neolab offering hosted Search MCP (`mcp.parallel.ai/mcp`) and Task/Deep Research MCP (`task-mcp.parallel.ai/mcp`)."
+    },
+    {
+      "id": "world-labs-atlas-mcp",
+      "name": "World Labs Atlas MCP",
+      "organization": "World Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.atlas.worldlabs.ai/",
+        "https://docs.worldlabs.ai/"
+      ],
+      "endpoint": "https://api.atlas.worldlabs.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Spatial intelligence and 3D world-model neolab providing an official OAuth-authenticated Atlas hosted MCP connector."
+    },
+    {
+      "id": "harmonic-aristotle-mcp",
+      "name": "Harmonic Aristotle MCP",
+      "organization": "Harmonic",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://aristotle.harmonic.fun/agent-setup.md",
+        "https://pypi.org/project/aristotlelib/"
+      ],
+      "endpoint": "https://aristotle.harmonic.fun/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Mathematical superintelligence neolab exposing its Aristotle formal theorem-proving engine (Lean 4/C/Verilog) over hosted OAuth MCP."
+    },
+    {
+      "id": "poolside-mcp",
+      "name": "Poolside Agent CLI MCP",
+      "organization": "Poolside",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio",
+        "sse"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.poolside.ai/configure/mcp-servers",
+        "https://docs.poolside.ai/configure/skills"
+      ],
+      "endpoint": "https://docs.poolside.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Frontier AI software-engineering neolab whose `pool` agent CLI provides native MCP server configuration and hosted docs MCP."
+    },
+    {
+      "id": "nous-hermes-mcp",
+      "name": "Nous Research Hermes Agent MCP",
+      "organization": "Nous Research",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration",
+        "runtime"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "local-session",
+        "api-key"
+      ],
+      "official_links": [
+        "https://hermes-agent.nousresearch.com/"
+      ],
+      "repo": "https://github.com/NousResearch/hermes-agent",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Open-source frontier research lab's Hermes Agent featuring native stdio/HTTP MCP tool integration and modular plugin architecture."
+    },
+    {
+      "id": "reflection-ai-mcp",
+      "name": "Reflection AI Developer MCP",
+      "organization": "Reflection AI",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "none"
+      ],
+      "official_links": [
+        "https://developers.reflection.ai/"
+      ],
+      "endpoint": "https://developers.reflection.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Autonomous coding frontier neolab exposing an official public developer documentation MCP endpoint."
+    },
+    {
+      "id": "prime-intellect-mcp",
+      "name": "Prime Intellect Agent MCP",
+      "organization": "Prime Intellect",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration",
+        "runtime"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://github.com/PrimeIntellect-ai/prime-agent"
+      ],
+      "evidence_level": "B",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Decentralized frontier RL neolab's open-source `prime-agent` with built-in Streamable HTTP OAuth/PKCE MCP integration."
+    },
+    {
+      "id": "elevenlabs-mcp",
+      "name": "ElevenLabs Hosted MCP",
+      "organization": "ElevenLabs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://elevenlabs.io/docs/eleven-api/resources/agent-tooling"
+      ],
+      "repo": "https://github.com/elevenlabs/skills",
+      "endpoint": "https://api.elevenlabs.io/v1/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official OAuth hosted MCP servers for ElevenLabs speech synthesis, audio editing, and conversational voice agents (superseding archived local repo)."
+    },
+    {
+      "id": "cartesia-mcp",
+      "name": "Cartesia MCP Server",
+      "organization": "Cartesia",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.cartesia.ai/"
+      ],
+      "repo": "https://github.com/cartesia-ai/cartesia-mcp",
+      "endpoint": "https://mcp.cartesia.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Ultra-low-latency SSM voice AI lab providing hosted OAuth and local stdio MCP servers for Sonic speech and voice workflows."
+    },
+    {
+      "id": "deepgram-mcp",
+      "name": "Deepgram MCP Server",
+      "organization": "Deepgram",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://developers.deepgram.com/"
+      ],
+      "repo": "https://github.com/deepgram/mcp",
+      "endpoint": "https://api.dx.deepgram.com/kapa/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Deepgram speech-to-text, TTS, and voice-agent MCP server (`dg mcp`) plus public hosted docs MCP endpoint."
+    },
+    {
+      "id": "assemblyai-mcp",
+      "name": "AssemblyAI MCP Server",
+      "organization": "AssemblyAI",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://www.assemblyai.com/docs/"
+      ],
+      "repo": "https://github.com/AssemblyAI/assemblyai-mcp",
+      "endpoint": "https://mcp.assemblyai.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted Account MCP, local OSS MCP server, and public Docs MCP for AssemblyAI transcription and audio intelligence."
+    },
+    {
+      "id": "kling-ai-mcp",
+      "name": "Kling AI MCP",
+      "organization": "Kuaishou / Kling AI",
+      "service_scope": "mainland-china / international",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://github.com/klingai-tech/claude-plugin",
+        "https://github.com/klingai-tech/claude-plugin-cn"
+      ],
+      "endpoint": "https://kling.ai/mcp",
+      "editions": [
+        {
+          "name": "Kling AI Mainland China",
+          "service_scope": "mainland-china",
+          "domains": [
+            "klingai.com"
+          ]
+        },
+        {
+          "name": "Kling AI Global",
+          "service_scope": "international",
+          "domains": [
+            "kling.ai"
+          ]
+        }
+      ],
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Frontier multimodal video/image model platform shipping first-party OAuth remote MCP endpoints and plugins across separate China and Global accounts."
+    },
+    {
+      "id": "modal-mcp",
+      "name": "Modal MCP Server (incl. Sandboxes)",
+      "organization": "Modal Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "runtime",
+        "hosting"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://modal.com/docs/examples/mcp_server_stateless",
+        "https://modal.com/docs"
+      ],
+      "repo": "https://github.com/modal-labs/modal-dojo",
+      "endpoint": "https://mcp.modal.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "code",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Serverless GPU and container sandbox cloud offering an official OAuth MCP server with built-in Python/Bash sandbox execution tools."
+    },
+    {
+      "id": "wandb-weave-mcp",
+      "name": "Weights & Biases (W&B / Weave) MCP",
+      "organization": "Weights & Biases",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.wandb.ai/",
+        "https://weave-docs.wandb.ai/"
+      ],
+      "repo": "https://github.com/wandb/wandb-mcp-server",
+      "endpoint": "https://mcp.withwandb.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and open-source MCP server for querying W&B training runs, model artifacts, and Weave LLM traces/evaluations."
+    },
+    {
+      "id": "replicate-mcp",
+      "name": "Replicate MCP Server",
+      "organization": "Replicate",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://replicate.com/docs/reference/mcp"
+      ],
+      "endpoint": "https://mcp.replicate.com/sse",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted MCP server and Code Mode open-source MCP implementation for running open-weights multimodal models on Replicate."
+    },
+    {
+      "id": "fal-ai-mcp",
+      "name": "Fal.ai MCP Servers",
+      "organization": "Fal.ai",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://fal.ai/docs"
+      ],
+      "repo": "https://github.com/fal-ai-community/skills",
+      "endpoint": "https://mcp.fal.ai/mcp-relay",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Real-time generative media cloud providing hosted Media Relay MCP, Platform API debugging MCP, and public Docs MCP endpoints."
+    },
+    {
+      "id": "baseten-mcp",
+      "name": "Baseten MCP Servers",
+      "organization": "Baseten",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://github.com/basetenlabs/baseten-skills"
+      ],
+      "endpoint": "https://api.baseten.co/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Production ML inference cloud offering hosted Backend API MCP (`api.baseten.co/mcp`) and Docs MCP (`docs.baseten.co/mcp`)."
+    },
+    {
+      "id": "groq-mcp",
+      "name": "Groq MCP Servers & Remote MCP API",
+      "organization": "Groq",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server",
+        "client-integration"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://console.groq.com/docs/mcp",
+        "https://github.com/groq/compound-mcp-server"
+      ],
+      "repo": "https://github.com/groq/groq-mcp-server",
+      "evidence_level": "A",
+      "risk_tags": [
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official open-source Groq MCP servers plus native remote MCP tool execution inside the Groq inference API."
+    },
+    {
+      "id": "langchain-langsmith-mcp",
+      "name": "LangChain / LangSmith MCP",
+      "organization": "LangChain",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "sdk-toolkit",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "oauth",
+        "none"
+      ],
+      "official_links": [
+        "https://python.langchain.com/docs/concepts/mcp/",
+        "https://docs.smith.langchain.com/"
+      ],
+      "repo": "https://github.com/langchain-ai/langsmith-mcp-server",
+      "endpoint": "https://api.smith.langchain.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and open-source LangSmith tracing/eval MCP server, native `langchain.mcp` adapters, and public Docs MCP endpoints."
+    },
+    {
+      "id": "llamaindex-mcp",
+      "name": "LlamaIndex / LlamaCloud MCP",
+      "organization": "LlamaIndex",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "sdk-toolkit"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://developers.llamaindex.ai/"
+      ],
+      "repo": "https://github.com/run-llama/mcp-llamaindex-ai",
+      "endpoint": "https://developers.llamaindex.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official LlamaCloud MCP server, public Docs MCP endpoint, and `llama-index-tools-mcp` framework integration for RAG and LlamaParse."
+    },
+    {
+      "id": "pydantic-logfire-mcp",
+      "name": "Pydantic AI & Logfire MCP",
+      "organization": "Pydantic",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "sdk-toolkit",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio",
+        "sse"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://pydantic.dev/docs/logfire/guides/mcp-server",
+        "https://pydantic.dev/docs/ai/mcp/overview"
+      ],
+      "repo": "https://github.com/pydantic/pydantic-ai",
+      "endpoint": "https://logfire-us.pydantic.dev/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Regional US/EU hosted Logfire OTel observability MCP servers paired with first-class MCP client/server primitives in `pydantic-ai`."
+    },
+    {
+      "id": "mastra-mcp",
+      "name": "Mastra MCP",
+      "organization": "Mastra",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "sdk-toolkit",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "oauth",
+        "none"
+      ],
+      "official_links": [
+        "https://mastra.ai/docs/connections/mcp"
+      ],
+      "repo": "https://github.com/mastra-ai/mastra",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "telemetry"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "TypeScript AI agent framework with built-in `MCPServer`/`MCPClient`, platform telemetry MCP, and `@mastra/mcp-docs-server`."
+    },
+    {
+      "id": "letta-mcp",
+      "name": "Letta (MemGPT) MCP",
+      "organization": "Letta",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "client-integration",
+        "runtime"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio",
+        "sse"
+      ],
+      "auth": [
+        "api-key",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.letta.com/v1-sdk/tools/mcp-tools"
+      ],
+      "repo": "https://github.com/letta-ai/letta-code",
+      "endpoint": "https://api.letta.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Stateful persistent-memory agent platform exposing a hosted Letta MCP server alongside the memory-first Letta Code agent."
+    },
+    {
+      "id": "e2b-mcp",
+      "name": "E2B MCP Server",
+      "organization": "E2B",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server",
+        "runtime",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://e2b.dev/docs"
+      ],
+      "repo": "https://github.com/e2b-dev/mcp-server",
+      "endpoint": "https://docs.e2b.dev/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "cloud-write"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Firecracker microVM code-execution sandbox standard providing an official code-interpreter MCP server and public Docs MCP endpoint."
+    },
+    {
+      "id": "daytona-mcp",
+      "name": "Daytona MCP Server",
+      "organization": "Daytona",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server",
+        "runtime"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://www.daytona.io/docs/en/mcp"
+      ],
+      "repo": "https://github.com/daytonaio/clients",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "cloud-write"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Stateful AI agent sandbox infrastructure shipping a native CLI MCP server (`daytona mcp start`) for isolated workspace execution."
+    },
+    {
+      "id": "langfuse-mcp",
+      "name": "Langfuse MCP Server",
+      "organization": "Langfuse",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "token"
+      ],
+      "official_links": [
+        "https://langfuse.com/docs/api-and-data-platform/features/mcp-server"
+      ],
+      "repo": "https://github.com/langfuse/skills",
+      "endpoint": "https://cloud.langfuse.com/api/public/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Open-source LLM observability and evaluation platform with a built-in MCP server for traces, prompts, datasets, and scores."
+    },
+    {
+      "id": "braintrust-mcp",
+      "name": "Braintrust MCP Server",
+      "organization": "Braintrust",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://www.braintrust.dev/docs"
+      ],
+      "repo": "https://github.com/braintrustdata/braintrust-skills",
+      "endpoint": "https://api.braintrust.dev/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "AI evaluation and observability platform exposing hosted MCP tools for experiment inspection, trace search, and dataset workflows."
+    },
+    {
+      "id": "ragflow-mcp",
+      "name": "RAGFlow Built-in MCP Server",
+      "organization": "InfiniFlow",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://ragflow.io/docs/dev/category/mcp"
+      ],
+      "repo": "https://github.com/infiniflow/ragflow",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "database"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Open-source deep-document RAG engine natively exposing knowledge-base retrieval and dataset management over `/api/v1/mcp`."
+    },
+    {
+      "id": "paddleocr-mcp",
+      "name": "PaddleOCR MCP Server",
+      "organization": "Baidu / PaddlePaddle",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "none"
+      ],
+      "official_links": [
+        "https://paddlepaddle.github.io/PaddleOCR/latest/en/version3.x/integrations/mcp_server.html",
+        "https://github.com/PaddlePaddle/PaddleOCR/tree/main/mcp_server"
+      ],
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR",
+      "evidence_level": "A",
+      "risk_tags": [
+        "local-files"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Industrial open-source OCR and document-parsing standard (`PP-OCRv5`, `PP-StructureV3`) with a first-party MCP server."
+    },
+    {
+      "id": "optuna-pfn-mcp",
+      "name": "Optuna MCP Server",
+      "organization": "Preferred Networks (PFN)",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "none"
+      ],
+      "official_links": [
+        "https://tech.preferred.jp/ja/blog/announcing-optuna-4-4/"
+      ],
+      "repo": "https://github.com/optuna/optuna-mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Preferred Networks' official MCP server exposing Optuna hyperparameter optimization studies and visualizations to AI agents."
+    },
+    {
+      "id": "factory-droid-mcp",
+      "name": "Factory Droid MCP",
+      "organization": "Factory",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "local-session",
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.factory.ai/cli/configuration/mcp",
+        "https://docs.factory.ai/cli/configuration/skills"
+      ],
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Autonomous software engineering platform whose Droid CLI and harness provide first-party MCP client management (`droid mcp`)."
+    },
+    {
+      "id": "augment-code-mcp",
+      "name": "Augment Code MCP",
+      "organization": "Augment Code",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-labs-neolabs",
+      "capabilities": [
+        "client-integration"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.augmentcode.com/setup-augment/mcp",
+        "https://docs.augmentcode.com/cli/skills"
+      ],
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Enterprise codebase-context coding agent featuring native Easy MCP integrations across IDE and agent workflows."
+    },
+    {
+      "id": "higress-mcp",
+      "name": "Higress AI Gateway & MCP Marketplace",
+      "organization": "Alibaba / CNCF (Higress)",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "standard-registry",
+      "capabilities": [
+        "gateway",
+        "marketplace",
+        "hosting"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "api-key",
+        "oauth"
+      ],
+      "official_links": [
+        "https://mcp.higress.ai/"
+      ],
+      "repo": "https://github.com/alibaba/higress",
+      "evidence_level": "A",
+      "risk_tags": [
+        "third-party-apps",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Envoy/Istio-based AI API gateway providing zero-code OpenAPI-to-MCP conversion, remote MCP hosting, and an MCP Marketplace."
+    },
+    {
+      "id": "nacos-mcp-registry",
+      "name": "Nacos MCP Registry",
+      "organization": "Alibaba / Nacos",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "standard-registry",
+      "capabilities": [
+        "registry",
+        "gateway",
+        "governance"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse",
+        "rest-api"
+      ],
+      "auth": [
+        "token",
+        "api-key"
+      ],
+      "official_links": [
+        "https://nacos.io/docs/latest/manual/user/ai/mcp-registry/",
+        "https://nacos.io/docs/latest/manual/user/ai/mcp-auto-register/"
+      ],
+      "repo": "https://github.com/alibaba/nacos",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Cloud-native service registry (Nacos 3.0+) adding enterprise MCP Registry, dynamic auto-registration, and Spring AI routing."
+    },
+    {
+      "id": "apisix-mcp",
+      "name": "Apache APISIX MCP Gateway & Server",
+      "organization": "API7 / Apache APISIX",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "standard-registry",
+      "capabilities": [
+        "gateway",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse",
+        "stdio"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://apisix.apache.org/docs/apisix/plugins/openapi-to-mcp/"
+      ],
+      "repo": "https://github.com/api7/apisix-mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Apache cloud-native API gateway pairing a native `openapi-to-mcp` runtime plugin with API7's official `apisix-mcp` admin server."
+    },
+    {
+      "id": "kakao-playmcp",
+      "name": "Kakao PlayMCP",
+      "organization": "Kakao Corp.",
+      "service_scope": "international",
+      "tier": "core",
+      "category": "standard-registry",
+      "capabilities": [
+        "registry",
+        "gateway",
+        "marketplace"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://playmcp.kakao.com/"
+      ],
+      "endpoint": "https://playmcp.kakao.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "personal-data",
+        "third-party-apps",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "South Korea's flagship open MCP hub and OAuth gateway connecting AI clients to KakaoTalk, Calendar, KakaoMap, Melon, and partner tools."
+    },
+    {
+      "id": "firecrawl-mcp",
+      "name": "Firecrawl MCP Server",
+      "organization": "Firecrawl",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "none",
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.firecrawl.dev/mcp-server"
+      ],
+      "repo": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "endpoint": "https://mcp.firecrawl.dev/v2/mcp-oauth",
+      "evidence_level": "A",
+      "risk_tags": [
+        "browser-automation"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and local MCP server for LLM-ready web scraping, site crawling/mapping, search, and MCP Skills delivery."
+    },
+    {
+      "id": "exa-mcp",
+      "name": "Exa MCP Server",
+      "organization": "Exa",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "none",
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.exa.ai/reference/exa-mcp"
+      ],
+      "repo": "https://github.com/exa-labs/exa-mcp-server",
+      "endpoint": "https://mcp.exa.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Neural web and code search MCP server purpose-built for coding agents with keyless tier, OAuth, and dynamic highlights."
+    },
+    {
+      "id": "tavily-mcp",
+      "name": "Tavily MCP Server",
+      "organization": "Tavily",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://docs.tavily.com/documentation/mcp"
+      ],
+      "repo": "https://github.com/tavily-ai/tavily-mcp",
+      "endpoint": "https://mcp.tavily.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "AI-agent web search, extraction, and site-mapping MCP server alongside a public zero-auth Docs MCP endpoint."
+    },
+    {
+      "id": "apify-mcp",
+      "name": "Apify MCP Server",
+      "organization": "Apify",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.apify.com/platform/integrations/mcp"
+      ],
+      "repo": "https://github.com/apify/apify-mcp-server",
+      "endpoint": "https://mcp.apify.com/",
+      "evidence_level": "A",
+      "risk_tags": [
+        "browser-automation",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth and local MCP server dynamically exposing Apify web scraping and browser automation Actors to AI agents."
+    },
+    {
+      "id": "bright-data-mcp",
+      "name": "Bright Data MCP Server",
+      "organization": "Bright Data",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "token"
+      ],
+      "official_links": [
+        "https://docs.brightdata.com/mcp-server/overview"
+      ],
+      "repo": "https://github.com/brightdata/brightdata-mcp",
+      "endpoint": "https://mcp.brightdata.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "browser-automation"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Enterprise web data access, SERP search, and remote browser MCP server with structured web dataset endpoints."
+    },
+    {
+      "id": "browser-use-mcp",
+      "name": "Browser Use MCP Server",
+      "organization": "Browser Use",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "browser-search",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://docs.browser-use.com/integrations/mcp-server"
+      ],
+      "repo": "https://github.com/browser-use/browser-use",
+      "evidence_level": "A",
+      "risk_tags": [
+        "browser-automation",
+        "local-files"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Open-source AI browser automation framework shipping a built-in `--mcp` / `--cli-mcp` server mode."
+    },
+    {
+      "id": "gitlab-mcp",
+      "name": "GitLab MCP Server",
+      "organization": "GitLab",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/"
+      ],
+      "endpoint": "https://gitlab.com/api/v4/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Built-in first-party MCP server across GitLab.com and Self-Managed/Dedicated instances exposing repositories, MRs, issues, and CI/CD pipelines."
+    },
+    {
+      "id": "replit-mcp",
+      "name": "Replit MCP Server",
+      "organization": "Replit",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "hosting"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.replit.com/replitai/mcp/overview"
+      ],
+      "endpoint": "https://mcp.replit.com/server/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "cloud-write",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth MCP server letting external AI clients create, edit, search, and deploy applications on Replit."
+    },
+    {
+      "id": "lovable-mcp",
+      "name": "Lovable MCP Server",
+      "organization": "Lovable",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "client-integration"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.lovable.dev/integrations/lovable-mcp-server"
+      ],
+      "repo": "https://github.com/lovablelabs/mcp",
+      "endpoint": "https://mcp.lovable.dev",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "deployment",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted Lovable MCP server and plugin repository for building, iterating, and managing full-stack Lovable apps."
+    },
+    {
+      "id": "buildkite-mcp",
+      "name": "Buildkite MCP Server",
+      "organization": "Buildkite",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://buildkite.com/docs/apis/mcp-server"
+      ],
+      "repo": "https://github.com/buildkite/buildkite-mcp-server",
+      "endpoint": "https://mcp.buildkite.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "deployment",
+        "telemetry"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth (including dedicated `/readonly` endpoint) and Go/Docker local MCP server for CI/CD pipelines, builds, and logs."
+    },
+    {
+      "id": "semgrep-mcp",
+      "name": "Semgrep MCP Server",
+      "organization": "Semgrep",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://semgrep.dev/docs/"
+      ],
+      "repo": "https://github.com/semgrep/semgrep",
+      "endpoint": "https://mcp.semgrep.ai",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official AppSec and SAST scanning MCP server integrated into the Semgrep CLI and hosted `mcp.semgrep.ai` service."
+    },
+    {
+      "id": "launchdarkly-mcp",
+      "name": "LaunchDarkly MCP Server",
+      "organization": "LaunchDarkly",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://launchdarkly.com/docs"
+      ],
+      "repo": "https://github.com/launchdarkly/ai-tooling",
+      "endpoint": "https://mcp.launchdarkly.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "deployment",
+        "write-actions",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth and local MCP server for managing feature flags, guarded rollouts, experiments, and AI Configs."
+    },
+    {
+      "id": "clerk-mcp",
+      "name": "Clerk MCP Server",
+      "organization": "Clerk",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "sdk-toolkit"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://clerk.com/docs"
+      ],
+      "repo": "https://github.com/clerk/skills",
+      "endpoint": "https://mcp.clerk.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "credentials",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth Clerk MCP server and `@clerk/mcp-tools` SDK for authentication, user management, and securing custom MCP servers."
+    },
+    {
+      "id": "workos-mcp",
+      "name": "WorkOS MCP Server",
+      "organization": "WorkOS",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "governance"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://workos.com/docs"
+      ],
+      "repo": "https://github.com/workos/skills",
+      "endpoint": "https://mcp.workos.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "credentials",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Enterprise SSO/AuthKit management MCP server with sandbox guardrails alongside OAuth 2.1 / CIMD auth infrastructure for MCP."
+    },
+    {
+      "id": "auth0-mcp",
+      "name": "Auth0 MCP Server",
+      "organization": "Auth0 (Okta)",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "local-session"
+      ],
+      "official_links": [
+        "https://auth0.com/docs"
+      ],
+      "repo": "https://github.com/auth0/auth0-mcp-server",
+      "endpoint": "https://mcp.auth0.com/mcp/management",
+      "evidence_level": "A",
+      "risk_tags": [
+        "credentials",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted Management MCP and open-source local `@auth0/auth0-mcp-server` for tenant configuration and MCP OAuth workflows."
+    },
+    {
+      "id": "resend-mcp",
+      "name": "Resend MCP Server",
+      "organization": "Resend",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://resend.com/docs/mcp-server"
+      ],
+      "repo": "https://github.com/resend/resend-mcp",
+      "endpoint": "https://mcp.resend.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions",
+        "personal-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and open-source MCP server exposing Resend transactional email, domains, templates, broadcasts, and webhooks."
+    },
+    {
+      "id": "fly-io-mcp",
+      "name": "Fly.io MCP Server & CLI",
+      "organization": "Fly.io",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "hosting",
+        "gateway"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://fly.io/docs/model-context-protocol/"
+      ],
+      "repo": "https://github.com/superfly/skills",
+      "endpoint": "https://mcp.fly.io",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted `mcp.fly.io` server plus deep `fly mcp` CLI primitives (`fly mcp launch`, `fly mcp proxy`) for running MCP servers on Fly Machines."
+    },
+    {
+      "id": "railway-mcp",
+      "name": "Railway MCP Server",
+      "organization": "Railway",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.railway.com/reference/mcp-server"
+      ],
+      "repo": "https://github.com/railwayapp/railway-skills",
+      "endpoint": "https://mcp.railway.com",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth Railway MCP server and native `railway mcp` CLI for managing deployments, services, environments, and logs."
+    },
+    {
+      "id": "pulumi-mcp",
+      "name": "Pulumi MCP Server",
+      "organization": "Pulumi",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://www.pulumi.com/docs/ai/mcp-server/"
+      ],
+      "repo": "https://github.com/pulumi/agent-skills",
+      "endpoint": "https://mcp.ai.pulumi.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "deployment",
+        "code"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted and open-source Infrastructure-as-Code MCP server for Pulumi previews, stack state, deployments, and registry docs."
+    },
+    {
+      "id": "temporal-mcp",
+      "name": "Temporal MCP Server",
+      "organization": "Temporal",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "token",
+        "none"
+      ],
+      "official_links": [
+        "https://docs.temporal.io/ai"
+      ],
+      "repo": "https://github.com/temporalio/temporal-mcp",
+      "endpoint": "https://docs.temporal.io/api/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions",
+        "telemetry"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Durable execution platform providing an official `temporal-mcp` workflow management server and hosted documentation MCP endpoint."
+    },
+    {
+      "id": "trigger-dev-mcp",
+      "name": "Trigger.dev MCP Server",
+      "organization": "Trigger.dev",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://trigger.dev/docs"
+      ],
+      "repo": "https://github.com/triggerdotdev/skills",
+      "endpoint": "https://mcp.trigger.dev/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "deployment",
+        "write-actions",
+        "telemetry"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Durable TypeScript background-job platform shipping hosted Platform MCP, local CLI MCP, and public Docs MCP endpoints."
+    },
+    {
+      "id": "inngest-mcp",
+      "name": "Inngest MCP Server",
+      "organization": "Inngest",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key",
+        "local-session"
+      ],
+      "official_links": [
+        "https://www.inngest.com/docs/ai-dev-tools/mcp"
+      ],
+      "repo": "https://github.com/inngest/inngest",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "telemetry",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Event-driven durable workflow platform providing Cloud and local Dev Server MCP endpoints for function runs, events, and debugging."
+    },
+    {
+      "id": "n8n-mcp",
+      "name": "n8n Built-in MCP Server & Trigger",
+      "organization": "n8n",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "gateway",
+        "hosting"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.n8n.io/build/ways-of-building-workflows/connect-to-n8n-mcp-server/",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/"
+      ],
+      "endpoint": "https://docs.n8n.io/~gitbook/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "third-party-apps",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Native first-party instance-level MCP server and MCP Server Trigger node exposing n8n workflows as authenticated MCP tools."
+    },
+    {
+      "id": "raycast-mcp",
+      "name": "Raycast MCP (Client & Built-in Server)",
+      "organization": "Raycast",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "local-server",
+        "client-integration"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "local-session",
+        "oauth"
+      ],
+      "official_links": [
+        "https://manual.raycast.com/ai/model-context-protocol"
+      ],
+      "evidence_level": "B",
+      "risk_tags": [
+        "local-files",
+        "personal-data",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Bidirectional official MCP support: Raycast acts both as an MCP client and a built-in macOS MCP server exposing snippets, clipboard, and extensions."
+    },
+    {
+      "id": "ant-design-antv-mcp",
+      "name": "Ant Design & AntV MCP Servers",
+      "organization": "Ant Group (Ant Design / AntV)",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "none"
+      ],
+      "official_links": [
+        "https://ant.design/docs/react/mcp",
+        "https://github.com/antvis/mcp-server-chart"
+      ],
+      "repo": "https://github.com/ant-design/ant-design-cli",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official `antd mcp` component/design-token tooling paired with AntV's first-party chart-generation MCP server (`@antv/mcp-server-chart`)."
+    },
+    {
+      "id": "gitee-mcp",
+      "name": "Gitee MCP Server",
+      "organization": "OSCHINA / Gitee",
+      "service_scope": "mainland-china",
+      "tier": "ecosystem",
+      "category": "dev-cloud",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "token"
+      ],
+      "official_links": [
+        "https://github.com/oschina/mcp-gitee-ent"
+      ],
+      "repo": "https://github.com/oschina/mcp-gitee",
+      "endpoint": "https://api.gitee.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Gitee remote endpoint (`api.gitee.com/mcp`) and open-source MCP servers for Chinese Git repository and enterprise workflows."
+    },
+    {
+      "id": "clickhouse-mcp",
+      "name": "ClickHouse MCP Server",
+      "organization": "ClickHouse",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://clickhouse.com/docs/use-cases/AI/MCP"
+      ],
+      "repo": "https://github.com/ClickHouse/mcp-clickhouse",
+      "endpoint": "https://mcp.clickhouse.cloud/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "telemetry"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official open-source `mcp-clickhouse` and hosted ClickHouse Cloud MCP server for real-time OLAP queries and schema exploration."
+    },
+    {
+      "id": "convex-mcp",
+      "name": "Convex MCP Server",
+      "organization": "Convex",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "local-session",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.convex.dev/ai/convex-mcp-server"
+      ],
+      "repo": "https://github.com/convex/agent-skills",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "code",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Reactive TypeScript backend shipping a native CLI MCP server (`npx convex mcp start`) for tables, functions, logs, and deployments."
+    },
+    {
+      "id": "planetscale-mcp",
+      "name": "PlanetScale MCP Server",
+      "organization": "PlanetScale",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://planetscale.com/docs/connect/mcp"
+      ],
+      "repo": "https://github.com/planetscale/skills",
+      "endpoint": "https://mcp.pscale.dev/mcp/planetscale",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted PlanetScale MCP server exposing MySQL/Vitess and Postgres branches, schemas, and production Query Insights."
+    },
+    {
+      "id": "turso-mcp",
+      "name": "Turso MCP Server",
+      "organization": "Turso",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.turso.tech/integrations/mcp"
+      ],
+      "repo": "https://github.com/tursodatabase/agent-skills",
+      "endpoint": "https://mcp.turso.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Edge SQLite/libSQL database offering both hosted OAuth 2.1 Turso Cloud MCP and embedded local `tursodb --mcp`."
+    },
+    {
+      "id": "pinecone-mcp",
+      "name": "Pinecone MCP Server",
+      "organization": "Pinecone",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://docs.pinecone.io/guides/operations/mcp-server"
+      ],
+      "repo": "https://github.com/pinecone-io/pinecone-mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official `@pinecone-database/mcp` server for vector index management, upserts, cascading search, reranking, and keyless docs search."
+    },
+    {
+      "id": "qdrant-mcp",
+      "name": "Qdrant MCP Server",
+      "organization": "Qdrant",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://qdrant.tech/documentation/qdrant-mcp/"
+      ],
+      "repo": "https://github.com/qdrant/mcp-server-qdrant",
+      "endpoint": "https://api.cloud.qdrant.io/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Qdrant Cloud MCP, open-source `mcp-server-qdrant` semantic memory server, and public Docs MCP endpoint."
+    },
+    {
+      "id": "milvus-zilliz-mcp",
+      "name": "Milvus & Zilliz Cloud MCP Servers",
+      "organization": "Zilliz (Milvus)",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "token",
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://milvus.io/docs/",
+        "https://github.com/zilliztech/zilliz-mcp-server"
+      ],
+      "repo": "https://github.com/zilliztech/mcp-server-milvus",
+      "endpoint": "https://sdk.milvus.io/mcp/",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official first-party MCP servers for open-source Milvus and managed Zilliz Cloud vector databases plus hosted SDK helper MCP."
+    },
+    {
+      "id": "tidb-mcp",
+      "name": "TiDB & TiDB Cloud MCP Server",
+      "organization": "PingCAP",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server",
+        "remote-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.pingcap.com/tidbcloudlake/mcp-server"
+      ],
+      "repo": "https://github.com/pingcap/pytidb",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official distributed SQL/HTAP MCP servers spanning open-source TiDB (`pytidb[mcp]`) and TiDB Cloud Lake."
+    },
+    {
+      "id": "oceanbase-mcp",
+      "name": "OceanBase MCP Server Suite",
+      "organization": "OceanBase (Ant Group)",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio",
+        "sse"
+      ],
+      "auth": [
+        "token"
+      ],
+      "official_links": [
+        "https://github.com/oceanbase/awesome-oceanbase-mcp"
+      ],
+      "repo": "https://github.com/oceanbase/mcp-oceanbase",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "cloud-write"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official first-party suite of MCP servers covering OceanBase SQL/vector operations, OCP, OBCloud, Kubernetes (`okctl`), and `obdiag`."
+    },
+    {
+      "id": "apache-doris-mcp",
+      "name": "Apache Doris MCP Server",
+      "organization": "Apache Software Foundation (Doris)",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "token"
+      ],
+      "official_links": [
+        "https://github.com/apache/doris-mcp-server/blob/master/docs/getting-started/quickstart.md"
+      ],
+      "repo": "https://github.com/apache/doris-mcp-server",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Apache Doris MCP server for real-time analytical database exploration, schema discovery, and MetricFlow semantic layers."
+    },
+    {
+      "id": "motherduck-mcp",
+      "name": "MotherDuck & DuckDB MCP Server",
+      "organization": "MotherDuck",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://motherduck.com/docs/"
+      ],
+      "repo": "https://github.com/motherduckdb/mcp-server-motherduck",
+      "endpoint": "https://api.motherduck.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted MotherDuck Cloud and local DuckDB MCP server (`uvx mcp-server-motherduck`) for fast analytical SQL queries."
+    },
+    {
+      "id": "confluent-mcp",
+      "name": "Confluent Cloud MCP Server",
+      "organization": "Confluent",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.confluent.io/cloud/current/client-apps/mcp.html"
+      ],
+      "repo": "https://github.com/confluentinc/mcp-confluent",
+      "evidence_level": "A",
+      "risk_tags": [
+        "cloud-write",
+        "enterprise-data",
+        "database"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Confluent Cloud MCP server exposing Apache Kafka topics, Schema Registry, connectors, and Flink SQL workflows."
+    },
+    {
+      "id": "dbt-mcp",
+      "name": "dbt MCP Server",
+      "organization": "dbt Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://docs.getdbt.com/docs/dbt-ai/about-mcp"
+      ],
+      "repo": "https://github.com/dbt-labs/dbt-mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "code"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official managed dbt Cloud and self-hosted MCP server exposing dbt Semantic Layer, model lineage, discovery, jobs, and SQL execution."
+    },
+    {
+      "id": "fivetran-mcp",
+      "name": "Fivetran MCP Server",
+      "organization": "Fivetran",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://fivetran.com/docs/mcp-server/"
+      ],
+      "repo": "https://github.com/fivetran/skills",
+      "endpoint": "https://api.fivetran.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth Fivetran MCP server with admin-governed read/write scopes for data connectors, syncs, and ELT pipelines."
+    },
+    {
+      "id": "amplitude-mcp",
+      "name": "Amplitude MCP Server",
+      "organization": "Amplitude",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "none"
+      ],
+      "official_links": [
+        "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+      ],
+      "repo": "https://github.com/amplitude/builder-skills",
+      "endpoint": "https://mcp.amplitude.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Regional US/EU hosted OAuth MCP server for product analytics, anomaly diagnosis, and experiments plus public Docs MCP."
+    },
+    {
+      "id": "mixpanel-mcp",
+      "name": "Mixpanel MCP Server",
+      "organization": "Mixpanel",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.mixpanel.com/docs/mcp"
+      ],
+      "repo": "https://github.com/mixpanel/ai-plugins",
+      "endpoint": "https://mcp.mixpanel.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Multi-region (US/EU/IN) hosted OAuth MCP server exposing Mixpanel funnels, retention, session replays, and event lexicons."
+    },
+    {
+      "id": "hex-mcp",
+      "name": "Hex MCP Server",
+      "organization": "Hex",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://learn.hex.tech/docs/api-integrations/mcp-server"
+      ],
+      "endpoint": "https://app.hex.tech/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "database",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth analytics notebook MCP server supporting interactive charts/tables via the MCP Apps extension."
+    },
+    {
+      "id": "honeycomb-mcp",
+      "name": "Honeycomb MCP Server",
+      "organization": "Honeycomb",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.honeycomb.io/integrations/mcp/"
+      ],
+      "repo": "https://github.com/honeycombio/agent-skill",
+      "endpoint": "https://mcp.honeycomb.io/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "US/EU hosted observability MCP server for querying traces, BubbleUp investigations, SLOs, and OpenTelemetry datasets."
+    },
+    {
+      "id": "axiom-mcp",
+      "name": "Axiom MCP Server",
+      "organization": "Axiom",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://axiom.co/docs/console/intelligence/mcp-server"
+      ],
+      "repo": "https://github.com/axiomhq/skills",
+      "endpoint": "https://mcp.axiom.co/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "US/EU hosted OAuth observability MCP server for APL log queries, dashboards, and incident debugging on Axiom."
+    },
+    {
+      "id": "pagerduty-mcp",
+      "name": "PagerDuty Remote MCP Server",
+      "organization": "PagerDuty",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "data-observability",
+      "capabilities": [
+        "remote-server",
+        "monitoring"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://developer.pagerduty.com/docs/mcp-tooling-remote-server"
+      ],
+      "endpoint": "https://mcp.pagerduty.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "telemetry",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth MCP server for incident triage, on-call schedules, services, and escalation policies (superseding archived OSS repo)."
+    },
+    {
+      "id": "airtable-mcp",
+      "name": "Airtable MCP Server",
+      "organization": "Airtable",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth",
+        "token"
+      ],
+      "official_links": [
+        "https://airtable.com/developers/agents/mcp/getting-started"
+      ],
+      "repo": "https://github.com/Airtable/skills",
+      "endpoint": "https://mcp.airtable.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "database",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted MCP server with granular OAuth/PAT scoping for Airtable bases, tables, schemas, records, and interfaces."
+    },
+    {
+      "id": "miro-mcp",
+      "name": "Miro MCP Server",
+      "organization": "Miro",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://developers.miro.com/docs"
+      ],
+      "repo": "https://github.com/miroapp/miro-ai",
+      "endpoint": "https://mcp.miro.com/",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official OAuth 2.1 remote MCP server for reading and generating Miro boards, diagrams, prototypes, and architecture specs."
+    },
+    {
+      "id": "framer-mcp",
+      "name": "Framer MCP",
+      "organization": "Framer",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://www.framer.com/mcp"
+      ],
+      "endpoint": "https://mcp.framer.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions",
+        "deployment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth MCP server enabling coding agents to update Framer layouts, React components, and CMS collections with safe pre-publish staging."
+    },
+    {
+      "id": "retool-mcp",
+      "name": "Retool MCP Server",
+      "organization": "Retool",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server",
+        "gateway"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.retool.com/org-users/guides/mcp"
+      ],
+      "endpoint": "https://mcp.retool.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official RBAC-governed Retool MCP server exposing workspace apps, workflows, and internal operational tools to AI agents."
+    },
+    {
+      "id": "granola-mcp",
+      "name": "Granola MCP",
+      "organization": "Granola",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://www.granola.ai/mcp"
+      ],
+      "endpoint": "https://mcp.granola.ai/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "personal-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth MCP server granting AI agents authenticated access to Granola meeting notes and transcripts."
+    },
+    {
+      "id": "attio-mcp",
+      "name": "Attio MCP",
+      "organization": "Attio",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.attio.com/"
+      ],
+      "endpoint": "https://mcp.attio.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "personal-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth MCP server for querying and updating Attio CRM objects, notes, deals, and workspace records."
+    },
+    {
+      "id": "clay-mcp",
+      "name": "Clay MCP",
+      "organization": "Clay",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.clay.com/"
+      ],
+      "endpoint": "https://api.clay.com/v3/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "personal-data",
+        "third-party-apps"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted OAuth DCR MCP server exposing Clay GTM company/contact enrichment workflows across 150+ data providers."
+    },
+    {
+      "id": "kintone-cybozu-mcp",
+      "name": "kintone & Cybozu MCP Servers",
+      "organization": "Cybozu",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "workplace-saas",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key",
+        "none"
+      ],
+      "official_links": [
+        "https://cybozu.dev/",
+        "https://github.com/garoon/garoon-mcp-server"
+      ],
+      "repo": "https://github.com/kintone/mcp-server",
+      "endpoint": "https://mcp.cybozu.dev/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Apache-2.0 MCP servers for kintone and Garoon enterprise platforms plus Cybozu's hosted Documentation MCP endpoint."
+    },
+    {
+      "id": "line-bot-mcp",
+      "name": "LINE Bot MCP Server",
+      "organization": "LY Corporation / LINE",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "workplace-saas",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "token"
+      ],
+      "official_links": [
+        "https://developers.line.biz/en/news/2025/04/14/line-bot-mcp-server/"
+      ],
+      "repo": "https://github.com/line/line-bot-mcp-server",
+      "evidence_level": "A",
+      "risk_tags": [
+        "personal-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "First-party LY Corporation MCP server connecting AI agents directly to the LINE Official Account Messaging API."
+    },
+    {
+      "id": "unreal-engine-mcp",
+      "name": "Unreal MCP (Unreal Engine & UEFN)",
+      "organization": "Epic Games",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "creative-3d",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "local-session"
+      ],
+      "official_links": [
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor",
+        "https://dev.epicgames.com/documentation/en-us/fortnite/uefn-mcp"
+      ],
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Native built-in `ModelContextProtocol` editor plugin in Unreal Engine 5.8/5.9+ and UEFN exposing actors, Blueprints, materials, PCG, and Verse."
+    },
+    {
+      "id": "unity-mcp",
+      "name": "Unity MCP Server",
+      "organization": "Unity Technologies",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "creative-3d",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "local-session"
+      ],
+      "official_links": [
+        "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.4/manual/integration/unity-mcp-get-started.html"
+      ],
+      "repo": "https://github.com/Unity-Technologies/skills",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official in-editor Unity 6+ MCP server (`com.unity.ai.assistant`) for scene hierarchy inspection, GameObject/component editing, and console logs."
+    },
+    {
+      "id": "blender-lab-mcp",
+      "name": "Blender Lab MCP Server",
+      "organization": "Blender Foundation",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "creative-3d",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "local-session"
+      ],
+      "official_links": [
+        "https://www.blender.org/lab/mcp-server/"
+      ],
+      "repo": "https://projects.blender.org/lab/blender_mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "code",
+        "local-files",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Blender Foundation Lab MCP server (Blender 5.1+) exposing scene inspection and unsandboxed `bpy` Python execution (distinct from community wrappers)."
+    },
+    {
+      "id": "adobe-mcp",
+      "name": "Adobe Creativity & Enterprise MCP Servers",
+      "organization": "Adobe",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "creative-3d",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://experienceleague.adobe.com/en/docs/target/using/mcp/target-mcp"
+      ],
+      "repo": "https://github.com/adobe/skills",
+      "endpoint": "https://adobe-creativity.adobe.io/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth 2.1 MCP servers covering Adobe Creativity (Photoshop, Illustrator, Firefly, Premiere, Express), Brand Intelligence, and Target."
+    },
+    {
+      "id": "autodesk-mcp",
+      "name": "Autodesk MCP Servers (Product Help & APS)",
+      "organization": "Autodesk",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "creative-3d",
+      "capabilities": [
+        "remote-server",
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "none"
+      ],
+      "official_links": [
+        "https://www.autodesk.com/company/autodesk-ai/mcp-servers",
+        "https://help.autodesk.com/view/ADSKMCP/ENU/"
+      ],
+      "repo": "https://github.com/autodesk-platform-services/aps-mcp-server-python",
+      "endpoint": "https://developer.api.autodesk.com/knowledge/public/v1/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "enterprise-data",
+        "read-only"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official Autodesk Product Help MCP endpoint for AutoCAD/Revit/Fusion plus Autodesk Platform Services (APS) OAuth 2.1 reference MCP servers."
+    },
+    {
+      "id": "runway-mcp",
+      "name": "Runway MCP Servers (Creative & Dev)",
+      "organization": "Runway",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "creative-3d",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.dev.runwayml.com/guides/mcp"
+      ],
+      "endpoint": "https://mcp.runwayml.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Dual hosted OAuth MCP servers covering Runway Creative image/video generation (`mcp.runwayml.com/mcp`) and Dev API tasks (`dev.runwayml.com/mcp`)."
+    },
+    {
+      "id": "plaid-mcp",
+      "name": "Plaid MCP Server",
+      "organization": "Plaid",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://plaid.com/docs/resources/mcp/"
+      ],
+      "repo": "https://github.com/plaid/ai-coding-toolkit",
+      "endpoint": "https://api.dashboard.plaid.com/mcp/",
+      "evidence_level": "A",
+      "risk_tags": [
+        "financial-data",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted Production Dashboard MCP server for Item diagnostics and analytics plus official local Sandbox MCP server."
+    },
+    {
+      "id": "ramp-mcp",
+      "name": "Ramp MCP Server",
+      "organization": "Ramp",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://docs.ramp.com/developer-api/v1/ramp-mcp"
+      ],
+      "repo": "https://github.com/ramp-public/skills",
+      "endpoint": "https://mcp.ramp.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "financial-data",
+        "payment",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth MCP server exposing 200+ corporate spend, card, bill, accounting, and reimbursement tools on Ramp."
+    },
+    {
+      "id": "coinbase-cdp-mcp",
+      "name": "Coinbase CDP & x402 Payments MCP",
+      "organization": "Coinbase",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.cdp.coinbase.com/ai-agents/cdp-for-agents/cdp-mcp"
+      ],
+      "repo": "https://github.com/coinbase/agents",
+      "endpoint": "https://agents.coinbase.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "payment",
+        "financial-data",
+        "credentials",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official hosted Coinbase MCP, x402 Bazaar discovery MCP, and local AgentKit/Payments MCP servers for onchain agent payments."
+    },
+    {
+      "id": "adyen-mcp",
+      "name": "Adyen MCP Server",
+      "organization": "Adyen",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "local-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.adyen.com/development-resources/mcp-server/"
+      ],
+      "repo": "https://github.com/Adyen/adyen-mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "payment",
+        "financial-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Official open-source Adyen MCP server exposing enterprise Checkout and Management payment APIs."
+    },
+    {
+      "id": "mercury-mcp",
+      "name": "Mercury MCP",
+      "organization": "Mercury",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://mercury.com/mcp"
+      ],
+      "endpoint": "https://mcp.mercury.com/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "financial-data",
+        "payment"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Hosted OAuth startup banking MCP server for balances, transactions, and cards, staging transfers for human dashboard approval."
+    },
+    {
+      "id": "freee-mcp",
+      "name": "freee Remote MCP Server",
+      "organization": "freee K.K.",
+      "service_scope": "international",
+      "tier": "ecosystem",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server",
+        "local-server"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://github.com/freee/freee-mcp/blob/main/README.md"
+      ],
+      "repo": "https://github.com/freee/freee-mcp",
+      "endpoint": "https://mcp.freee.co.jp/mcp",
+      "evidence_level": "A",
+      "risk_tags": [
+        "financial-data",
+        "enterprise-data",
+        "write-actions"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Japan's leading cloud ERP/accounting/HR SaaS shipping an OAuth hosted MCP server and open-source repository covering ~270 APIs."
+    },
+    {
+      "id": "money-forward-mcp",
+      "name": "Money Forward Cloud MCP Server",
+      "organization": "Money Forward, Inc.",
+      "service_scope": "international",
+      "tier": "ecosystem",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "remote-server"
+      ],
+      "transports": [
+        "streamable-http"
+      ],
+      "auth": [
+        "oauth"
+      ],
+      "official_links": [
+        "https://developers.biz.moneyforward.com/mcp/"
+      ],
+      "endpoint": "https://beta.mcp.developers.biz.moneyforward.com/mcp/ca/v3",
+      "evidence_level": "A",
+      "risk_tags": [
+        "financial-data",
+        "enterprise-data"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "Major Japanese cloud accounting SaaS exposing OAuth-authenticated hosted remote MCP endpoints for Cloud Accounting and Admin."
+    },
+    {
+      "id": "toss-payments-mcp",
+      "name": "Toss Payments & AppsInToss MCP",
+      "organization": "Toss (Viva Republica)",
+      "service_scope": "international",
+      "tier": "ecosystem",
+      "category": "commerce-vertical",
+      "capabilities": [
+        "local-server",
+        "docs-server"
+      ],
+      "transports": [
+        "stdio"
+      ],
+      "auth": [
+        "none",
+        "api-key"
+      ],
+      "official_links": [
+        "https://docs.tosspayments.com/guides/v2/get-started/llms-guide",
+        "https://www.npmjs.com/package/@tosspayments/integration-guide-mcp"
+      ],
+      "repo": "https://github.com/toss/apps-in-toss-ax",
+      "evidence_level": "A",
+      "risk_tags": [
+        "read-only",
+        "code"
+      ],
+      "last_checked": "2026-12-17",
+      "notes": "South Korean fintech leader providing an official payment integration-guide MCP server and the `apps-in-toss-ax` mini-app toolkit."
     }
   ],
   "agent_skills": [
@@ -4579,6 +8017,1426 @@
       "evidence_level": "B",
       "last_checked": "2026-12-17",
       "notes": "Official Meituan open-source SKILL.md client skill for Meituan Paotui errands; consumer Waimai/Dianping skills remain community-only."
+    },
+    {
+      "id": "thinking-machines-skills",
+      "name": "Thinking Machines Lab Tinker Skills",
+      "organization": "Thinking Machines Lab",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo",
+        "marketplace"
+      ],
+      "official_links": [
+        "https://github.com/thinking-machines-lab/tinker-cookbook"
+      ],
+      "evidence_level": "B",
+      "last_checked": "2026-12-17",
+      "notes": "Frontier AI neolab's official Claude Code plugin marketplace and skills (`/tinker:research`, `/tinker:debug`, `/tinker:rollout-ui`) in `tinker-cookbook`."
+    },
+    {
+      "id": "world-labs-skills",
+      "name": "World Labs Agent Skills",
+      "organization": "World Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.atlas.worldlabs.ai/"
+      ],
+      "repo": "https://github.com/worldlabsai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Spatial intelligence neolab's official `worldlabsai/skills` repository pairing SKILL.md workflows with the Atlas MCP server."
+    },
+    {
+      "id": "harmonic-aristotle-skills",
+      "name": "Harmonic Aristotle Agent Skill",
+      "organization": "Harmonic",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "cli-package"
+      ],
+      "official_links": [
+        "https://aristotle.harmonic.fun/agent-setup.md",
+        "https://pypi.org/project/aristotlelib/"
+      ],
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official agent setup skill and CLI (`aristotlelib`) guiding coding agents through formal Lean 4 verification on Harmonic's Aristotle engine."
+    },
+    {
+      "id": "parallel-web-skills",
+      "name": "Parallel Web Systems Agent Skills",
+      "organization": "Parallel Web Systems",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.parallel.ai/"
+      ],
+      "repo": "https://github.com/parallel-web/parallel-agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official AI web-search and deep-research SKILL.md plugins complementing Parallel's hosted Search and Task MCP servers."
+    },
+    {
+      "id": "huggingface-skills",
+      "name": "Hugging Face Skills",
+      "organization": "Hugging Face",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "cli-package"
+      ],
+      "official_links": [
+        "https://huggingface.co/docs/hub/agents-mcp"
+      ],
+      "repo": "https://github.com/huggingface/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Hugging Face modular TRL, training, evaluation, and Hub workflow skills installable via `hf skills add`."
+    },
+    {
+      "id": "elevenlabs-skills",
+      "name": "ElevenLabs Agent Skills & Plugin",
+      "organization": "ElevenLabs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://elevenlabs.io/docs/eleven-api/resources/agent-tooling",
+        "https://github.com/elevenlabs/plugin"
+      ],
+      "repo": "https://github.com/elevenlabs/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official ElevenLabs SKILL.md library and agent plugin for voice synthesis, audio pipelines, and conversational voice agents."
+    },
+    {
+      "id": "cartesia-skills",
+      "name": "Cartesia Agent Skills",
+      "organization": "Cartesia",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.cartesia.ai/"
+      ],
+      "repo": "https://github.com/cartesia-ai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Cartesia SKILL.md library for low-latency Sonic voice synthesis and real-time voice-agent integration."
+    },
+    {
+      "id": "deepgram-skills",
+      "name": "Deepgram Agent Skills",
+      "organization": "Deepgram",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://developers.deepgram.com/"
+      ],
+      "repo": "https://github.com/deepgram/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Deepgram SKILL.md skills for streaming STT, TTS, and voice-agent API integration."
+    },
+    {
+      "id": "assemblyai-skills",
+      "name": "AssemblyAI Agent Skill",
+      "organization": "AssemblyAI",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://www.assemblyai.com/docs/"
+      ],
+      "repo": "https://github.com/AssemblyAI/assemblyai-skill",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official AssemblyAI SKILL.md package for audio transcription, speaker diarization, and speech intelligence workflows."
+    },
+    {
+      "id": "kling-ai-skills",
+      "name": "Kling AI Agent Skills",
+      "organization": "Kuaishou / Kling AI",
+      "service_scope": "mainland-china / international",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://github.com/klingai-tech/claude-plugin",
+        "https://github.com/klingai-tech/claude-plugin-cn"
+      ],
+      "repo": "https://github.com/klingai-tech/skills",
+      "editions": [
+        {
+          "name": "Kling AI Mainland China",
+          "service_scope": "mainland-china",
+          "domains": [
+            "klingai.com"
+          ]
+        },
+        {
+          "name": "Kling AI Global",
+          "service_scope": "international",
+          "domains": [
+            "kling.ai"
+          ]
+        }
+      ],
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Kling AI video/image generation SKILL.md skills and regional Claude plugins for China and Global accounts."
+    },
+    {
+      "id": "stepfun-skills",
+      "name": "StepFun StepAudio Skills",
+      "organization": "StepFun",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://github.com/stepfun-ai/StepAudio-Skills"
+      ],
+      "evidence_level": "B",
+      "last_checked": "2026-12-17",
+      "notes": "Official StepFun SKILL.md package covering TTS, ASR, and Step-Audio-R1 speech model workflows."
+    },
+    {
+      "id": "modal-skills",
+      "name": "Modal Agent Skills (Modal Dojo)",
+      "organization": "Modal Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "cli-package"
+      ],
+      "official_links": [
+        "https://modal.com/docs"
+      ],
+      "repo": "https://github.com/modal-labs/modal-dojo",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Modal serverless GPU and Sandbox skills distributed via `modal skills install` and `modal-labs/modal-dojo`."
+    },
+    {
+      "id": "wandb-skills",
+      "name": "Weights & Biases Agent Skills",
+      "organization": "Weights & Biases",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.wandb.ai/"
+      ],
+      "repo": "https://github.com/wandb/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `wandb/skills` SKILL.md library for ML experiment analysis, model registry tasks, and Weave tracing."
+    },
+    {
+      "id": "fal-ai-skills",
+      "name": "Fal.ai Agent Skills",
+      "organization": "Fal.ai",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://fal.ai/docs"
+      ],
+      "repo": "https://github.com/fal-ai-community/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Fal.ai managed SKILL.md plugins for generative image, video, audio, and 3D model pipelines."
+    },
+    {
+      "id": "baseten-skills",
+      "name": "Baseten Agent Skills",
+      "organization": "Baseten",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://github.com/basetenlabs/baseten-skills"
+      ],
+      "evidence_level": "B",
+      "last_checked": "2026-12-17",
+      "notes": "Official `basetenlabs/baseten-skills` SKILL.md library for Truss model packaging, deployment, and production inference."
+    },
+    {
+      "id": "langchain-skills",
+      "name": "LangChain & LangSmith Skills",
+      "organization": "LangChain",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://python.langchain.com/docs/concepts/mcp/"
+      ],
+      "repo": "https://github.com/langchain-ai/langchain-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official LangChain, LangGraph, and LangSmith SKILL.md workflows and agent plugins in `langchain-ai/langchain-skills`."
+    },
+    {
+      "id": "pydantic-skills",
+      "name": "Pydantic AI & Logfire Skills",
+      "organization": "Pydantic",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://pydantic.dev/docs/logfire/guides/mcp-server"
+      ],
+      "repo": "https://github.com/pydantic/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `pydantic/skills` plugin suite pairing Logfire tracing and Pydantic AI agent best practices with MCP."
+    },
+    {
+      "id": "mastra-skills",
+      "name": "Mastra Agent Skills",
+      "organization": "Mastra",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "platform-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://mastra.ai/docs/connections/mcp"
+      ],
+      "repo": "https://github.com/mastra-ai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `mastra-ai/skills` SKILL.md packages for building TypeScript AI agents, workflows, and MCP servers with Mastra."
+    },
+    {
+      "id": "letta-skills",
+      "name": "Letta Agent Skills",
+      "organization": "Letta",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.letta.com/v1-sdk/tools/mcp-tools"
+      ],
+      "repo": "https://github.com/letta-ai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Letta SKILL.md library and agent-scoped `${MEMORY_DIR}/skills/` support inside Letta Code."
+    },
+    {
+      "id": "daytona-skills",
+      "name": "Daytona Agent Skills",
+      "organization": "Daytona",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "built-in"
+      ],
+      "official_links": [
+        "https://www.daytona.io/docs/en/agent-skills"
+      ],
+      "evidence_level": "B",
+      "last_checked": "2026-12-17",
+      "notes": "Official Daytona Agent Skills documentation for managing stateful AI agent sandboxes and preview environments."
+    },
+    {
+      "id": "browser-use-skills",
+      "name": "Browser Use Harness Skills",
+      "organization": "Browser Use",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.browser-use.com/integrations/mcp-server"
+      ],
+      "repo": "https://github.com/browser-use/browser-harness",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `browser-use/browser-harness` SKILL.md workflows for autonomous browser tasks alongside Browser Use MCP."
+    },
+    {
+      "id": "langfuse-skills",
+      "name": "Langfuse Agent Skills",
+      "organization": "Langfuse",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://langfuse.com/docs/api-and-data-platform/features/mcp-server"
+      ],
+      "repo": "https://github.com/langfuse/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `langfuse/skills` SKILL.md library also auto-delivered via the Langfuse MCP Skills extension."
+    },
+    {
+      "id": "braintrust-skills",
+      "name": "Braintrust Agent Skills",
+      "organization": "Braintrust",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://www.braintrust.dev/docs"
+      ],
+      "repo": "https://github.com/braintrustdata/braintrust-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official closed-loop AI evaluation SKILL.md workflows (`agent-auto-improvement`, `skill-health`, instrumentation audits)."
+    },
+    {
+      "id": "firecrawl-skills",
+      "name": "Firecrawl Agent Skills",
+      "organization": "Firecrawl",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.firecrawl.dev/mcp-server"
+      ],
+      "repo": "https://github.com/firecrawl/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `firecrawl/skills` SKILL.md library also served natively via the `io.modelcontextprotocol/skills` MCP extension."
+    },
+    {
+      "id": "exa-skills",
+      "name": "Exa Agent Skills",
+      "organization": "Exa",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.exa.ai/reference/exa-mcp"
+      ],
+      "repo": "https://github.com/exa-labs/exa-mcp-server",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `exa-agent` and search `SKILL.md` skills bundled in `exa-labs/exa-mcp-server` for multi-step neural research."
+    },
+    {
+      "id": "tavily-skills",
+      "name": "Tavily Agent Skills",
+      "organization": "Tavily",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.tavily.com/documentation/mcp"
+      ],
+      "repo": "https://github.com/tavily-ai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `tavily-ai/skills` SKILL.md library paired with Tavily Search MCP and `docs.tavily.com/agents.md`."
+    },
+    {
+      "id": "apify-skills",
+      "name": "Apify Agent Skills",
+      "organization": "Apify",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.apify.com/platform/integrations/mcp"
+      ],
+      "repo": "https://github.com/apify/agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `apify/agent-skills` progressive-disclosure SKILL.md packages for Actor scraping and automation workflows."
+    },
+    {
+      "id": "bright-data-skills",
+      "name": "Bright Data Agent Skills",
+      "organization": "Bright Data",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "ai-lab-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.brightdata.com/mcp-server/overview"
+      ],
+      "repo": "https://github.com/brightdata/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `brightdata/skills` SKILL.md workflows for SERP search, web extraction, and structured dataset queries."
+    },
+    {
+      "id": "mistral-vibe-skills",
+      "name": "Mistral Vibe Skills & Plugins",
+      "organization": "Mistral AI",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.mistral.ai/vibe/code/cli/skills/"
+      ],
+      "repo": "https://github.com/mistralai/mistral-vibe",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Mistral Vibe CLI and work host supporting `.vibe/skills/` SKILL.md packages and modular plugins."
+    },
+    {
+      "id": "xai-grok-build-skills",
+      "name": "xAI Grok Build Skills & Plugins",
+      "organization": "xAI",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.x.ai/build/overview"
+      ],
+      "repo": "https://github.com/xai-org/grok-build",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Open-source Rust `grok-build` agent harness loading `.grok/skills/` SKILL.md packages and native plugin bundles."
+    },
+    {
+      "id": "poolside-skills",
+      "name": "Poolside Agent CLI Skills",
+      "organization": "Poolside",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.poolside.ai/configure/skills",
+        "https://docs.poolside.ai/configure/mcp-servers"
+      ],
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Poolside's `pool` agent CLI natively discovers open-standard SKILL.md files in `.agents/skills/` and `~/.config/poolside/skills/`."
+    },
+    {
+      "id": "nous-hermes-skills",
+      "name": "Nous Research Hermes Agent Skills",
+      "organization": "Nous Research",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://hermes-agent.nousresearch.com/"
+      ],
+      "repo": "https://github.com/NousResearch/hermes-agent",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Open-source Hermes Agent runtime supporting modular SKILL.md packages and community/official extension plugins."
+    },
+    {
+      "id": "prime-intellect-skills",
+      "name": "Prime Intellect Agent Skills",
+      "organization": "Prime Intellect",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://github.com/PrimeIntellect-ai/prime-agent"
+      ],
+      "evidence_level": "B",
+      "last_checked": "2026-12-17",
+      "notes": "Open-source `prime-agent` harness pairing SKILL.md skills with REPL-integrated OAuth/PKCE MCP tools."
+    },
+    {
+      "id": "factory-droid-skills",
+      "name": "Factory Droid Skills & Plugins",
+      "organization": "Factory",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.factory.ai/cli/configuration/skills",
+        "https://docs.factory.ai/cli/configuration/mcp"
+      ],
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Factory Droid harness natively supporting `.factory/skills/` SKILL.md creation (`/create-skill`), plugins, and MCP integration."
+    },
+    {
+      "id": "augment-code-skills",
+      "name": "Augment Code Agent Skills",
+      "organization": "Augment Code",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "agent-host",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "built-in",
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.augmentcode.com/cli/skills",
+        "https://docs.augmentcode.com/setup-augment/mcp"
+      ],
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Enterprise codebase agent supporting open-standard SKILL.md across `.augment/skills/`, `.claude/skills/`, and `.agents/skills/`."
+    },
+    {
+      "id": "gitlab-skills",
+      "name": "GitLab Agent Skills",
+      "organization": "GitLab",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "cli-package"
+      ],
+      "official_links": [
+        "https://docs.gitlab.com/user/duo_agent_platform/customize/agent_skills/"
+      ],
+      "repo": "https://gitlab.com/gitlab-org/ai/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official GitLab Duo SKILL.md skills and `glab skills install` workflow covering DevSecOps, MR reviews, and CI pipelines."
+    },
+    {
+      "id": "clickhouse-skills",
+      "name": "ClickHouse Agent Skills",
+      "organization": "ClickHouse",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://clickhouse.com/docs/use-cases/AI/MCP"
+      ],
+      "repo": "https://github.com/ClickHouse/agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `ClickHouse/agent-skills` SKILL.md best practices for schema design, query optimization, and OLAP operations."
+    },
+    {
+      "id": "convex-skills",
+      "name": "Convex Agent Skills",
+      "organization": "Convex",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.convex.dev/ai/convex-mcp-server"
+      ],
+      "repo": "https://github.com/convex/agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `convex/agent-skills` suite (`convex-design`, `convex-setup-auth`, `convex-security-audit`, `convex-migration-helper`)."
+    },
+    {
+      "id": "planetscale-skills",
+      "name": "PlanetScale Agent Skills",
+      "organization": "PlanetScale",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://planetscale.com/docs/connect/mcp"
+      ],
+      "repo": "https://github.com/planetscale/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `planetscale/skills` operational SKILL.md packages for MySQL/Vitess and Postgres branching and query tuning."
+    },
+    {
+      "id": "turso-skills",
+      "name": "Turso Agent Skills",
+      "organization": "Turso",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.turso.tech/integrations/mcp"
+      ],
+      "repo": "https://github.com/tursodatabase/agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `tursodatabase/agent-skills` SKILL.md packages for edge SQLite/libSQL and Turso Cloud workflows."
+    },
+    {
+      "id": "pinecone-skills",
+      "name": "Pinecone Agent Skills",
+      "organization": "Pinecone",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.pinecone.io/guides/operations/mcp-server"
+      ],
+      "repo": "https://github.com/pinecone-io/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `pinecone-io/skills` SKILL.md library for vector index design, RAG retrieval, and reranking best practices."
+    },
+    {
+      "id": "clerk-skills",
+      "name": "Clerk Agent Skills",
+      "organization": "Clerk",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://clerk.com/docs"
+      ],
+      "repo": "https://github.com/clerk/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `clerk/skills` SKILL.md library for adding authentication, organizations, and billing to modern web apps."
+    },
+    {
+      "id": "workos-skills",
+      "name": "WorkOS Agent Skills",
+      "organization": "WorkOS",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "cli-package"
+      ],
+      "official_links": [
+        "https://workos.com/docs"
+      ],
+      "repo": "https://github.com/workos/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `workos/skills` library for AuthKit, enterprise SSO, Directory Sync, and MCP OAuth 2.1 integration."
+    },
+    {
+      "id": "auth0-skills",
+      "name": "Auth0 Agent Skills",
+      "organization": "Auth0 (Okta)",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://auth0.com/docs"
+      ],
+      "repo": "https://github.com/auth0/agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official cross-agent `auth0/agent-skills` library for Auth0 authentication, tenant setup, and Auth for MCP patterns."
+    },
+    {
+      "id": "resend-skills",
+      "name": "Resend Agent Skills",
+      "organization": "Resend",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://resend.com/docs/mcp-server"
+      ],
+      "repo": "https://github.com/resend/resend-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `resend/resend-skills` SKILL.md library for transactional email, React Email templates, and webhook setup."
+    },
+    {
+      "id": "fly-io-skills",
+      "name": "Fly.io Agent Skills",
+      "organization": "Fly.io",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://fly.io/docs/model-context-protocol/"
+      ],
+      "repo": "https://github.com/superfly/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `superfly/skills` SKILL.md library for deploying apps, Machines, volumes, and remote MCP servers on Fly.io."
+    },
+    {
+      "id": "railway-skills",
+      "name": "Railway Agent Skills",
+      "organization": "Railway",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://docs.railway.com/reference/mcp-server"
+      ],
+      "repo": "https://github.com/railwayapp/railway-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `railwayapp/railway-skills` (`use-railway`) SKILL.md workflows for full-stack Railway deployments and CLI management."
+    },
+    {
+      "id": "buildkite-skills",
+      "name": "Buildkite Agent Skills",
+      "organization": "Buildkite",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://buildkite.com/docs/apis/mcp-server"
+      ],
+      "repo": "https://github.com/buildkite/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official modular `buildkite/skills` SKILL.md library for CI pipeline authoring, build triage, and log diagnosis."
+    },
+    {
+      "id": "semgrep-skills",
+      "name": "Semgrep Security Skills",
+      "organization": "Semgrep",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "checks-hooks"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://semgrep.dev/docs/"
+      ],
+      "repo": "https://github.com/semgrep/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `semgrep/skills` SKILL.md guardrails and hooks for automated AppSec and SAST verification in coding agents."
+    },
+    {
+      "id": "launchdarkly-skills",
+      "name": "LaunchDarkly Agent Skills",
+      "organization": "LaunchDarkly",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://launchdarkly.com/docs"
+      ],
+      "repo": "https://github.com/launchdarkly/ai-tooling",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `launchdarkly/ai-tooling` SKILL.md packages (`flag-cleanup`, `guarded-rollout`) for feature flag lifecycle automation."
+    },
+    {
+      "id": "dbt-skills",
+      "name": "dbt Agent Skills",
+      "organization": "dbt Labs",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.getdbt.com/docs/dbt-ai/about-mcp"
+      ],
+      "repo": "https://github.com/dbt-labs/dbt-agent-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `dbt-labs/dbt-agent-skills` SKILL.md workflows for analytics engineering, Semantic Layer queries, and model migrations."
+    },
+    {
+      "id": "airtable-skills",
+      "name": "Airtable Agent Skills",
+      "organization": "Airtable",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://airtable.com/developers/agents/mcp/getting-started"
+      ],
+      "repo": "https://github.com/Airtable/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `Airtable/skills` SKILL.md and plugin library paired with Airtable's hosted OAuth MCP server."
+    },
+    {
+      "id": "miro-skills",
+      "name": "Miro AI Skills",
+      "organization": "Miro",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://developers.miro.com/docs"
+      ],
+      "repo": "https://github.com/miroapp/miro-ai",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `miroapp/miro-ai` SKILL.md workflows (`miro-code-review`, `miro-code-spec`, `miro-code-explain-on-board`) backed by Miro MCP."
+    },
+    {
+      "id": "amplitude-skills",
+      "name": "Amplitude Builder Skills",
+      "organization": "Amplitude",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+      ],
+      "repo": "https://github.com/amplitude/builder-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `amplitude/builder-skills` SKILL.md workflows for anomaly diagnosis, tracking-plan audits, and experiment monitoring."
+    },
+    {
+      "id": "mixpanel-skills",
+      "name": "Mixpanel AI Plugins & Skills",
+      "organization": "Mixpanel",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.mixpanel.com/docs/mcp"
+      ],
+      "repo": "https://github.com/mixpanel/ai-plugins",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `mixpanel/ai-plugins` SKILL.md and Claude Code plugin marketplace pairing product analytics workflows with Mixpanel MCP."
+    },
+    {
+      "id": "fivetran-skills",
+      "name": "Fivetran Agent Skills",
+      "organization": "Fivetran",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://fivetran.com/docs/mcp-server/"
+      ],
+      "repo": "https://github.com/fivetran/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `fivetran/skills` SKILL.md plugins for ELT pipeline management and warehouse analytics."
+    },
+    {
+      "id": "ramp-skills",
+      "name": "Ramp Agent Skills",
+      "organization": "Ramp",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.ramp.com/developer-api/v1/ramp-mcp"
+      ],
+      "repo": "https://github.com/ramp-public/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `ramp-public/skills` SKILL.md workflows complementing Ramp's hosted corporate finance MCP server."
+    },
+    {
+      "id": "coinbase-skills",
+      "name": "Coinbase Agent Skills",
+      "organization": "Coinbase",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.cdp.coinbase.com/ai-agents/cdp-for-agents/cdp-mcp"
+      ],
+      "repo": "https://github.com/coinbase/agents",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official multi-skill SKILL.md router (`coinbase`, `coinbase-cli`, `coinbase-mcp`, `wallet-mcp`) for CDP and x402 agent workflows."
+    },
+    {
+      "id": "unity-skills",
+      "name": "Unity Official Agent Skills",
+      "organization": "Unity Technologies",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "cli-skills",
+        "prompt-workflows"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.4/manual/integration/unity-mcp-get-started.html"
+      ],
+      "repo": "https://github.com/Unity-Technologies/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `Unity-Technologies/skills` SKILL.md library for Unity CLI, UI Toolkit, and BIRP-to-URP migration workflows."
+    },
+    {
+      "id": "adobe-skills",
+      "name": "Adobe Official Agent Skills",
+      "organization": "Adobe",
+      "service_scope": "global",
+      "tier": "core",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://experienceleague.adobe.com/en/docs/target/using/mcp/target-mcp"
+      ],
+      "repo": "https://github.com/adobe/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official Apache-2.0 `adobe/skills` SKILL.md plugins spanning Creative Cloud, Illustrator, AEM, and Adobe Commerce."
+    },
+    {
+      "id": "freee-skills",
+      "name": "freee API Agent Skill",
+      "organization": "freee K.K.",
+      "service_scope": "international",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "mcp-backed-skills"
+      ],
+      "distribution": [
+        "git-repo",
+        "npx-skills"
+      ],
+      "official_links": [
+        "https://github.com/freee/freee-mcp/blob/main/README.md"
+      ],
+      "repo": "https://github.com/freee/freee-mcp",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `freee-api-skill` SKILL.md bundled in `freee/freee-mcp` (`npx skills add freee/freee-mcp`) for Japan accounting and HR APIs."
+    },
+    {
+      "id": "trigger-dev-skills",
+      "name": "Trigger.dev Agent Skills",
+      "organization": "Trigger.dev",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://trigger.dev/docs"
+      ],
+      "repo": "https://github.com/triggerdotdev/skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `triggerdotdev/skills` SKILL.md library for durable TypeScript background jobs and AI workflows."
+    },
+    {
+      "id": "inngest-skills",
+      "name": "Inngest Agent Skills & Plugin",
+      "organization": "Inngest",
+      "service_scope": "global",
+      "tier": "ecosystem",
+      "category": "vendor-skills",
+      "skill_format": [
+        "SKILL.md",
+        "plugins-extensions"
+      ],
+      "distribution": [
+        "git-repo"
+      ],
+      "official_links": [
+        "https://www.inngest.com/docs/ai-dev-tools/mcp"
+      ],
+      "repo": "https://github.com/inngest/inngest-skills",
+      "evidence_level": "A",
+      "last_checked": "2026-12-17",
+      "notes": "Official `inngest/inngest-skills` repository and Claude Code plugin bundling 14 durable-function SKILL.md guides."
     }
   ],
   "china_vertical_apps": [
@@ -5200,13 +10058,16 @@
       "mcp_status": "not-confirmed",
       "skill_status": "none-found",
       "evidence_level": "X",
+      "supporting_links": [
+        "https://github.com/jd-opensource/jd-aipay-skill"
+      ],
       "risk_tags": [
         "cookies-scraping",
         "payment",
         "personal-data"
       ],
       "last_checked": "2026-12-17",
-      "notes": "No official public MCP servers or Agent Skills confirmed for consumer JD, Taobao, Tmall, 1688, or Cainiao; visible tools are third-party wrappers."
+      "notes": "Consumer JD, Taobao, Tmall, 1688, and Cainiao have no official MCP servers (only third-party wrappers); JD publishes a narrow B2B payment skill (`jd-opensource/jd-aipay-skill`)."
     }
   ],
   "watchlist": [
@@ -5251,6 +10112,76 @@
       "watch_type": "both",
       "status": "monitoring",
       "reason": "Monitoring Apple Developer documentation for official first-party MCP server or Agent Skills support beyond community Xcode bridges.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "ssi-neolab",
+      "name": "Safe Superintelligence (SSI)",
+      "organization": "Safe Superintelligence",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "monitoring",
+      "reason": "Frontier AGI neolab; no public developer API, official MCP server, or Agent Skills surface yet.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "periodic-labs-neolab",
+      "name": "Periodic Labs",
+      "organization": "Periodic Labs",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "monitoring",
+      "reason": "Frontier AI-for-science neolab; monitoring for public developer tools, official MCP servers, or Agent Skills.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "physical-intelligence-neolab",
+      "name": "Physical Intelligence (pi)",
+      "organization": "Physical Intelligence",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "monitoring",
+      "reason": "Foundational robotics VLA neolab (`openpi`); no official MCP server or Agent Skills confirmed yet.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "magic-dev-neolab",
+      "name": "Magic",
+      "organization": "Magic",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "monitoring",
+      "reason": "Long-context coding foundation model neolab; no confirmed public official MCP server or SKILL.md docs yet.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "sakana-ai-neolab",
+      "name": "Sakana AI",
+      "organization": "Sakana AI",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "unverified",
+      "reason": "Frontier Tokyo AI neolab (The AI Scientist, Sakana Fugu); visible MCP packages remain community wrappers with no confirmed official first-party MCP server or public skills repo.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "cohere-official-mcp",
+      "name": "Cohere Official API MCP Server",
+      "organization": "Cohere",
+      "service_scope": "global",
+      "watch_type": "both",
+      "status": "partial",
+      "reason": "Enterprise platform North consumes MCP servers and offers `cohere-ai/north-mcp-python-sdk`, but no official first-party Cohere API MCP server or public developer skills library is confirmed yet.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "id": "godot-official-mcp",
+      "name": "Godot Engine Official MCP Server",
+      "organization": "Godot Foundation",
+      "service_scope": "global",
+      "watch_type": "mcp-server",
+      "status": "unverified",
+      "reason": "Unlike Unreal Engine, Unity, and Blender Lab, Godot MCP plugins in the Asset Library remain third-party community projects with no first-party Godot Foundation server yet.",
       "last_checked": "2026-12-17"
     }
   ]

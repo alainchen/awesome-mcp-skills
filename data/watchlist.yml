@@ -40,3 +40,66 @@
   status: monitoring
   reason: Monitoring Apple Developer documentation for official first-party MCP server or Agent Skills support beyond community Xcode bridges.
   last_checked: 2026-12-17
+
+- id: ssi-neolab
+  name: Safe Superintelligence (SSI)
+  organization: Safe Superintelligence
+  service_scope: global
+  watch_type: both
+  status: monitoring
+  reason: Frontier AGI neolab; no public developer API, official MCP server, or Agent Skills surface yet.
+  last_checked: 2026-12-17
+
+- id: periodic-labs-neolab
+  name: Periodic Labs
+  organization: Periodic Labs
+  service_scope: global
+  watch_type: both
+  status: monitoring
+  reason: Frontier AI-for-science neolab; monitoring for public developer tools, official MCP servers, or Agent Skills.
+  last_checked: 2026-12-17
+
+- id: physical-intelligence-neolab
+  name: Physical Intelligence (pi)
+  organization: Physical Intelligence
+  service_scope: global
+  watch_type: both
+  status: monitoring
+  reason: Foundational robotics VLA neolab (`openpi`); no official MCP server or Agent Skills confirmed yet.
+  last_checked: 2026-12-17
+
+- id: magic-dev-neolab
+  name: Magic
+  organization: Magic
+  service_scope: global
+  watch_type: both
+  status: monitoring
+  reason: Long-context coding foundation model neolab; no confirmed public official MCP server or SKILL.md docs yet.
+  last_checked: 2026-12-17
+
+- id: sakana-ai-neolab
+  name: Sakana AI
+  organization: Sakana AI
+  service_scope: global
+  watch_type: both
+  status: unverified
+  reason: Frontier Tokyo AI neolab (The AI Scientist, Sakana Fugu); visible MCP packages remain community wrappers with no confirmed official first-party MCP server or public skills repo.
+  last_checked: 2026-12-17
+
+- id: cohere-official-mcp
+  name: Cohere Official API MCP Server
+  organization: Cohere
+  service_scope: global
+  watch_type: both
+  status: partial
+  reason: Enterprise platform North consumes MCP servers and offers `cohere-ai/north-mcp-python-sdk`, but no official first-party Cohere API MCP server or public developer skills library is confirmed yet.
+  last_checked: 2026-12-17
+
+- id: godot-official-mcp
+  name: Godot Engine Official MCP Server
+  organization: Godot Foundation
+  service_scope: global
+  watch_type: mcp-server
+  status: unverified
+  reason: Unlike Unreal Engine, Unity, and Blender Lab, Godot MCP plugins in the Asset Library remain third-party community projects with no first-party Godot Foundation server yet.
+  last_checked: 2026-12-17
