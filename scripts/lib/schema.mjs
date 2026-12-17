@@ -32,13 +32,18 @@ export const TIERS = new Set(["core", "ecosystem"]);
 export const MCP_CATEGORIES = [
   {
     id: "standard-registry",
-    en: "Protocol Standards, Registries & Directories",
-    zh: "协议标准、官方注册表与目录",
+    en: "Protocol Standards, Registries & Gateways",
+    zh: "协议标准、官方注册表与网关",
+  },
+  {
+    id: "ai-labs-neolabs",
+    en: "Frontier AI Labs, Neolabs & AI-for-AI Infrastructure",
+    zh: "前沿 AI 实验室、Neolabs 与 AI-for-AI 基础设施",
   },
   {
     id: "platform-gateway",
-    en: "Cloud, AI & Agent Platforms / Gateways",
-    zh: "云平台、模型平台与 Agent 网关/市场",
+    en: "Cloud, Model & Enterprise Agent Platforms",
+    zh: "云平台、大模型平台与企业级 Agent 平台",
   },
   {
     id: "dev-cloud",
@@ -51,19 +56,24 @@ export const MCP_CATEGORIES = [
     zh: "数据库、数据平台与可观测性",
   },
   {
+    id: "browser-search",
+    en: "Browser Automation & AI Web Search Infrastructure",
+    zh: "浏览器自动化与 AI 网页搜索基础设施",
+  },
+  {
     id: "workplace-saas",
     en: "Workplace, Collaboration, CRM & Design",
     zh: "办公协作、项目管理、CRM 与设计",
   },
   {
-    id: "browser-search",
-    en: "Browser Automation & Web Infrastructure",
-    zh: "浏览器自动化与网页基础设施",
+    id: "creative-3d",
+    en: "3D, Game Engines & Creative Production",
+    zh: "3D、游戏引擎与专业创作套件",
   },
   {
     id: "commerce-vertical",
-    en: "Commerce, Payments, Mobility, Maps & Vertical Services",
-    zh: "商业支付、出行地图与垂直生活服务",
+    en: "Commerce, Fintech, Mobility, Maps & Vertical Services",
+    zh: "商业支付、金融科技、出行地图与垂直服务",
   },
 ];
 
@@ -74,6 +84,11 @@ export const SKILL_CATEGORIES = [
     id: "open-standard",
     en: "Open Standards & Distribution Hubs",
     zh: "开放标准与分发枢纽",
+  },
+  {
+    id: "ai-lab-skills",
+    en: "Frontier Labs, Neolabs & AI-for-AI Skills",
+    zh: "前沿实验室、Neolabs 与 AI-for-AI 技能库",
   },
   {
     id: "agent-host",

@@ -12,8 +12,14 @@ Every entry in `data/official-mcp-servers.yml` and `data/agent-skills.yml` must 
 
 | Tier | Bar | Examples |
 | --- | --- | --- |
-| `core` | Open protocol/skill standards, official registries/catalogs, major cloud/model/AI/IDE platforms, or foundational developer, workplace, payment, and vertical infrastructure with broad industry adoption. | Official MCP Registry, GitHub, Cloudflare, AWS, Google Cloud, Azure, Anthropic, OpenAI, Slack, Figma, Stripe, Supabase, Feishu/Lark, DingTalk, Alipay, AMap, Agent Skills (`SKILL.md`), `AGENTS.md` |
-| `ecosystem` | Official first-party MCP servers or skill libraries from established, category-recognized developer tools, SaaS platforms, or vertical services with meaningful independent developer adoption. | Netlify, Render, Prisma, PostHog, Intercom, Asana, Box, Dropbox, Webflow, Context7, Dify, Roo Code, Warp, Zed, Kuaidi100 |
+| `core` | Open protocol/skill standards, official registries/gateways, frontier AI labs & notable 2024–2026 neolabs, major cloud/model/IDE/3D platforms, or foundational developer, workplace, payment, and vertical infrastructure with broad industry adoption. | Official MCP Registry, Hugging Face, Mistral, xAI, Perplexity, World Labs, Harmonic, Parallel Web Systems, GitHub, GitLab, Cloudflare, AWS, Google Cloud, Azure, Anthropic, OpenAI, Slack, Figma, Stripe, Plaid, Supabase, ClickHouse, Unreal Engine, Unity, Blender Lab, Feishu/Lark, DingTalk, Alipay, AMap, Agent Skills (`SKILL.md`), `AGENTS.md` |
+| `ecosystem` | Official first-party MCP servers or skill libraries from established, category-recognized AI-for-AI infrastructure, developer tools, high-adoption SaaS/fintech platforms, or major regional vertical platforms (e.g., China, Japan, Korea). | Modal, W&B, LangChain, Pydantic, E2B, Daytona, Firecrawl, Exa, Tavily, Apify, Bright Data, Convex, PlanetScale, Turso, Langfuse, Braintrust, Resend, Clerk, WorkOS, Fly.io, Railway, Temporal, n8n, Ramp, Mercury, Airtable, Miro, freee, kintone, Kakao PlayMCP |
+
+### Reference Bar: Frontier Talent & AI-for-AI Signal
+
+When evaluating whether a newer company belongs in this curated index, maintainers use an **engineering talent density & AI-for-AI infrastructure bar** (analogous to frontier lab talent-flow benchmarks and established AI research neolabs):
+- **High-signal inclusion:** Frontier AI labs, research-backed 2024–2026 neolabs shipping real developer surfaces, AI-for-AI infrastructure (sandboxes, evals, tracing, search, voice/multimodal inference, durable execution), category-defining dev/data/3D tools, and major regional platforms.
+- **Not a match:** Newly launched generic micro-SaaS wrappers, automated bot submissions, or unestablished single-purpose commercial tools without independent developer adoption.
 
 ### Out of Scope (Even When First-Party)
 
@@ -91,7 +97,7 @@ All fields are strictly validated by `scripts/validate-data.mjs` against `script
 ### MCP Server / Platform Fields (`data/official-mcp-servers.yml`)
 
 - `tier`: `core` | `ecosystem`
-- `category`: `standard-registry` | `platform-gateway` | `dev-cloud` | `data-observability` | `workplace-saas` | `browser-search` | `commerce-vertical`
+- `category`: `standard-registry` | `ai-labs-neolabs` | `platform-gateway` | `dev-cloud` | `data-observability` | `browser-search` | `workplace-saas` | `creative-3d` | `commerce-vertical`
 - `capabilities`: `protocol-spec`, `remote-server`, `local-server`, `registry`, `marketplace`, `gateway`, `runtime`, `hosting`, `governance`, `client-integration`, `docs-server`, `sdk-toolkit`, `monitoring`, `benchmark`
 - `transports`: `streamable-http`, `stdio`, `sse`, `rest-api`, `unknown`
 - `auth`: `oauth`, `api-key`, `token`, `local-session`, `none`, `unknown`
@@ -103,7 +109,7 @@ All fields are strictly validated by `scripts/validate-data.mjs` against `script
 ### Agent Skills Fields (`data/agent-skills.yml`)
 
 - `tier`: `core` | `ecosystem`
-- `category`: `open-standard` | `agent-host` | `vendor-skills`
+- `category`: `open-standard` | `ai-lab-skills` | `agent-host` | `vendor-skills`
 - `skill_format`: `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions`, `cursor-rules`, `ide-rules`, `cli-skills`, `platform-skills`, `plugins-extensions`, `mcp-backed-skills`, `downloadable-package`, `prompt-workflows`, `checks-hooks`
 - `distribution` *(optional)*: `open-spec`, `git-repo`, `npx-skills`, `marketplace`, `built-in`, `cli-package`, `zip-download`
 - `official_links` and optional `repo`
