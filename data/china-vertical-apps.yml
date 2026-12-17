@@ -1,4 +1,179 @@
-- name: DiDi MCP Service
+# China Super-Apps & Vertical Services — Official-or-Not Verification Matrix
+# Schema v1 — validated by `npm run validate:data`
+# Every `mcp_ref` and `skill_ref` is cross-validated against the main official tables.
+
+# ==============================================================================
+# Verified Official (MCP and/or Official Skills Confirmed)
+# ==============================================================================
+
+- id: feishu-lark
+  name: Feishu / Lark
+  owner: ByteDance / Lark
+  vertical: workplace
+  service_scope: mainland-china / international
+  official_status: official
+  mcp_status: official-server
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: feishu-lark-mcp
+  skill_ref: feishu-lark-skills
+  official_links:
+    - https://open.feishu.cn/document/mcp_open_tools/end-user-call-remote-mcp-server
+    - https://github.com/larksuite/lark-openapi-mcp
+    - https://github.com/larksuite/cli
+    - https://open.larksuite.com/document/mcp_open_tools/call-feishu-mcp-server-in-remote-mode
+  editions:
+    - name: Feishu
+      service_scope: mainland-china
+      domains: [open.feishu.cn, accounts.feishu.cn]
+    - name: Lark
+      service_scope: international
+      domains: [open.larksuite.com, accounts.larksuite.com]
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official OpenAPI MCP server plus official `@larksuite/cli` packaging 20+ domain Agent Skills across separate China and International hosts.
+
+- id: dingtalk
+  name: DingTalk
+  owner: Alibaba / DingTalk
+  vertical: workplace
+  service_scope: mainland-china
+  official_status: official
+  mcp_status: official-server
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: dingtalk-mcp
+  skill_ref: dingtalk-workspace-skills
+  official_links:
+    - https://open.dingtalk.com/document/ai-dev/dingtalk-server-api-mcp-overview
+    - https://mcp.dingtalk.com/
+    - https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official MCP portal (`mcp.dingtalk.com`), `open-dingtalk/dingtalk-mcp`, and official Workspace CLI (`dws`) Agent Skills.
+
+- id: wps-365
+  name: WPS Office / WPS 365
+  owner: Kingsoft Office / WPS
+  vertical: docs
+  service_scope: mainland-china
+  official_status: official
+  mcp_status: official-server
+  skill_status: none-found
+  evidence_level: A
+  mcp_ref: wps-365-mcp
+  official_links:
+    - https://open.wps.cn/
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: WPS 365 Open Platform hosts official OAuth cloud MCP 1.0/2.0 endpoints; local desktop COM automation wrappers remain third-party.
+
+- id: tencent-docs
+  name: Tencent Docs
+  owner: Tencent
+  vertical: docs
+  service_scope: mainland-china
+  official_status: official
+  mcp_status: official-server
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: tencent-docs-mcp
+  official_links:
+    - https://docs.qq.com/open/auth/mcp.html
+    - https://developer.cloud.tencent.com/mcp/server/11803
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Tencent Docs MCP endpoint (`docs.qq.com/openapi/mcp`) expanded in 2026 with official document/spreadsheet/PPT AI skills.
+
+- id: tencent-meeting
+  name: Tencent Meeting
+  owner: Tencent / Tencent Meeting
+  vertical: meetings
+  service_scope: mainland-china
+  official_status: official
+  mcp_status: official-server
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: tencent-meeting-mcp
+  skill_ref: tencent-meeting-skills
+  official_links:
+    - https://meeting.tencent.com/ai-skill/
+    - https://cloud.tencent.com/document/product/1095/
+    - https://github.com/tencentcloud/tencentmeeting-cli
+  risk_tags: [enterprise-data, personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official hosted MCP server (`mcp.meeting.tencent.com`), AI Skill token portal, and open-source CLI for meetings and AI minutes.
+
+- id: tencent-rtc-im
+  name: Tencent RTC / Instant Messaging
+  owner: Tencent Cloud
+  vertical: communication
+  service_scope: mainland-china / international
+  official_status: official
+  mcp_status: official-server
+  skill_status: unknown
+  evidence_level: A
+  mcp_ref: tencent-rtc-mcp
+  official_links:
+    - https://cloud.tencent.com/document/product/269/126983
+    - https://intl.cloud.tencent.com/document/product/1047/78210
+    - https://github.com/Tencent-RTC/mcp
+  editions:
+    - name: Tencent Cloud China
+      service_scope: mainland-china
+      domains: [cloud.tencent.com]
+    - name: Tencent Cloud International
+      service_scope: international
+      domains: [intl.cloud.tencent.com]
+  risk_tags: [credentials, code]
+  last_checked: 2026-12-17
+  notes: Official Tencent Cloud IM/RTC MCP documentation and first-party `Tencent-RTC/mcp` repository across China and International editions.
+
+- id: wechat-pay
+  name: WeChat Pay
+  owner: Tencent / WeChat Pay
+  vertical: payment
+  service_scope: mainland-china
+  official_status: official
+  mcp_status: official-plugin
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: wechat-pay-mcp
+  skill_ref: wechat-pay-skills
+  official_links:
+    - https://yuanqi.tencent.com/guide/wechat-pay-mcp-plugin
+    - https://github.com/wechatpay-apiv3/wechatpay-skills
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Yuanqi WeChat Pay MCP plugin plus first-party `wechatpay-apiv3/wechatpay-skills` for APIv3 integration and order/refund diagnostics.
+
+- id: alipay
+  name: Alipay / Alipay+
+  owner: Ant Group / Alipay
+  vertical: payment
+  service_scope: mainland-china / international
+  official_status: official
+  mcp_status: official-server
+  skill_status: none-found
+  evidence_level: A
+  mcp_ref: alipay-mcp
+  official_links:
+    - https://opendocs.alipay.com/open/0h3irn
+    - https://www.npmjs.com/package/@alipay/mcp-server-alipay
+    - https://github.com/alipay/global-alipayplus-mcp
+  editions:
+    - name: Alipay Mainland China
+      service_scope: mainland-china
+      domains: [opendocs.alipay.com, open.alipay.com]
+    - name: Alipay+ Global
+      service_scope: international
+      domains: [docs.alipayplus.com]
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Payment MCP docs on Alipay Open Platform (`opendocs.alipay.com/open/0h3irn`) plus official international `alipay/global-alipayplus-mcp`.
+
+- id: didi
+  name: DiDi
   owner: DiDi
   vertical: mobility
   service_scope: mainland-china
@@ -6,154 +181,37 @@
   mcp_status: official-server
   skill_status: official-skill
   evidence_level: A
+  mcp_ref: didi-mcp
+  skill_ref: didi-skills
   official_links:
     - https://mcp.didichuxing.com/
-    - https://mcp.didichuxing.com/api
+    - https://mcp.didichuxing.com/claw
     - https://clawhub.ai/didi/didi-ride-skill-official
-  risk_tags:
-    - mobility
-    - location
-    - payment
-    - real-world-actions
-  last_checked: 2026-05-20
-  notes: Official DiDi MCP service exposes ride-hailing and maps tools, with DiDi Skills built on top.
+  risk_tags: [payment, personal-data, real-world-actions]
+  last_checked: 2026-12-17
+  notes: Official DiDi Streamable HTTP MCP service and MCP-backed ride-hailing/maps Agent Skills.
 
-- name: Tencent Docs MCP
-  owner: Tencent
-  vertical: docs
+- id: amap
+  name: AMap (AutoNavi)
+  owner: AutoNavi / AMap
+  vertical: maps
   service_scope: mainland-china
   official_status: official
   mcp_status: official-server
-  skill_status: unknown
+  skill_status: official-skill
   evidence_level: A
+  mcp_ref: amap-mcp
+  skill_ref: amap-skills
   official_links:
-    - https://developer.cloud.tencent.com/mcp/server/11803
-    - https://docs.qq.com/open/auth/mcp.html
-  risk_tags:
-    - enterprise-data
-    - docs
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Tencent Cloud MCP Plaza lists Tencent Docs MCP by Tencent Docs team; endpoint is https://docs.qq.com/openapi/mcp.
+    - https://lbs.amap.com/api/mcp-server/summary
+    - https://www.npmjs.com/package/@amap/amap-maps-mcp-server
+    - https://github.com/AMap-Web/amap-skills
+  risk_tags: [read-only, personal-data]
+  last_checked: 2026-12-17
+  notes: Official AMap MCP Server docs (`mcp.amap.com/mcp`) paired with first-party `AMap-Web/amap-skills` and `amap-lbs-skill`.
 
-- name: Tencent RTC / Instant Messaging MCP
-  owner: Tencent Cloud
-  vertical: communication
-  service_scope: mainland-china / international
-  official_status: official
-  mcp_status: official-server
-  skill_status: docs-mention
-  evidence_level: A
-  official_links:
-    - https://cloud.tencent.com/document/product/269/126983
-    - https://intl.cloud.tencent.com/document/product/1047/78210
-  editions:
-    - name: Tencent Cloud China
-      service_scope: mainland-china
-      domains:
-        - cloud.tencent.com
-    - name: Tencent Cloud International
-      service_scope: international
-      domains:
-        - intl.cloud.tencent.com
-  risk_tags:
-    - communication
-    - credentials
-    - code
-  last_checked: 2026-05-20
-  notes: Tencent Cloud documents MCP servers for IM/RTC developer workflows and TUIKit integration.
-
-- name: WeChat Pay MCP
-  owner: Tencent / WeChat Pay
-  vertical: payment
-  service_scope: mainland-china
-  official_status: official
-  mcp_status: official-plugin
-  skill_status: none-found
-  evidence_level: A
-  official_links:
-    - https://yuanqi.tencent.com/guide/wechat-pay-mcp-plugin
-    - https://yuanqi.tencent.com/guide/agent-build-wechat-pay-mcp
-  risk_tags:
-    - payment
-    - financial-data
-    - write-actions
-  last_checked: 2026-05-19
-  notes: Official Yuanqi documentation covers WeChat Pay MCP plugin and payment-enabled agents.
-
-- name: Feishu / Lark OpenAPI MCP
-  owner: ByteDance / Lark
-  vertical: workplace
-  service_scope: mainland-china / international
-  official_status: official
-  mcp_status: official-server
-  skill_status: third-party-skills
-  evidence_level: A
-  official_links:
-    - https://github.com/larksuite/lark-openapi-mcp
-    - https://open.feishu.cn/document/mcp_open_tools/end-user-call-remote-mcp-server
-    - https://open.larksuite.com/document/mcp_open_tools/call-feishu-mcp-server-in-remote-mode
-  editions:
-    - name: Feishu
-      service_scope: mainland-china
-      domains:
-        - open.feishu.cn
-        - accounts.feishu.cn
-    - name: Lark
-      service_scope: international
-      domains:
-        - open.larksuite.com
-        - accounts.larksuite.com
-  risk_tags:
-    - enterprise-data
-    - communication
-    - calendar
-    - docs
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Official Feishu/Lark OpenAPI MCP wraps platform APIs for docs, chat, calendar, tasks, and more; Feishu and Lark use separate API domains.
-
-- name: DingTalk MCP
-  owner: Alibaba / DingTalk
-  vertical: workplace
-  service_scope: mainland-china
-  official_status: official
-  mcp_status: official-server
-  skill_status: third-party-skills
-  evidence_level: A
-  official_links:
-    - https://open.dingtalk.com/document/ai-dev/dingtalk-server-api-mcp-overview
-    - https://github.com/open-dingtalk/dingtalk-mcp
-  risk_tags:
-    - enterprise-data
-    - communication
-    - write-actions
-  last_checked: 2026-05-19
-  notes: DingTalk has official MCP documentation and an open-dingtalk repository.
-
-- name: Alipay MCP
-  owner: Ant Group / Alipay
-  vertical: payment
-  service_scope: mainland-china
-  official_status: needs-official-docs
-  mcp_status: official-package-or-marketplace
-  skill_status: none-found
-  evidence_level: C
-  official_links:
-    - https://www.npmjs.com/package/@alipay/open-mcp-server
-    - https://www.npmjs.com/package/@alipay/mcp-server-alipay
-  supporting_links:
-    - https://mcp.programnotes.cn/zh/servers/mcp-server-alipay
-    - https://www.aibase.com/news/17162
-  risk_tags:
-    - payment
-    - financial-data
-    - refunds
-    - write-actions
-  last_checked: 2026-05-20
-  notes: NPM packages under the @alipay scope and ModelScope/media references exist, but stable Alipay Open Platform docs still need verification.
-
-- name: Baidu Maps MCP
+- id: baidu-maps
+  name: Baidu Maps
   owner: Baidu Maps
   vertical: maps
   service_scope: mainland-china
@@ -161,33 +219,35 @@
   mcp_status: official-server
   skill_status: none-found
   evidence_level: A
+  mcp_ref: baidu-maps-mcp
   official_links:
+    - https://lbsyun.baidu.com/faq/api?title=mcpserver/base
     - https://github.com/baidu-maps/mcp
-  risk_tags:
-    - location
-    - maps
-  last_checked: 2026-05-20
-  notes: Official baidu-maps GitHub organization publishes Baidu Map MCP Server.
+  risk_tags: [read-only, personal-data]
+  last_checked: 2026-12-17
+  notes: Official Baidu Maps MCP documentation, hosted Streamable HTTP/SSE endpoints, and `baidu-maps/mcp` stdio packages.
 
-- name: AMap MCP
-  owner: AutoNavi / AMap
-  vertical: maps
+- id: baidu-netdisk
+  name: Baidu Netdisk
+  owner: Baidu / Baidu Netdisk
+  vertical: cloud-storage
   service_scope: mainland-china
-  official_status: likely-official
-  mcp_status: official-package-or-marketplace
-  skill_status: third-party-skills
-  evidence_level: B
+  official_status: official
+  mcp_status: official-server
+  skill_status: official-skill
+  evidence_level: A
+  mcp_ref: baidu-netdisk-mcp
+  skill_ref: baidu-netdisk-skills
   official_links:
-    - https://www.npmjs.com/package/@amap/amap-maps-mcp-server
-  supporting_links:
-    - https://support.huaweicloud.com/usermanual-maas-modelarts/MaaS%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97-pdf.pdf
-  risk_tags:
-    - location
-    - maps
-  last_checked: 2026-05-20
-  notes: The @amap npm package and mcp.amap.com examples appear in platform docs; official AMap developer docs still need a stable MCP page.
+    - https://github.com/baidu-netdisk/mcp
+    - https://github.com/baidu-netdisk/bdpan-storage
+    - https://pan.baidu.com/apaastobui/developer#/developer/skill
+  risk_tags: [personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Upgraded from community-only in 2026: first-party OAuth SSE MCP server (`mcp-pan.baidu.com/sse`) and official `bdpan-storage` skills.
 
-- name: Kuaidi100 MCP
+- id: kuaidi100
+  name: Kuaidi100
   owner: Kuaidi100 API
   vertical: logistics
   service_scope: mainland-china
@@ -195,211 +255,173 @@
   mcp_status: official-server
   skill_status: none-found
   evidence_level: A
+  mcp_ref: kuaidi100-mcp
   official_links:
     - https://github.com/kuaidi100-api/kuaidi100-MCP
-    - https://tcb.cloud.tencent.com/mcp-server/mcp-kuaidi100
     - https://docs.cloudbase.net/en/ai/mcp/develop/server-templates/cloudrun-mcp-kuaidi100
-  risk_tags:
-    - logistics
-    - personal-data
-    - phone-number
-  last_checked: 2026-05-20
-  notes: Kuaidi100 official GitHub org publishes an MCP server for trace query, delivery ETA, and shipping price estimates.
+  risk_tags: [personal-data]
+  last_checked: 2026-12-17
+  notes: Official Kuaidi100 GitHub organization publishes an MCP server for parcel tracking, ETA, and price estimation.
 
-- name: WeChat Read MCP / Skill
-  owner: Tencent / WeChat Read
-  vertical: reading
-  service_scope: mainland-china
-  official_status: official-skill
-  mcp_status: third-party-server
-  skill_status: official-skill
-  evidence_level: A
-  official_links:
-    - https://weread.qq.com/r/weread-skills
-    - https://cdn.weread.qq.com/skills/weread-skills.zip
-  marketplace_links:
-    - https://cloud.tencent.com/developer/mcp/server/11470
-  third_party_links:
-    - https://github.com/freestylefly/mcp-server-weread
-  risk_tags:
-    - personal-data
-    - reading-history
-    - api-key
-    - cookies
-  last_checked: 2026-05-20
-  notes: WeChat Read now publishes an official Skill for AI access to reading records, bookshelf, stats, notes, highlights, search, and recommendations; the MCP server listing remains a third-party/community implementation.
+# ==============================================================================
+# Partial Official (Official Skill or Scoped B2B MCP; Consumer MCP Third-Party)
+# ==============================================================================
 
-- name: Enterprise WeChat / WeCom MCP
+- id: wecom
+  name: Enterprise WeChat / WeCom
   owner: Tencent / WeCom
   vertical: workplace
   service_scope: mainland-china
-  official_status: unverified
-  mcp_status: community-only
-  skill_status: third-party-skills
-  evidence_level: D
+  official_status: partial-official
+  mcp_status: third-party-only
+  skill_status: official-skill
+  evidence_level: A
+  skill_ref: wecom-cli-skills
+  official_links:
+    - https://github.com/WecomTeam/wecom-cli
+    - https://github.com/WecomTeam/wecom-cli/blob/main/docs/skills.md
   third_party_links:
     - https://www.npmjs.com/package/@kedoupi/wecombot-mcp
-    - https://github.com/sunnoy/openclaw-plugin-wecom
-  risk_tags:
-    - enterprise-data
-    - communication
-    - webhook
-  last_checked: 2026-05-20
-  notes: Community WeCom MCP implementations exist, but official WeCom MCP docs were not confirmed.
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official WeCom CLI + Agent Skills (`WecomTeam/wecom-cli`) shipped in 2026; standalone WeCom MCP servers remain third-party.
 
-- name: WPS Office MCP
-  owner: Kingsoft Office / WPS
-  vertical: office
+- id: wechat-read
+  name: WeChat Read
+  owner: Tencent / WeChat Read
+  vertical: reading
   service_scope: mainland-china
-  official_status: unverified
-  mcp_status: third-party-or-rumored
-  skill_status: none-found
-  evidence_level: D
+  official_status: partial-official
+  mcp_status: third-party-only
+  skill_status: official-skill
+  evidence_level: A
+  skill_ref: wechat-read-skill
+  official_links:
+    - https://weread.qq.com/r/weread-skills
+    - https://github.com/Tencent/WeChatReading
   third_party_links:
-    - https://viasocket.com/mcp/wps-office-spreadsheets
-  risk_tags:
-    - docs
-    - enterprise-data
-  last_checked: 2026-05-20
-  notes: Third-party WPS spreadsheet MCP references exist, but official WPS Open Platform MCP docs were not confirmed.
+    - https://github.com/freestylefly/mcp-server-weread
+  risk_tags: [personal-data, credentials, cookies-scraping]
+  last_checked: 2026-12-17
+  notes: Official API-key WeChat Read Skill (`weread.qq.com/r/weread-skills`, `Tencent/WeChatReading`); MCP server listings remain third-party.
 
-- name: Baidu Netdisk MCP
-  owner: Baidu
-  vertical: cloud-storage
-  service_scope: mainland-china
-  official_status: community-only
-  mcp_status: third-party-server
-  skill_status: none-found
-  evidence_level: X
-  third_party_links:
-    - https://pypi.org/project/netdisk-mcp-server/
-  risk_tags:
-    - cloud-storage
-    - personal-files
-    - cookies
-  last_checked: 2026-05-20
-  notes: Only third-party MCP implementations were found; do not list as official.
-
-- name: WeChat Official Accounts MCP
+- id: wechat-miniprogram-dev
+  name: WeChat Mini Program DevTools
   owner: Tencent / WeChat
-  vertical: content
+  vertical: developer-tools
+  service_scope: mainland-china
+  official_status: partial-official
+  mcp_status: third-party-only
+  skill_status: official-skill
+  evidence_level: A
+  skill_ref: wechat-miniprogram-skills
+  official_links:
+    - https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools-skills.html
+    - https://github.com/wechat-miniprogram/ai-mode-skills
+  third_party_links:
+    - https://github.com/yfmeii/weapp-dev-mcp
+    - https://pypi.org/project/wechat-devtools-mcp/
+  risk_tags: [code, local-files]
+  last_checked: 2026-12-17
+  notes: Official built-in `miniprogram-dev-skill` and `ai-mode-skills` replace the need for community DevTools MCP wrappers.
+
+- id: meituan
+  name: Meituan
+  owner: Meituan
+  vertical: local-services
+  service_scope: mainland-china
+  official_status: partial-official
+  mcp_status: third-party-only
+  skill_status: official-skill
+  evidence_level: B
+  skill_ref: meituan-paotui-skill
+  official_links:
+    - https://github.com/meituan/MT-Paotui-For-Client
+  risk_tags: [real-world-actions, cookies-scraping]
+  last_checked: 2026-12-17
+  notes: Official first-party scope is limited to Meituan Paotui Skill (`meituan/MT-Paotui-For-Client`); consumer Waimai/Dianping MCPs remain third-party.
+
+# ==============================================================================
+# Community-Only / Not Confirmed (Anti-Spoof Watch — Do Not Treat As Official)
+# ==============================================================================
+
+- id: wechat-official-accounts
+  name: WeChat Official Accounts
+  owner: Tencent / WeChat
+  vertical: social-content
   service_scope: mainland-china
   official_status: community-only
-  mcp_status: third-party-server
+  mcp_status: third-party-only
   skill_status: none-found
   evidence_level: X
   third_party_links:
     - https://github.com/xwang152-jack/wechat-official-account-mcp
-  risk_tags:
-    - content-publishing
-    - credentials
-    - write-actions
-  last_checked: 2026-05-20
-  notes: WeChat Official Account MCP implementations are third-party wrappers around official APIs.
+  risk_tags: [credentials, write-actions]
+  last_checked: 2026-12-17
+  notes: No official first-party MCP server or Agent Skill confirmed; existing publishing MCP servers are third-party API wrappers.
 
-- name: WeChat Mini Program Dev MCP
-  owner: Tencent / WeChat
-  vertical: developer-tools
-  service_scope: mainland-china
-  official_status: community-only
-  mcp_status: third-party-server
-  skill_status: third-party-skills
-  evidence_level: X
-  third_party_links:
-    - https://github.com/yfmeii/weapp-dev-mcp
-    - https://pypi.org/project/wechat-devtools-mcp/
-  risk_tags:
-    - code
-    - local-tools
-  last_checked: 2026-05-20
-  notes: Community tools automate WeChat Developer Tools; CloudBase MCP is official but is a broader cloud platform entry.
-
-- name: Tencent Meeting MCP
-  owner: Tencent Meeting
-  vertical: meetings
-  service_scope: mainland-china
-  official_status: unverified
-  mcp_status: not-confirmed
-  skill_status: third-party-skill
-  evidence_level: D
-  third_party_links:
-    - https://skillsmp.com/zh/skills/weclaw007-weclaw-src-weclaw-skills-tencent-meeting-skill-md
-  risk_tags:
-    - meetings
-    - calendar
-  last_checked: 2026-05-20
-  notes: A third-party skill reference exists; official Tencent Meeting MCP docs were not confirmed.
-
-- name: Xiaohongshu MCP
+- id: xiaohongshu
+  name: Xiaohongshu (RED)
   owner: Xiaohongshu
-  vertical: social-commerce
+  vertical: social-content
   service_scope: mainland-china
   official_status: community-only
-  mcp_status: third-party-server
+  mcp_status: third-party-only
   skill_status: none-found
   evidence_level: X
   third_party_links:
     - https://github.com/xpzouying/xiaohongshu-mcp
-    - https://algovate.github.io/xhs-mcp/README.en.html
-  risk_tags:
-    - social-media
-    - publishing
-    - cookies
-    - automation-risk
-  last_checked: 2026-05-20
-  notes: Several community automation MCP servers exist; no official Xiaohongshu MCP was confirmed.
+  risk_tags: [cookies-scraping, browser-automation, write-actions]
+  last_checked: 2026-12-17
+  notes: No official MCP server or Agent Skill; visible projects are community browser/cookie automation wrappers carrying account-ban risk.
 
-- name: Douyin MCP
+- id: douyin
+  name: Douyin
   owner: ByteDance / Douyin
-  vertical: short-video
+  vertical: video
   service_scope: mainland-china
   official_status: community-only
-  mcp_status: third-party-server
-  skill_status: third-party-plugin
+  mcp_status: third-party-only
+  skill_status: third-party-only
   evidence_level: X
   third_party_links:
-    - https://protodex.io/servers/terrytz-dy-mcp-server.html
     - https://www.pulsemcp.com/servers/edisonzszs-douyin
-  risk_tags:
-    - social-media
-    - publishing
-    - automation-risk
-  last_checked: 2026-05-20
-  notes: Search found community Douyin MCP projects, not official Douyin developer documentation.
+  risk_tags: [cookies-scraping, browser-automation, write-actions]
+  last_checked: 2026-12-17
+  notes: No official mainland Douyin MCP server or Agent Skill confirmed; visible packages remain third-party scrapers or wrappers.
 
-- name: Bilibili MCP
+- id: bilibili
+  name: Bilibili
   owner: Bilibili
   vertical: video
   service_scope: mainland-china
   official_status: community-only
-  mcp_status: third-party-server
+  mcp_status: third-party-only
   skill_status: none-found
   evidence_level: X
   third_party_links:
     - https://www.npmjs.com/package/@mcpcn/mcp-bilibili
-  risk_tags:
-    - video
-    - publishing
-    - oauth
-  last_checked: 2026-05-20
-  notes: Third-party Bilibili MCP wrappers exist; no official Bilibili MCP was confirmed.
+  risk_tags: [cookies-scraping, credentials, write-actions]
+  last_checked: 2026-12-17
+  notes: No official Bilibili MCP server or Agent Skill confirmed; existing implementations rely on community Bilibili API wrappers.
 
-- name: Meituan MCP
-  owner: Meituan
-  vertical: local-services
+- id: china-railway-12306
+  name: China Railway 12306
+  owner: China Railway
+  vertical: rail-transit
   service_scope: mainland-china
-  official_status: not-found
-  mcp_status: not-confirmed
+  official_status: community-only
+  mcp_status: third-party-only
   skill_status: none-found
   evidence_level: X
   third_party_links:
-    - https://pypi.org/project/mcp-meituan-ip/
-  risk_tags:
-    - local-services
-  last_checked: 2026-05-20
-  notes: Search found unrelated/community Meituan-named packages, not official Meituan MCP.
+    - https://github.com/Joooook/12306-mcp
+  risk_tags: [cookies-scraping, personal-data]
+  last_checked: 2026-12-17
+  notes: Strictly community-only; China Railway 12306 has not published any official MCP server or official Agent Skill.
 
-- name: Ctrip / Trip.com MCP
+- id: ctrip-trip
+  name: Ctrip / Trip.com
   owner: Trip.com Group
   vertical: travel
   service_scope: mainland-china / international
@@ -407,23 +429,19 @@
   mcp_status: not-confirmed
   skill_status: none-found
   evidence_level: X
-  third_party_links:
-    - https://apitracker.io/a/ctrip/mcp
   editions:
     - name: Ctrip
       service_scope: mainland-china
-      domains:
-        - ctrip.com
+      domains: [ctrip.com]
     - name: Trip.com
       service_scope: international
-      domains:
-        - trip.com
-  risk_tags:
-    - travel
-  last_checked: 2026-05-20
-  notes: API tracker reported no MCP servers for Ctrip; third-party travel scrapers should not be treated as official.
+      domains: [trip.com]
+  risk_tags: [cookies-scraping, personal-data]
+  last_checked: 2026-12-17
+  notes: No official public MCP server or first-party Agent Skill repository confirmed; do not treat travel scrapers as official.
 
-- name: SF Express MCP
+- id: sf-express
+  name: SF Express
   owner: SF Express
   vertical: logistics
   service_scope: mainland-china
@@ -431,24 +449,21 @@
   mcp_status: not-confirmed
   skill_status: none-found
   evidence_level: X
-  official_links:
-    - https://qiao.sf-express.com/doc/download/%E4%B8%B0%E6%A1%A5%E5%B9%B3%E5%8F%B0%E6%96%B0API%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf
-  risk_tags:
-    - logistics
-  last_checked: 2026-05-20
-  notes: SF has official API docs, but no official MCP support was confirmed.
+  supporting_links:
+    - https://open.sf-express.com/
+  risk_tags: [personal-data]
+  last_checked: 2026-12-17
+  notes: SF Express publishes REST API docs on open.sf-express.com, but no verified official MCP server or first-party Agent Skill was confirmed.
 
-- name: JD / Taobao / Tmall / Cainiao MCP
-  owner: JD / Alibaba commerce ecosystem
+- id: jd-taobao-tmall-cainiao
+  name: JD / Taobao / Tmall / Cainiao
+  owner: JD / Alibaba Commerce Ecosystem
   vertical: ecommerce
   service_scope: mainland-china
   official_status: not-found
   mcp_status: not-confirmed
   skill_status: none-found
   evidence_level: X
-  risk_tags:
-    - ecommerce
-    - logistics
-    - payment
-  last_checked: 2026-05-20
-  notes: No official MCP support was confirmed in this pass; keep as search targets for future verification.
+  risk_tags: [cookies-scraping, payment, personal-data]
+  last_checked: 2026-12-17
+  notes: No official public MCP servers or Agent Skills confirmed for consumer JD, Taobao, Tmall, 1688, or Cainiao; visible tools are third-party wrappers.

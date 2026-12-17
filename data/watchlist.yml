@@ -1,29 +1,42 @@
-- name: DeepSeek
-  service_scope: mainland-china
-  status: unverified
-  reason: No official MCP server or skills repository confirmed yet; most visible implementations are third-party.
-  last_checked: 2026-05-19
+# Unverified & Partial Global/Platform Watchlist
+# Schema v1 — validated by `npm run validate:data`
+# Keep entries non-overlapping with `data/china-vertical-apps.yml`.
+# Promoted in v1.0 (2026-12): Slack, JetBrains, WPS 365, iFlytek Spark.
 
-- name: WPS Office
-  service_scope: mainland-china
-  status: unverified
-  reason: Community and media references exist, but stable official MCP docs were not confirmed.
-  last_checked: 2026-05-19
-
-- name: iFlytek Spark
-  service_scope: mainland-china
-  status: unverified
-  reason: Needs official platform documentation check for MCP or skills support.
-  last_checked: 2026-05-19
-
-- name: Slack
+- id: deepseek-official-mcp-server
+  name: DeepSeek Official API MCP Server
+  organization: DeepSeek
   service_scope: global
-  status: unverified
-  reason: Many community and marketplace entries exist; official Slack MCP server needs verification.
-  last_checked: 2026-05-20
+  watch_type: mcp-server
+  status: partial
+  reason: DeepSeek officially released `deepseek-ai/deepseek-harness` (MCP client + SKILL.md), but still has no official first-party MCP server exposing the DeepSeek API; all `deepseek-mcp-server` packages remain third-party.
+  reference_links:
+    - https://github.com/deepseek-ai/deepseek-harness
+  last_checked: 2026-12-17
 
-- name: JetBrains
+- id: discord-official-mcp
+  name: Discord Official MCP Server
+  organization: Discord
   service_scope: global
+  watch_type: mcp-server
   status: unverified
-  reason: MCP support is referenced by broader ecosystem docs, but official JetBrains MCP/skill docs need verification.
-  last_checked: 2026-05-20
+  reason: Numerous community Discord MCP servers exist, but no first-party official Discord MCP documentation or hosted endpoint has been confirmed.
+  last_checked: 2026-12-17
+
+- id: x-official-mcp
+  name: X (Twitter) Official MCP Server
+  organization: X Corp
+  service_scope: global
+  watch_type: mcp-server
+  status: unverified
+  reason: Third-party X API MCP wrappers are common; monitoring developer.x.com for an official first-party MCP server.
+  last_checked: 2026-12-17
+
+- id: apple-xcode-official-mcp
+  name: Apple Developer / Xcode Official MCP
+  organization: Apple
+  service_scope: global
+  watch_type: both
+  status: monitoring
+  reason: Monitoring Apple Developer documentation for official first-party MCP server or Agent Skills support beyond community Xcode bridges.
+  last_checked: 2026-12-17

@@ -1,705 +1,1680 @@
-- name: GitHub MCP Server
+# Official MCP Standards, Registries, Platforms, and First-Party MCP Servers
+# Schema v1 — validated by `npm run validate:data`
+# Every entry must meet the official-first & notability bar in `docs/criteria.md`.
+
+# ==============================================================================
+# 1. Protocol Standards, Registries & Directories
+# ==============================================================================
+
+- id: mcp-spec-and-apps
+  name: Model Context Protocol (Spec & MCP Apps)
+  organization: Agentic AI Foundation (Linux Foundation)
+  service_scope: global
+  tier: core
+  category: standard-registry
+  capabilities: [protocol-spec, governance]
+  transports: [streamable-http, stdio]
+  auth: [oauth, none]
+  official_links:
+    - https://modelcontextprotocol.io/specification
+    - https://modelcontextprotocol.io/docs/extensions/apps
+    - https://aaif.io/
+  evidence_level: A
+  risk_tags: [read-only]
+  last_checked: 2026-12-17
+  notes: Open MCP specification, OAuth 2.1 authorization profile, and MCP Apps interactive UI extension governed under the Linux Foundation's Agentic AI Foundation (AAIF).
+
+- id: official-mcp-registry
+  name: Official MCP Registry
+  organization: Model Context Protocol (AAIF)
+  service_scope: global
+  tier: core
+  category: standard-registry
+  capabilities: [registry]
+  transports: [rest-api]
+  auth: [none]
+  official_links:
+    - https://registry.modelcontextprotocol.io/
+    - https://modelcontextprotocol.io/registry/about
+  repo: https://github.com/modelcontextprotocol/registry
+  evidence_level: A
+  risk_tags: [read-only, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Centralized open-source metadata registry (`server.json`) backed by Anthropic, GitHub, and Microsoft for publishing and discovering MCP servers.
+
+- id: github-mcp-registry
+  name: GitHub MCP Registry
   organization: GitHub
   service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - local-server
-    - registry
-    - client-integration
-  protocols:
-    - remote-mcp
-    - local-mcp
+  tier: core
+  category: standard-registry
+  capabilities: [registry, governance]
+  transports: [rest-api]
+  auth: [oauth, none]
   official_links:
-    - https://docs.github.com/en/copilot/concepts/about-mcp
-    - https://docs.github.com/en/copilot/concepts/coding-agent/mcp-and-coding-agent
+    - https://github.com/mcp
+    - https://docs.github.com/en/copilot/concepts/enterprise/mcp-management
+    - https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry
   evidence_level: A
-  risk_tags:
-    - code
-    - repository-data
-  last_checked: 2026-05-20
-  notes: GitHub-provided MCP server plus GitHub MCP Registry and Copilot integrations.
+  risk_tags: [read-only, third-party-apps, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Public and enterprise-governed GitHub MCP Registry hub with policy controls for Copilot and coding agent allowlists.
 
-- name: OpenAI Docs MCP
+- id: docker-mcp-catalog
+  name: Docker MCP Catalog and Toolkit
+  organization: Docker
+  service_scope: global
+  tier: core
+  category: standard-registry
+  capabilities: [registry, gateway, local-server, client-integration]
+  transports: [stdio, streamable-http]
+  auth: [local-session, oauth]
+  official_links:
+    - https://docs.docker.com/ai/mcp-catalog-and-toolkit/
+    - https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/
+  repo: https://github.com/docker/mcp-registry
+  evidence_level: A
+  risk_tags: [third-party-apps, local-files, code]
+  last_checked: 2026-12-17
+  notes: Verified containerized MCP server catalog, OCI distribution, local gateway, and Docker Desktop client integration.
+
+- id: modelscope-mcp-marketplace
+  name: ModelScope MCP Marketplace
+  organization: ModelScope (Alibaba)
+  service_scope: mainland-china / international
+  tier: core
+  category: standard-registry
+  capabilities: [marketplace, remote-server, benchmark]
+  transports: [streamable-http, sse, stdio]
+  auth: [api-key, oauth]
+  official_links:
+    - https://modelscope.cn/mcp
+    - https://www.modelscope.ai/
+    - https://github.com/modelscope/MCPBench
+  repo: https://github.com/modelscope/modelscope-mcp-server
+  editions:
+    - name: ModelScope China
+      service_scope: mainland-china
+      domains: [modelscope.cn]
+    - name: ModelScope International
+      service_scope: international
+      domains: [modelscope.ai]
+  evidence_level: A
+  risk_tags: [third-party-apps]
+  last_checked: 2026-12-17
+  notes: Major Chinese MCP marketplace with an official ModelScope MCP server and MCPBench evaluation suite.
+
+- id: postman-official-mcp-list
+  name: Postman Official MCP Server List
+  organization: Postman
+  service_scope: global
+  tier: ecosystem
+  category: standard-registry
+  capabilities: [registry]
+  transports: [rest-api]
+  auth: [none]
+  official_links:
+    - https://www.postman.com/getmcp/official-mcp-server-list/overview
+    - https://www.postman.com/explore/mcp-servers
+  evidence_level: A
+  risk_tags: [read-only, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Vetted directory of first-party MCP server collections maintained in the Postman API Network.
+
+# ==============================================================================
+# 2. Cloud, AI & Agent Platforms / Gateways / Marketplaces
+# ==============================================================================
+
+- id: anthropic-claude-mcp
+  name: Claude MCP Connector & Connectors Directory
+  organization: Anthropic
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [registry, client-integration, gateway]
+  transports: [streamable-http, stdio]
+  auth: [oauth, api-key]
+  official_links:
+    - https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
+    - https://code.claude.com/docs/en/mcp
+    - https://claude.ai/directory/connectors
+  evidence_level: A
+  risk_tags: [third-party-apps, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Unified Connectors Directory across Claude apps and Claude Code, plus server-side remote MCP invocation in the Messages API.
+
+- id: openai-docs-mcp
+  name: OpenAI Docs MCP
   organization: OpenAI
   service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - docs
-  protocols:
-    - streamable-http
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [none]
   official_links:
-    - https://platform.openai.com/docs/docs-mcp
     - https://platform.openai.com/docs/mcp/
+  endpoint: https://developers.openai.com/mcp
   evidence_level: A
-  risk_tags:
-    - docs-readonly
-  last_checked: 2026-05-20
-  notes: Public documentation-only MCP server at https://developers.openai.com/mcp.
+  risk_tags: [read-only]
+  last_checked: 2026-12-17
+  notes: Public unauthenticated documentation MCP server hosted on developers.openai.com alongside OpenAI API MCP tool calling.
 
-- name: Cloudflare MCP Servers
-  organization: Cloudflare
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - managed-remote-servers
-    - hosting
-    - governance
-  protocols:
-    - streamable-http
-    - sse
-  official_links:
-    - https://developers.cloudflare.com/agents/model-context-protocol/
-    - https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
-    - https://developers.cloudflare.com/agents/model-context-protocol/governance/
-  evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-  last_checked: 2026-05-20
-  notes: Managed remote MCP servers and governance through Cloudflare Access.
-
-- name: Figma Dev Mode MCP
-  organization: Figma
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - design-to-code
-    - local-server
-  protocols:
-    - sse
-    - http
-  official_links:
-    - https://developers.figma.com/docs/figma-mcp-server/
-    - https://developers.figma.com/docs/figma-mcp-server/local-server-installation/
-    - https://www.figma.com/blog/introducing-figmas-dev-mode-mcp-server/
-  evidence_level: A
-  risk_tags:
-    - design-data
-  last_checked: 2026-05-20
-  notes: Official Dev Mode MCP server for design context and code generation.
-
-- name: Notion MCP
-  organization: Notion
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - hosted-server
-    - workspace-data
-  protocols:
-    - remote-mcp
-  official_links:
-    - https://developers.notion.com/guides/mcp/overview
-  evidence_level: A
-  risk_tags:
-    - enterprise-data
-    - docs
-  last_checked: 2026-05-20
-  notes: Hosted MCP server for secure access to Notion workspaces.
-
-- name: Linear MCP
-  organization: Linear
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - project-management
-  protocols:
-    - streamable-http
-    - oauth
-  official_links:
-    - https://linear.app/docs/mcp
-  evidence_level: A
-  risk_tags:
-    - project-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Official authenticated remote MCP server for Linear objects.
-
-- name: Atlassian Rovo MCP
-  organization: Atlassian
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - workplace-data
-  protocols:
-    - streamable-http
-    - oauth
-  official_links:
-    - https://support.atlassian.com/rovo/docs/atlassian-remote-mcp-server/
-    - https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/
-  evidence_level: A
-  risk_tags:
-    - enterprise-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Remote MCP server for Jira, Compass, and Confluence Cloud.
-
-- name: Vercel MCP
-  organization: Vercel
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - hosting
-    - deployment
-  protocols:
-    - streamable-http
-    - oauth
-  official_links:
-    - https://vercel.com/docs/mcp/vercel-mcp/
-    - https://vercel.com/docs/cli/mcp
-    - https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel
-  evidence_level: A
-  risk_tags:
-    - cloud-write
-    - deployment
-  last_checked: 2026-05-20
-  notes: Official MCP server plus Vercel MCP hosting workflows.
-
-- name: Stripe MCP
-  organization: Stripe
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - payments
-  protocols:
-    - remote-mcp
-  official_links:
-    - https://docs.stripe.com/mcp
-  evidence_level: A
-  risk_tags:
-    - payment
-    - financial-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Official MCP server for Stripe API and knowledge base access.
-
-- name: Zapier MCP
-  organization: Zapier
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - automation
-    - integration-hub
-    - embeddable-mcp
-  protocols:
-    - remote-mcp
-  official_links:
-    - https://docs.zapier.com/mcp/home
-    - https://help.zapier.com/hc/en-us/articles/36265392843917-Use-Zapier-MCP-with-your-client
-    - https://docs.zapier.com/powered-by-zapier/embedding-zapier-mcp/getting-started
-  evidence_level: A
-  risk_tags:
-    - automation
-    - write-actions
-    - third-party-apps
-  last_checked: 2026-05-20
-  notes: MCP access to Zapier app actions and embedded MCP flows.
-
-- name: Salesforce MCP Solutions
-  organization: Salesforce
-  service_scope: global
-  category: mcp-platform
-  role:
-    - hosted-server
-    - local-server
-    - enterprise-platform
-  protocols:
-    - remote-mcp
-    - local-mcp
-  official_links:
-    - https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html
-    - https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/devagent-mcp.html
-  evidence_level: A
-  risk_tags:
-    - enterprise-data
-    - cloud-write
-    - code
-  last_checked: 2026-05-20
-  notes: Salesforce DX MCP, Hosted MCP, Heroku MCP, and MuleSoft MCP.
-
-- name: AWS Bedrock AgentCore MCP
+- id: aws-bedrock-agentcore-mcp
+  name: AWS Bedrock AgentCore MCP
   organization: AWS
   service_scope: global
-  category: mcp-platform
-  role:
-    - runtime
-    - gateway
-    - hosted-server
-  protocols:
-    - streamable-http
+  tier: core
+  category: platform-gateway
+  capabilities: [runtime, gateway, hosting]
+  transports: [streamable-http]
+  auth: [oauth, token]
   official_links:
     - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html
     - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html
     - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using.html
   evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-    - deployment
-  last_checked: 2026-05-20
-  notes: AgentCore supports deploying MCP servers and using MCP through runtime and gateway surfaces.
+  risk_tags: [cloud-write, enterprise-data, deployment]
+  last_checked: 2026-12-17
+  notes: Managed runtime and gateway surfaces for deploying, governing, and invoking MCP servers on AWS Bedrock AgentCore.
 
-- name: Google ADK / Gemini CLI MCP
+- id: google-cloud-mcp
+  name: Google Cloud Managed MCP Servers
+  organization: Google Cloud
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, gateway, governance]
+  transports: [streamable-http]
+  auth: [oauth, api-key]
+  official_links:
+    - https://docs.cloud.google.com/mcp/overview
+  repo: https://github.com/google/mcp
+  evidence_level: A
+  risk_tags: [cloud-write, database, enterprise-data]
+  last_checked: 2026-12-17
+  notes: IAM-governed remote MCP endpoints for BigQuery, AlloyDB, Spanner, Cloud Storage, Cloud SQL, Maps Grounding, and security services.
+
+- id: google-adk-gemini-cli-mcp
+  name: Google ADK / Gemini CLI MCP
   organization: Google
   service_scope: global
-  category: mcp-platform
-  role:
-    - client-integration
-    - server-wrapper
-    - official-catalog
-  protocols:
-    - stdio
-    - streamable-http
+  tier: core
+  category: platform-gateway
+  capabilities: [client-integration, sdk-toolkit]
+  transports: [stdio, streamable-http]
+  auth: [oauth, api-key]
   official_links:
     - https://google.github.io/adk-docs/tools-custom/mcp-tools/
-    - https://github.com/google-gemini/gemini-cli
-    - https://github.com/google/mcp
+    - https://geminicli.com/
+  repo: https://github.com/google-gemini/gemini-cli
   evidence_level: A
-  risk_tags:
-    - code
-    - cloud-write
-  last_checked: 2026-05-20
-  notes: ADK can consume MCP servers and expose ADK tools through MCP; Gemini CLI supports MCP.
+  risk_tags: [code, cloud-write]
+  last_checked: 2026-12-17
+  notes: Agent Development Kit (ADK) consumes and wraps MCP tools; Gemini CLI provides enterprise and API MCP client integration.
 
-- name: Azure AI Foundry MCP
+- id: azure-ai-foundry-mcp
+  name: Azure AI Foundry MCP
   organization: Microsoft
   service_scope: global
-  category: mcp-platform
-  role:
-    - hosted-server
-    - platform-tools
-  protocols:
-    - http
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, hosting, sdk-toolkit]
+  transports: [streamable-http]
+  auth: [oauth]
   official_links:
     - https://learn.microsoft.com/en-us/azure/ai-foundry/mcp/get-started?view=foundry
     - https://learn.microsoft.com/en-us/azure/foundry/mcp/build-your-own-mcp-server
   evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-  last_checked: 2026-05-20
-  notes: Cloud-hosted Foundry MCP server and guidance for custom MCP registration.
+  risk_tags: [cloud-write, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Cloud-hosted Azure AI Foundry MCP server and custom MCP server registration workflows for enterprise agents.
 
-- name: Alibaba Cloud Model Studio MCP
+- id: microsoft-365-agent-365-mcp
+  name: Microsoft 365 / Agent 365 & Graph MCP
+  organization: Microsoft
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, gateway, governance]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview
+    - https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp
+  repo: https://github.com/microsoft/EnterpriseMCP
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions, credentials]
+  last_checked: 2026-12-17
+  notes: Microsoft Entra-authenticated MCP servers for Microsoft Graph/Intune IT administration, Agent 365 governance, and Copilot Studio.
+
+- id: cloudflare-mcp
+  name: Cloudflare MCP Servers & Governance
+  organization: Cloudflare
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, hosting, governance]
+  transports: [streamable-http, sse]
+  auth: [oauth]
+  official_links:
+    - https://developers.cloudflare.com/agents/model-context-protocol/
+    - https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/
+    - https://developers.cloudflare.com/agents/model-context-protocol/governance/
+  evidence_level: A
+  risk_tags: [cloud-write, enterprise-data, deployment]
+  last_checked: 2026-12-17
+  notes: Managed remote MCP servers for Cloudflare services, Workers MCP hosting, and Zero Trust Access governance.
+
+- id: salesforce-mcp
+  name: Salesforce MCP Solutions
+  organization: Salesforce
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, local-server, gateway]
+  transports: [streamable-http, stdio]
+  auth: [oauth]
+  official_links:
+    - https://help.salesforce.com/s/articleView?id=ai.agent_mcp.htm&type=5
+    - https://github.com/forcedotcom/mcp-hosted
+  repo: https://github.com/salesforcecli/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, cloud-write, code]
+  last_checked: 2026-12-17
+  notes: Enterprise MCP platform spanning Salesforce DX MCP, Hosted Agentforce MCP, Heroku MCP, and MuleSoft MCP.
+
+- id: databricks-mcp
+  name: Databricks Managed MCP Servers
+  organization: Databricks
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, gateway, governance]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://docs.databricks.com/aws/en/generative-ai/mcp/index.html
+  evidence_level: B
+  risk_tags: [database, enterprise-data, cloud-write]
+  last_checked: 2026-12-17
+  notes: Unity Catalog-governed managed MCP endpoints for Genie, Databricks SQL, Vector Search, and UC functions via Unity Gateway.
+
+- id: dify-mcp
+  name: Dify MCP (Client & Server)
+  organization: LangGenius / Dify
+  service_scope: global
+  tier: ecosystem
+  category: platform-gateway
+  capabilities: [remote-server, client-integration, hosting]
+  transports: [streamable-http, sse]
+  auth: [api-key, token]
+  official_links:
+    - https://docs.dify.ai/en/cloud/use-dify/publish/publish-mcp
+    - https://docs.dify.ai/en/self-host/use-dify/publish/publish-mcp
+  repo: https://github.com/langgenius/dify
+  evidence_level: A
+  risk_tags: [third-party-apps, write-actions]
+  last_checked: 2026-12-17
+  notes: Bidirectional MCP support enabling Dify workflows to consume remote HTTP MCP tools and publish apps as authenticated MCP servers.
+
+- id: alibaba-model-studio-mcp
+  name: Alibaba Cloud Model Studio MCP
   organization: Alibaba Cloud
-  service_scope: mainland-china
-  category: mcp-platform
-  role:
-    - marketplace
-    - custom-mcp
-    - official-services
-  protocols:
-    - unknown
+  service_scope: mainland-china / international
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, hosting, sdk-toolkit]
+  transports: [streamable-http, sse]
+  auth: [api-key]
   official_links:
     - https://help.aliyun.com/zh/model-studio/mcp-introduction
     - https://help.aliyun.com/zh/model-studio/official-and-third-party-mcp
-    - https://help.aliyun.com/zh/model-studio/custom-mcp
+    - https://www.alibabacloud.com/help/en/model-studio/
+  repo: https://github.com/aliyun/alibabacloud-agent-toolkit
+  editions:
+    - name: Alibaba Cloud China
+      service_scope: mainland-china
+      domains: [help.aliyun.com, dashscope.aliyuncs.com]
+    - name: Alibaba Cloud International
+      service_scope: international
+      domains: [alibabacloud.com, ap-southeast-1.maas.aliyuncs.com]
   evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-  last_checked: 2026-05-19
-  notes: Model Studio supports official, third-party, and custom MCP services.
+  risk_tags: [cloud-write, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Model Studio (Bailian) hosts official, third-party, and custom MCP services across China and International editions plus the Agent Toolkit.
 
-- name: ModelScope MCP Marketplace
-  organization: ModelScope
+- id: volcengine-mcp-marketplace
+  name: Volcengine MCP Marketplace & Servers
+  organization: ByteDance / Volcengine
   service_scope: mainland-china
-  category: mcp-marketplace
-  role:
-    - marketplace
-    - benchmark
-  protocols:
-    - unknown
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, remote-server, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [api-key]
   official_links:
-    - https://modelscope.cn/mcp
-    - https://github.com/modelscope/MCPBench
+    - https://www.volcengine.com/mcp-marketplace
+    - https://www.volcengine.com/docs
+  repo: https://github.com/volcengine/mcp-server
   evidence_level: A
-  risk_tags:
-    - marketplace
-  last_checked: 2026-05-19
-  notes: Chinese MCP marketplace and ecosystem entry point.
+  risk_tags: [cloud-write, enterprise-data, database]
+  last_checked: 2026-12-17
+  notes: Official Volcengine MCP Marketplace and open-source server monorepo spanning ECS, TOS, RDS, VeVOD, Knowledge Base, and Ark AgentKit.
 
-- name: Baidu Qianfan / Comate MCP
+- id: tencent-yuanqi-cloudbase-mcp
+  name: Tencent Cloud MCP Plaza & CloudBase MCP
+  organization: Tencent Cloud
+  service_scope: mainland-china
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [api-key, oauth]
+  official_links:
+    - https://docs.cloudbase.net/ai/mcp
+    - https://yuanqi.tencent.com/guide/plugin-market-integrate-mcp-plugin
+    - https://github.com/TencentCloudCommunity/mcp-server
+  repo: https://github.com/TencentCloudBase/CloudBase-MCP
+  evidence_level: A
+  risk_tags: [cloud-write, enterprise-data, code]
+  last_checked: 2026-12-17
+  notes: Tencent Cloud MCP Plaza, CloudBase first-party MCP server, and Yuanqi/ADP MCP plugin integration.
+
+- id: baidu-qianfan-comate-mcp
+  name: Baidu Qianfan / AI Search & Comate MCP
   organization: Baidu
   service_scope: mainland-china
-  category: mcp-platform
-  role:
-    - app-builder
-    - coding-agent
-    - mcp-tools
-  protocols:
-    - unknown
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, remote-server, client-integration]
+  transports: [streamable-http, sse]
+  auth: [api-key]
   official_links:
     - https://cloud.baidu.com/doc/AI_REFERENCE/s/Dm9qfl477
     - https://cloud.baidu.com/doc/qianfan-docs/s/Hm984ai00
     - https://comate.baidu.com/docs/IDE%E5%8A%9F%E8%83%BD/MCP/
+  endpoint: https://qianfan.baidubce.com/v2/tools/web-search/mcp
   evidence_level: A
-  risk_tags:
-    - cloud-write
-    - code
-    - enterprise-data
-  last_checked: 2026-05-19
-  notes: Baidu AI open capabilities and Comate expose MCP tools and MCP configuration.
+  risk_tags: [cloud-write, code, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Baidu Qianfan merges tool/MCP marketplaces with an official Baidu Web Search MCP endpoint alongside Comate IDE MCP support.
 
-- name: Tencent Yuanqi / CloudBase MCP
-  organization: Tencent
-  service_scope: mainland-china
-  category: mcp-platform
-  role:
-    - plugin-marketplace
-    - cloudbase
-    - coding-agent
-  protocols:
-    - unknown
-  official_links:
-    - https://yuanqi.tencent.com/guide/plugin-market-integrate-mcp-plugin
-    - https://github.com/TencentCloudBase/CloudBase-MCP
-    - https://docs.cloudbase.net/ai/mcp/develop/cloudbase-mcp
-  evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-    - code
-  last_checked: 2026-05-19
-  notes: Tencent Yuanqi supports MCP plugins; CloudBase publishes an official MCP implementation.
-
-- name: Huawei AgentArts MCP
+- id: huawei-agentarts-mcp
+  name: Huawei Cloud AgentArts MCP
   organization: Huawei Cloud
   service_scope: mainland-china
-  category: mcp-platform
-  role:
-    - marketplace
-    - custom-mcp
-    - agent-platform
-  protocols:
-    - unknown
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, hosting, gateway]
+  transports: [unknown]
+  auth: [api-key]
   official_links:
     - https://www.huaweicloud.com/product/agentarts.html
-    - https://support.huaweicloud.com/usermanual-agentarts/agentarts_05_0137.html
-    - https://support.huaweicloud.com/usermanual-agentarts0/agentarts_05_0136.html
-    - https://support.huaweicloud.com/productdesc-agentarts/agentarts-productdesc-pdf.pdf
-  evidence_level: A
-  risk_tags:
-    - cloud-write
-    - enterprise-data
-  last_checked: 2026-05-20
-  notes: AgentArts public product page mentions MCP and Skills; deep support docs cover MCP usage and custom MCP access but may be region/session sensitive.
+  evidence_level: B
+  risk_tags: [cloud-write, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Huawei Cloud AgentArts, CodeArts Agent, and ModelArts Studio support custom and marketplace MCP integration; deep support docs may be session sensitive.
 
-- name: MiniMax MCP
+- id: iflytek-astron-mcp
+  name: iFlytek Spark / Astron MCP Platform
+  organization: iFlytek
+  service_scope: mainland-china
+  tier: core
+  category: platform-gateway
+  capabilities: [marketplace, hosting, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [api-key]
+  official_links:
+    - https://mcp.xfyun.cn/
+    - https://agent.xfyun.cn/
+    - https://github.com/iflytek/ifly-spark-agent-mcp
+  repo: https://github.com/iflytek/ifly-workflow-mcp-server
+  evidence_level: A
+  risk_tags: [cloud-write, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Official iFlytek Astron MCP plaza with workflow-to-MCP publishing and first-party workflow/agent MCP server repositories.
+
+- id: coze-mcp
+  name: Coze MCP Server
+  organization: ByteDance / Coze
+  service_scope: mainland-china / international
+  tier: core
+  category: platform-gateway
+  capabilities: [local-server, client-integration]
+  transports: [stdio, streamable-http, sse]
+  auth: [api-key, token]
+  official_links:
+    - https://www.coze.cn/
+    - https://www.coze.com/
+    - https://lite.trae.cn/
+  repo: https://github.com/coze-dev/coze-mcp-server
+  editions:
+    - name: Coze China / TRAE Lite
+      service_scope: mainland-china
+      domains: [coze.cn, space.coze.cn, lite.trae.cn]
+    - name: Coze International
+      service_scope: international
+      domains: [coze.com]
+  evidence_level: A
+  risk_tags: [third-party-apps, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Coze MCP server exposing workspaces, bots, and workflows alongside Streamable HTTP/SSE client integration.
+
+- id: minimax-mcp
+  name: MiniMax MCP
   organization: MiniMax
   service_scope: mainland-china / international
-  category: official-mcp-server
-  role:
-    - server
-    - multimodal-tools
-  protocols:
-    - stdio
-    - sse
+  tier: core
+  category: platform-gateway
+  capabilities: [local-server, sdk-toolkit]
+  transports: [stdio, sse]
+  auth: [api-key]
   official_links:
     - https://platform.minimax.io/docs/guides/mcp-guide
     - https://platform.minimax.io/docs/api-reference/api-overview
-    - https://platform.minimax.io/docs/token-plan/openclaw
-    - https://github.com/MiniMax-AI/MiniMax-MCP
+  repo: https://github.com/MiniMax-AI/MiniMax-MCP
   editions:
-    - name: MiniMax International
-      service_scope: international
-      domains:
-        - platform.minimax.io
-        - api.minimax.io
     - name: MiniMax Mainland China
       service_scope: mainland-china
-      domains:
-        - api.minimaxi.com
+      domains: [platform.minimaxi.com, api.minimaxi.com]
+    - name: MiniMax International
+      service_scope: international
+      domains: [platform.minimax.io, api.minimax.io]
   evidence_level: A
-  risk_tags:
-    - media-generation
-    - api
-  last_checked: 2026-05-19
-  notes: Official MiniMax MCP server and docs; API host differs between international and mainland China accounts.
+  risk_tags: [write-actions]
+  last_checked: 2026-12-17
+  notes: Official MiniMax multimodal MCP server (speech, image, video); API host and keys differ between mainland China and international accounts.
 
-- name: Z.ai MCP Calling
-  organization: Z.ai
+- id: zhipu-zai-mcp
+  name: Zhipu BigModel / Z.ai MCP
+  organization: Zhipu AI / Z.ai
   service_scope: mainland-china / international
-  category: mcp-platform
-  role:
-    - api-mcp-calling
-    - mcp-server
-  protocols:
-    - remote-mcp
+  tier: core
+  category: platform-gateway
+  capabilities: [remote-server, client-integration]
+  transports: [streamable-http, sse]
+  auth: [api-key]
   official_links:
+    - https://docs.bigmodel.cn/cn/coding-plan/mcp/vision-mcp-server
     - https://docs.z.ai/guides/capabilities/mcp-call
     - https://docs.z.ai/devpack/mcp/vision-mcp-server
     - https://zcode.z.ai/en/newdocs/mcp-services
   editions:
-    - name: Z.ai Developer Platform
-      service_scope: international
-      domains:
-        - docs.z.ai
-        - api.z.ai
-    - name: Zhipu / Z Code
+    - name: Zhipu BigModel China
       service_scope: mainland-china
-      domains:
-        - zcode.z.ai
+      domains: [docs.bigmodel.cn, open.bigmodel.cn]
+    - name: Z.ai International
+      service_scope: international
+      domains: [docs.z.ai, api.z.ai, zcode.z.ai]
   evidence_level: A
-  risk_tags:
-    - api
-    - code
-  last_checked: 2026-05-19
-  notes: Z.ai documents MCP server calling and multiple MCP service surfaces; exact account separation should stay under verification.
+  risk_tags: [code, write-actions]
+  last_checked: 2026-12-17
+  notes: Dual-edition API MCP calling and first-party Vision/coding MCP services across BigModel China and Z.ai International.
 
-- name: Kimi Playground MCP
+- id: kimi-code-mcp
+  name: Moonshot AI / Kimi Code MCP
   organization: Moonshot AI
-  service_scope: mainland-china
-  category: mcp-client-integration
-  role:
-    - client-integration
-    - playground
-    - cli
-  protocols:
-    - unknown
+  service_scope: mainland-china / international
+  tier: core
+  category: platform-gateway
+  capabilities: [client-integration]
+  transports: [stdio, streamable-http, sse]
+  auth: [api-key]
   official_links:
+    - https://www.kimi.com/code/docs
     - https://platform.kimi.ai/docs/guide/configure-the-modelscope-mcp-server
-    - https://moonshotai.github.io/kimi-cli/en/reference/kimi-mcp.html
+  repo: https://github.com/MoonshotAI/kimi-code
+  editions:
+    - name: Moonshot China
+      service_scope: mainland-china
+      domains: [platform.moonshot.cn, api.moonshot.cn]
+    - name: Kimi International
+      service_scope: international
+      domains: [platform.kimi.ai, kimi.com]
+  evidence_level: A
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: TypeScript Kimi Code CLI (succeeding archived kimi-cli) with full stdio/HTTP/SSE MCP client commands and Playground MCP configuration.
+
+- id: deepseek-harness-mcp
+  name: DeepSeek Harness MCP Client
+  organization: DeepSeek
+  service_scope: global
+  tier: core
+  category: platform-gateway
+  capabilities: [client-integration, runtime]
+  transports: [stdio, streamable-http]
+  auth: [api-key]
+  official_links:
+    - https://github.com/deepseek-ai/deepseek-harness
   evidence_level: B
-  risk_tags:
-    - client-integration
-  last_checked: 2026-05-19
-  notes: Kimi Playground can configure ModelScope MCP; Kimi CLI has MCP management commands.
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Official open-source DeepSeek agent harness with native `@deepseek-ai/dsh-mcp-client` support; first-party DeepSeek API MCP servers remain unconfirmed.
 
-- name: Docker MCP Catalog and Toolkit
-  organization: Docker
+# ==============================================================================
+# 3. Developer Tools, IDEs, Cloud & Deployment
+# ==============================================================================
+
+- id: github-mcp-server
+  name: GitHub MCP Server
+  organization: GitHub
   service_scope: global
-  category: mcp-platform
-  role:
-    - verified-catalog
-    - containerized-servers
-    - gateway
-    - client-integration
-  protocols:
-    - oci-catalog
-    - stdio
-    - streamable-http
+  tier: core
+  category: dev-cloud
+  capabilities: [remote-server, local-server, client-integration]
+  transports: [streamable-http, stdio]
+  auth: [oauth, api-key]
   official_links:
-    - https://docs.docker.com/ai/mcp-catalog-and-toolkit/
-    - https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/
-    - https://github.com/docker/mcp-registry
+    - https://docs.github.com/en/copilot/concepts/about-mcp
+  repo: https://github.com/github/github-mcp-server
+  endpoint: https://api.githubcopilot.com/mcp/
   evidence_level: A
-  risk_tags:
-    - third-party-apps
-    - local-files
-    - code
-  last_checked: 2026-05-20
-  notes: Docker MCP Catalog and Toolkit provide verified containerized MCP servers, profiles, gateway, and Docker Desktop integration.
+  risk_tags: [code, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official hosted remote and open-source local MCP server for repositories, issues, PRs, code security, and GitHub Actions.
 
-- name: Playwright MCP
-  organization: Microsoft / Playwright
+- id: azure-mcp-server
+  name: Azure MCP Server
+  organization: Microsoft
   service_scope: global
-  category: official-mcp-server
-  role:
-    - browser-automation
-    - local-server
-    - testing
-  protocols:
-    - stdio
-    - http
+  tier: core
+  category: dev-cloud
+  capabilities: [local-server, remote-server]
+  transports: [stdio, streamable-http]
+  auth: [oauth]
   official_links:
-    - https://playwright.dev/docs/getting-started-mcp
-    - https://playwright.dev/mcp/vision-mode
+    - https://learn.microsoft.com/azure/developer/azure-mcp-server/
+  repo: https://github.com/microsoft/mcp
   evidence_level: A
-  risk_tags:
-    - browser-automation
-    - local-files
-    - code
-    - web-access
-  last_checked: 2026-05-20
-  notes: Official Playwright MCP server exposes browser automation through structured accessibility snapshots and optional browser capabilities.
+  risk_tags: [cloud-write, enterprise-data, deployment]
+  last_checked: 2026-12-17
+  notes: Official Azure MCP server connecting agents to Azure resources, Azure CLI, and azd workflows using Microsoft Entra ID.
 
-- name: Browserbase MCP Server
-  organization: Browserbase
+- id: microsoft-learn-mcp
+  name: Microsoft Learn MCP Server
+  organization: Microsoft
   service_scope: global
-  category: official-mcp-server
-  role:
-    - hosted-server
-    - local-server
-    - browser-automation
-  protocols:
-    - streamable-http
-    - stdio
+  tier: core
+  category: dev-cloud
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [none]
   official_links:
-    - https://docs.browserbase.com/integrations/mcp/introduction
-    - https://docs.browserbase.com/integrations/mcp/configuration
-    - https://github.com/browserbase/mcp-server-browserbase
+    - https://learn.microsoft.com/en-us/learn/mcp/overview
+  repo: https://github.com/MicrosoftDocs/mcp
+  endpoint: https://learn.microsoft.com/api/mcp
   evidence_level: A
-  risk_tags:
-    - browser-automation
-    - web-access
-    - credentials
-  last_checked: 2026-05-20
-  notes: Browserbase provides hosted and local MCP options for browser automation through Browserbase infrastructure and Stagehand.
+  risk_tags: [read-only]
+  last_checked: 2026-12-17
+  notes: Public unauthenticated remote MCP server providing real-time search and retrieval over official Microsoft Learn docs and code samples.
 
-- name: Supabase MCP
+- id: firebase-mcp
+  name: Firebase MCP Server
+  organization: Google / Firebase
+  service_scope: global
+  tier: core
+  category: dev-cloud
+  capabilities: [local-server]
+  transports: [stdio]
+  auth: [oauth]
+  official_links:
+    - https://firebase.google.com/docs/ai-assistance/mcp-server
+  evidence_level: B
+  risk_tags: [cloud-write, database, code]
+  last_checked: 2026-12-17
+  notes: Local official Firebase MCP server exposing Firestore, project configuration, and debugging tools via local Firebase CLI credentials.
+
+- id: jetbrains-ide-mcp
+  name: JetBrains IDE MCP Server
+  organization: JetBrains
+  service_scope: global
+  tier: core
+  category: dev-cloud
+  capabilities: [local-server, client-integration]
+  transports: [streamable-http, stdio, sse]
+  auth: [local-session]
+  official_links:
+    - https://www.jetbrains.com/help/idea/mcp-server.html
+    - https://github.com/JetBrains/mcp-jetbrains
+  evidence_level: A
+  risk_tags: [code, local-files, write-actions]
+  last_checked: 2026-12-17
+  notes: Built-in official MCP server shipped directly inside IntelliJ-based IDEs (2025.2+), superseding the deprecated standalone mcp-jetbrains repo.
+
+- id: vercel-mcp
+  name: Vercel MCP
+  organization: Vercel
+  service_scope: global
+  tier: core
+  category: dev-cloud
+  capabilities: [remote-server, hosting, sdk-toolkit]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://vercel.com/docs/mcp/vercel-mcp/
+    - https://vercel.com/docs/cli/mcp
+    - https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel
+  evidence_level: A
+  risk_tags: [cloud-write, deployment]
+  last_checked: 2026-12-17
+  notes: Official hosted Vercel MCP server for projects, deployments, and logs plus Vercel MCP server hosting workflows.
+
+- id: netlify-mcp
+  name: Netlify MCP Server
+  organization: Netlify
+  service_scope: global
+  tier: ecosystem
+  category: dev-cloud
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth, api-key]
+  official_links:
+    - https://docs.netlify.com/welcome/build-with-ai/netlify-mcp-server/
+  repo: https://github.com/netlify/netlify-mcp
+  endpoint: https://mcp.netlify.com/mcp
+  evidence_level: A
+  risk_tags: [cloud-write, deployment]
+  last_checked: 2026-12-17
+  notes: Official remote and local MCP server for creating, deploying, and managing Netlify sites and environment variables.
+
+- id: render-mcp
+  name: Render MCP Server
+  organization: Render
+  service_scope: global
+  tier: ecosystem
+  category: dev-cloud
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [oauth, api-key]
+  official_links:
+    - https://render.com/docs/mcp-server
+  repo: https://github.com/render-oss/render-mcp-server
+  endpoint: https://mcp.render.com/mcp
+  evidence_level: A
+  risk_tags: [cloud-write, deployment, database]
+  last_checked: 2026-12-17
+  notes: Official hosted and open-source MCP server for Render services, deployments, application logs, metrics, and Postgres/KV stores.
+
+- id: hashicorp-terraform-mcp
+  name: HashiCorp Terraform MCP Server
+  organization: HashiCorp (IBM)
+  service_scope: global
+  tier: core
+  category: dev-cloud
+  capabilities: [local-server, docs-server]
+  transports: [stdio, streamable-http]
+  auth: [none, token]
+  official_links:
+    - https://developer.hashicorp.com/terraform/mcp-server
+    - https://developer.hashicorp.com/terraform/mcp-server/deploy
+  repo: https://github.com/hashicorp/terraform-mcp-server
+  evidence_level: A
+  risk_tags: [cloud-write, deployment, code]
+  last_checked: 2026-12-17
+  notes: Official open-source MCP server connecting coding agents to Terraform Registry modules/docs and HCP Terraform/Enterprise runs.
+
+- id: context7-mcp
+  name: Context7 MCP Server
+  organization: Upstash
+  service_scope: global
+  tier: ecosystem
+  category: dev-cloud
+  capabilities: [remote-server, local-server, docs-server]
+  transports: [streamable-http, stdio]
+  auth: [none, api-key]
+  official_links:
+    - https://context7.com/
+  repo: https://github.com/upstash/context7
+  endpoint: https://mcp.context7.com/mcp
+  evidence_level: A
+  risk_tags: [read-only]
+  last_checked: 2026-12-17
+  notes: Upstash-maintained open-source and hosted MCP server injecting version-specific library documentation and code examples into agents.
+
+- id: trae-mcp
+  name: TRAE IDE MCP
+  organization: ByteDance / TRAE
+  service_scope: mainland-china / international
+  tier: core
+  category: dev-cloud
+  capabilities: [client-integration]
+  transports: [stdio, sse, streamable-http]
+  auth: [local-session]
+  official_links:
+    - https://docs.trae.ai/ide/model-context-protocol
+    - https://docs.trae.cn/ide/
+  editions:
+    - name: TRAE China
+      service_scope: mainland-china
+      domains: [trae.cn, docs.trae.cn]
+    - name: TRAE International
+      service_scope: international
+      domains: [trae.ai, docs.trae.ai]
+  evidence_level: A
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Dual-edition AI IDE supporting stdio, SSE, and Streamable HTTP MCP client configurations across China and International builds.
+
+- id: qwen-code-mcp
+  name: Qwen Code & Qwen-Agent MCP
+  organization: Alibaba / Qwen
+  service_scope: global
+  tier: core
+  category: dev-cloud
+  capabilities: [client-integration, sdk-toolkit]
+  transports: [stdio, streamable-http, sse]
+  auth: [api-key, local-session]
+  official_links:
+    - https://qwenlm.github.io/qwen-code-docs
+    - https://github.com/QwenLM/Qwen-Agent
+  repo: https://github.com/QwenLM/qwen-code
+  evidence_level: A
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Open-source Qwen Code terminal agent and Qwen-Agent Python framework with native MCP server configuration.
+
+- id: qoder-mcp
+  name: Qoder MCP
+  organization: Alibaba / Qoder
+  service_scope: mainland-china / international
+  tier: core
+  category: dev-cloud
+  capabilities: [client-integration]
+  transports: [stdio, sse, streamable-http]
+  auth: [local-session]
+  official_links:
+    - https://docs.qoder.com/cli/mcp-reference
+    - https://docs.qoder.cn/cli/mcp-reference
+  editions:
+    - name: Qoder China (ex-Tongyi Lingma)
+      service_scope: mainland-china
+      domains: [docs.qoder.cn]
+    - name: Qoder International
+      service_scope: international
+      domains: [docs.qoder.com]
+  evidence_level: A
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Alibaba's dual-edition Qoder IDE and CLI (succeeding Tongyi Lingma in China) supporting stdio, SSE, and Streamable HTTP MCP servers.
+
+- id: codebuddy-mcp
+  name: CodeBuddy / WorkBuddy Code MCP
+  organization: Tencent Cloud
+  service_scope: mainland-china / international
+  tier: core
+  category: dev-cloud
+  capabilities: [client-integration]
+  transports: [stdio, sse, streamable-http]
+  auth: [local-session]
+  official_links:
+    - https://cloud.tencent.com/document/product/1749
+    - https://cloud.tencent.com/product/acc
+    - https://workbuddy.ai/
+  editions:
+    - name: CodeBuddy / WorkBuddy Code China
+      service_scope: mainland-china
+      domains: [cloud.tencent.com]
+    - name: WorkBuddy International
+      service_scope: international
+      domains: [workbuddy.ai]
+  evidence_level: A
+  risk_tags: [code, local-files, third-party-apps]
+  last_checked: 2026-12-17
+  notes: Tencent Cloud's AI coding assistant (WorkBuddy Code in China) with native stdio/SSE/HTTP MCP client support via `.mcp.json`.
+
+# ==============================================================================
+# 4. Databases, Data Platforms & Observability
+# ==============================================================================
+
+- id: supabase-mcp
+  name: Supabase MCP
   organization: Supabase
   service_scope: global
-  category: official-mcp-server
-  role:
-    - hosted-server
-    - database
-    - postgres
-    - docs
-  protocols:
-    - streamable-http
-    - oauth
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [oauth]
   official_links:
     - https://supabase.com/docs/guides/ai-tools/mcp
     - https://supabase.com/blog/mcp-server
-    - https://github.com/supabase-community/supabase-mcp
+  repo: https://github.com/supabase-community/supabase-mcp
   evidence_level: A
-  risk_tags:
-    - database
-    - enterprise-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Supabase documents a hosted MCP endpoint with OAuth, project scoping, read-only mode, and database, debugging, docs, and account-management tools.
+  risk_tags: [database, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Hosted Supabase MCP endpoint with OAuth, project scoping, read-only mode, SQL/debugging, docs search, and account management tools.
 
-- name: MongoDB MCP Server
+- id: neon-mcp
+  name: Neon MCP Server
+  organization: Neon
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth, api-key]
+  official_links:
+    - https://neon.com/docs/ai/neon-mcp-server
+  endpoint: https://mcp.neon.tech/mcp
+  evidence_level: A
+  risk_tags: [database, enterprise-data, write-actions, cloud-write]
+  last_checked: 2026-12-17
+  notes: Official hosted and local MCP server for managing Neon Postgres projects, branches, migrations, and SQL workflows.
+
+- id: mongodb-mcp
+  name: MongoDB MCP Server
   organization: MongoDB
   service_scope: global
-  category: official-mcp-server
-  role:
-    - database
-    - local-server
-    - client-integration
-  protocols:
-    - stdio
-    - local-mcp
+  tier: core
+  category: data-observability
+  capabilities: [local-server, client-integration]
+  transports: [stdio]
+  auth: [token, api-key]
   official_links:
     - https://www.mongodb.com/docs/mcp-server/
     - https://www.mongodb.com/products/tools/mcp-server
     - https://www.mongodb.com/docs/mongodb-vscode/mcp-server/
   evidence_level: A
-  risk_tags:
-    - database
-    - enterprise-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: MongoDB MCP Server connects agentic AI tools to MongoDB data and deployments, including Atlas and VS Code workflows.
+  risk_tags: [database, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Connects agentic AI tools to MongoDB databases and Atlas deployments, including VS Code integration.
 
-- name: Neon MCP Server
-  organization: Neon
-  service_scope: global
-  category: official-mcp-server
-  role:
-    - hosted-server
-    - database
-    - postgres
-  protocols:
-    - streamable-http
-    - oauth
-    - local-mcp
-  official_links:
-    - https://neon.com/docs/ai/neon-mcp-server
-  evidence_level: A
-  risk_tags:
-    - database
-    - enterprise-data
-    - write-actions
-    - cloud-write
-  last_checked: 2026-05-20
-  notes: Neon MCP Server supports hosted and local setup for managing Neon Postgres projects, branches, databases, and SQL workflows.
-
-- name: Redis MCP
+- id: redis-mcp
+  name: Redis MCP
   organization: Redis
   service_scope: global
-  category: official-mcp-server
-  role:
-    - database
-    - local-server
-    - vector-search
-  protocols:
-    - unknown
+  tier: core
+  category: data-observability
+  capabilities: [local-server]
+  transports: [stdio]
+  auth: [token]
   official_links:
     - https://redis.io/docs/latest/integrate/redis-mcp/
     - https://redis.io/docs/latest/develop/ai/redisvl/concepts/mcp/
   evidence_level: A
-  risk_tags:
-    - database
-    - enterprise-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Redis documents Redis MCP and RedisVL MCP for accessing, querying, and managing Redis-backed data from MCP clients.
+  risk_tags: [database, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Redis MCP and RedisVL MCP integrations for querying, vector search, and managing Redis-backed data.
 
-- name: Shopify MCP Servers
+- id: prisma-mcp
+  name: Prisma MCP Server
+  organization: Prisma
+  service_scope: global
+  tier: ecosystem
+  category: data-observability
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://www.prisma.io/docs/ai/tools/mcp-server
+    - https://www.prisma.io/docs/ai/mcp-tools
+  endpoint: https://mcp.prisma.io/mcp
+  evidence_level: A
+  risk_tags: [database, cloud-write, write-actions]
+  last_checked: 2026-12-17
+  notes: Hosted MCP server for provisioning and querying Prisma Postgres databases, inspecting deployments/logs, and searching Prisma docs.
+
+- id: snowflake-mcp
+  name: Snowflake-Managed MCP Server
+  organization: Snowflake
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, governance]
+  transports: [streamable-http]
+  auth: [oauth, token]
+  official_links:
+    - https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
+    - https://www.snowflake.com/en/developers/guides/getting-started-with-snowflake-mcp-server/
+  evidence_level: A
+  risk_tags: [database, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Snowflake-hosted MCP server exposing Cortex Analyst, Cortex Search, Cortex Agents, and RBAC-governed SQL execution.
+
+- id: elastic-mcp
+  name: Elastic / Elasticsearch MCP Server
+  organization: Elastic
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [api-key]
+  official_links:
+    - https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/tools/mcp-tools
+  repo: https://github.com/elastic/mcp-server-elasticsearch
+  evidence_level: A
+  risk_tags: [database, enterprise-data, telemetry]
+  last_checked: 2026-12-17
+  notes: Built-in Kibana Agent Builder MCP endpoint in Elastic 9.2+/Serverless, superseding the deprecated standalone container.
+
+- id: sentry-mcp
+  name: Sentry MCP Server & Monitoring
+  organization: Sentry
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, monitoring]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://docs.sentry.io/product/sentry-mcp/
+    - https://docs.sentry.io/product/insights/ai/
+    - https://sentry.io/changelog/mcp-monitoring---generally-available/
+  endpoint: https://mcp.sentry.dev/
+  evidence_level: A
+  risk_tags: [telemetry, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Official Sentry MCP server for issue triage plus MCP monitoring covering tool calls, transports, latency, and failures.
+
+- id: datadog-mcp
+  name: Datadog MCP Server
+  organization: Datadog
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, monitoring]
+  transports: [streamable-http]
+  auth: [oauth, api-key]
+  official_links:
+    - https://docs.datadoghq.com/bits_ai/mcp_server/
+    - https://docs.datadoghq.com/bits_ai/mcp_server/setup/
+  repo: https://github.com/datadog-labs/mcp-server
+  endpoint: https://mcp.datadoghq.com/v1/mcp
+  evidence_level: A
+  risk_tags: [telemetry, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Managed remote MCP server exposing Datadog logs, APM traces, metrics, monitors, dashboards, incidents, and security signals.
+
+- id: grafana-mcp
+  name: Grafana MCP Server
+  organization: Grafana Labs
+  service_scope: global
+  tier: core
+  category: data-observability
+  capabilities: [remote-server, local-server, monitoring]
+  transports: [streamable-http, stdio, sse]
+  auth: [oauth, token]
+  official_links:
+    - https://grafana.com/docs/grafana/latest/ai-tools/mcp/
+  repo: https://github.com/grafana/mcp-grafana
+  endpoint: https://mcp.grafana.com/mcp
+  evidence_level: A
+  risk_tags: [telemetry, enterprise-data]
+  last_checked: 2026-12-17
+  notes: Official Grafana Cloud hosted and open-source MCP server for dashboards, Prometheus/Loki queries, alert rules, and OnCall.
+
+- id: posthog-mcp
+  name: PostHog MCP Server
+  organization: PostHog
+  service_scope: global
+  tier: ecosystem
+  category: data-observability
+  capabilities: [remote-server, monitoring]
+  transports: [streamable-http]
+  auth: [oauth, api-key]
+  official_links:
+    - https://posthog.com/docs/model-context-protocol
+  repo: https://github.com/PostHog/mcp
+  endpoint: https://mcp.posthog.com/mcp
+  evidence_level: A
+  risk_tags: [telemetry, enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Hosted MCP server for querying PostHog analytics/SQL, inspecting errors and logs, and managing feature flags and experiments.
+
+# ==============================================================================
+# 5. Workplace, Collaboration, CRM & Design
+# ==============================================================================
+
+- id: google-workspace-mcp
+  name: Google Workspace MCP Servers
+  organization: Google
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://developers.google.com/workspace/guides/configure-mcp-servers
+  endpoint: https://gmailmcp.googleapis.com/mcp/v1
+  evidence_level: A
+  risk_tags: [enterprise-data, personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: First-party managed remote MCP endpoints exposing Gmail, Drive, Calendar, Docs, Sheets, Slides, and Chat via OAuth 2.0.
+
+- id: slack-mcp
+  name: Slack MCP Server
+  organization: Slack
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://docs.slack.dev/ai/slack-mcp-server
+    - https://docs.slack.dev/changelog/2026/02/17/slack-mcp/
+  endpoint: https://mcp.slack.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official hosted Streamable HTTP MCP server for channel/message/file search, thread reading, posting, and Canvas scoped to OAuth permissions.
+
+- id: notion-mcp
+  name: Notion MCP
+  organization: Notion
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://developers.notion.com/docs/mcp
+    - https://developers.notion.com/guides/mcp/overview
+  endpoint: https://mcp.notion.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official hosted MCP server for authenticated read and write access to Notion workspaces, pages, and databases.
+
+- id: linear-mcp
+  name: Linear MCP
+  organization: Linear
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://linear.app/docs/mcp
+  evidence_level: B
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official OAuth-authenticated remote MCP server for issues, projects, cycles, and Linear workspace objects.
+
+- id: atlassian-rovo-mcp
+  name: Atlassian Rovo MCP
+  organization: Atlassian
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://support.atlassian.com/rovo/docs/atlassian-remote-mcp-server/
+    - https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote MCP server for Jira, Compass, and Confluence Cloud with OAuth workspace access control.
+
+- id: figma-mcp
+  name: Figma MCP Server
+  organization: Figma
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http]
+  auth: [oauth, local-session]
+  official_links:
+    - https://developers.figma.com/docs/figma-mcp-server/
+    - https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/
+    - https://developers.figma.com/docs/figma-mcp-server/local-server-installation/
+  endpoint: https://mcp.figma.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote and local Desktop MCP servers supporting bidirectional design-to-code context and writes across Figma Design, FigJam, and Slides.
+
+- id: canva-mcp
+  name: Canva MCP Server
+  organization: Canva
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth]
+  official_links:
+    - https://www.canva.dev/docs/mcp/
+    - https://www.canva.dev/docs/connect/canva-mcp-server-setup/
+    - https://canva.dev/docs/apps/dev-mcp-server
+  endpoint: https://mcp.canva.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote MCP servers for creating, searching, and exporting Canva designs plus a local Dev MCP server for Canva Apps.
+
+- id: zapier-mcp
+  name: Zapier MCP
+  organization: Zapier
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, gateway]
+  transports: [streamable-http]
+  auth: [oauth, api-key]
+  official_links:
+    - https://docs.zapier.com/mcp/home
+    - https://docs.zapier.com/powered-by-zapier/embedding-zapier-mcp/getting-started
+  evidence_level: A
+  risk_tags: [third-party-apps, write-actions]
+  last_checked: 2026-12-17
+  notes: Managed MCP hub exposing Zapier app actions and embeddable MCP workflows across thousands of SaaS connectors.
+
+- id: hubspot-mcp
+  name: HubSpot MCP Server
+  organization: HubSpot
+  service_scope: global
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth]
+  official_links:
+    - https://developers.hubspot.com/mcp
+    - https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server
+    - https://developers.hubspot.com/docs/developer-tooling/local-development/mcp-server
+  endpoint: https://mcp.hubspot.com
+  evidence_level: A
+  risk_tags: [enterprise-data, personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote CRM MCP server for contacts, deals, and records alongside a local Developer MCP server for HubSpot app/CMS development.
+
+- id: intercom-mcp
+  name: Intercom MCP Server
+  organization: Intercom
+  service_scope: global
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth, token]
+  official_links:
+    - https://developers.intercom.com/docs/guides/mcp
+  endpoint: https://mcp.intercom.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, personal-data]
+  last_checked: 2026-12-17
+  notes: Regional US/EU hosted remote MCP server connecting AI clients to Intercom workspace conversations, contacts, and support records.
+
+- id: asana-mcp
+  name: Asana MCP Server
+  organization: Asana
+  service_scope: global
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://developers.asana.com/docs/mcp-server
+    - https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server
+  endpoint: https://mcp.asana.com/v2/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Asana V2 Streamable HTTP remote MCP server providing OAuth-scoped access to projects, tasks, and the Work Graph.
+
+- id: box-mcp
+  name: Box Remote MCP Server
+  organization: Box
+  service_scope: global
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://developer.box.com/guides/box-mcp/remote/
+  endpoint: https://mcp.box.com
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Box-hosted remote MCP server providing permission-aware enterprise file search, metadata, and Box AI access (superseding legacy OSS repo).
+
+- id: dropbox-mcp
+  name: Dropbox Remote MCP Server
+  organization: Dropbox
+  service_scope: global
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [oauth]
+  official_links:
+    - https://help.dropbox.com/integrations/connect-dropbox-mcp-server
+  endpoint: https://mcp.dropbox.com/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, personal-data]
+  last_checked: 2026-12-17
+  notes: Official remote MCP servers for Dropbox files, Dropbox Dash enterprise search, DocSend analytics, and Dropbox developer API docs.
+
+- id: webflow-mcp
+  name: Webflow MCP Server
+  organization: Webflow
+  service_scope: global
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth, api-key]
+  official_links:
+    - https://developers.webflow.com/mcp
+  repo: https://github.com/webflow/mcp-server
+  endpoint: https://mcp.webflow.com/mcp
+  evidence_level: A
+  risk_tags: [write-actions, deployment]
+  last_checked: 2026-12-17
+  notes: Official US/EU hosted and open-source MCP server for managing Webflow sites, CMS collections, and Designer/Data API workflows.
+
+- id: feishu-lark-mcp
+  name: Feishu / Lark OpenAPI MCP
+  organization: ByteDance / Lark
+  service_scope: mainland-china / international
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth, token]
+  official_links:
+    - https://open.feishu.cn/document/mcp_open_tools/end-user-call-remote-mcp-server
+    - https://open.larksuite.com/document/mcp_open_tools/call-feishu-mcp-server-in-remote-mode
+  repo: https://github.com/larksuite/lark-openapi-mcp
+  editions:
+    - name: Feishu
+      service_scope: mainland-china
+      domains: [open.feishu.cn, accounts.feishu.cn]
+    - name: Lark
+      service_scope: international
+      domains: [open.larksuite.com, accounts.larksuite.com]
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Feishu/Lark OpenAPI MCP server covering docs, chat, calendar, base, and tasks across separate China and International domains.
+
+- id: dingtalk-mcp
+  name: DingTalk MCP
+  organization: Alibaba / DingTalk
+  service_scope: mainland-china
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server, marketplace]
+  transports: [streamable-http, sse, stdio]
+  auth: [oauth, token]
+  official_links:
+    - https://open.dingtalk.com/document/ai-dev/dingtalk-server-api-mcp-overview
+    - https://mcp.dingtalk.com/
+  repo: https://github.com/open-dingtalk/dingtalk-mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official DingTalk MCP portal (`mcp.dingtalk.com`), Open Platform docs, and open-source `open-dingtalk/dingtalk-mcp` server.
+
+- id: wps-365-mcp
+  name: WPS 365 Open Platform MCP
+  organization: Kingsoft Office / WPS
+  service_scope: mainland-china
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http, sse]
+  auth: [oauth]
+  official_links:
+    - https://open.wps.cn/
+  endpoint: https://openapi.wps.cn/mcp/v2/kso-yundoc/message
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official WPS 365 cloud MCP 1.0/2.0 endpoints for cloud docs, DBSheet, calendar, messages, and todos via OAuth Bearer tokens.
+
+- id: tencent-docs-mcp
+  name: Tencent Docs MCP
+  organization: Tencent
+  service_scope: mainland-china
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http, sse]
+  auth: [oauth]
+  official_links:
+    - https://docs.qq.com/open/auth/mcp.html
+    - https://developer.cloud.tencent.com/mcp/server/11803
+  endpoint: https://docs.qq.com/openapi/mcp
+  evidence_level: A
+  risk_tags: [enterprise-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Tencent Docs hosted MCP endpoint published by the Tencent Docs team on Tencent Cloud MCP Plaza.
+
+- id: tencent-meeting-mcp
+  name: Tencent Meeting MCP
+  organization: Tencent / Tencent Meeting
+  service_scope: mainland-china
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server]
+  transports: [streamable-http, sse]
+  auth: [oauth, token]
+  official_links:
+    - https://meeting.tencent.com/ai-skill/
+    - https://cloud.tencent.com/document/product/1095/
+  repo: https://github.com/tencentcloud/tencentmeeting-cli
+  endpoint: https://mcp.meeting.tencent.com
+  evidence_level: A
+  risk_tags: [enterprise-data, personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official cloud-hosted Tencent Meeting MCP server and CLI for scheduling, participant queries, transcripts, and AI minutes.
+
+- id: tencent-rtc-mcp
+  name: Tencent RTC / Instant Messaging MCP
+  organization: Tencent Cloud
+  service_scope: mainland-china / international
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [local-server, sdk-toolkit]
+  transports: [stdio]
+  auth: [api-key]
+  official_links:
+    - https://cloud.tencent.com/document/product/269/126983
+    - https://intl.cloud.tencent.com/document/product/1047/78210
+  repo: https://github.com/Tencent-RTC/mcp
+  editions:
+    - name: Tencent Cloud China
+      service_scope: mainland-china
+      domains: [cloud.tencent.com]
+    - name: Tencent Cloud International
+      service_scope: international
+      domains: [intl.cloud.tencent.com]
+  evidence_level: A
+  risk_tags: [credentials, code]
+  last_checked: 2026-12-17
+  notes: Official Tencent Cloud MCP servers and repo for IM/RTC developer workflows and TUIKit integration.
+
+- id: tencent-lexiang-mcp
+  name: Tencent Lexiang MCP
+  organization: Tencent / Lexiang
+  service_scope: mainland-china
+  tier: ecosystem
+  category: workplace-saas
+  capabilities: [local-server]
+  transports: [stdio]
+  auth: [api-key]
+  official_links:
+    - https://github.com/tencent-lexiang/lexiang-mcp-server
+  evidence_level: B
+  risk_tags: [enterprise-data]
+  last_checked: 2026-12-17
+  notes: Official Tencent Lexiang knowledge base MCP server supporting enterprise search and Tencent Meeting recording imports.
+
+- id: baidu-netdisk-mcp
+  name: Baidu Netdisk MCP
+  organization: Baidu / Baidu Netdisk
+  service_scope: mainland-china
+  tier: core
+  category: workplace-saas
+  capabilities: [remote-server, local-server]
+  transports: [sse, stdio]
+  auth: [oauth]
+  official_links:
+    - https://pan.baidu.com/apaastobui/developer#/developer/skill
+  repo: https://github.com/baidu-netdisk/mcp
+  endpoint: https://mcp-pan.baidu.com/sse
+  evidence_level: A
+  risk_tags: [personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: First-party Baidu Netdisk MCP server with OAuth SSE endpoint for authenticated cloud file inspection and management.
+
+# ==============================================================================
+# 6. Browser Automation & Web Infrastructure
+# ==============================================================================
+
+- id: playwright-mcp
+  name: Playwright MCP
+  organization: Microsoft / Playwright
+  service_scope: global
+  tier: core
+  category: browser-search
+  capabilities: [local-server]
+  transports: [stdio, streamable-http]
+  auth: [none]
+  official_links:
+    - https://playwright.dev/docs/getting-started-mcp
+    - https://playwright.dev/mcp/vision-mode
+  repo: https://github.com/microsoft/playwright-mcp
+  evidence_level: A
+  risk_tags: [browser-automation, local-files, code]
+  last_checked: 2026-12-17
+  notes: Official Playwright MCP server exposing browser automation through structured accessibility snapshots and optional vision mode.
+
+- id: chrome-devtools-mcp
+  name: Chrome DevTools MCP
+  organization: Google (Chrome DevTools)
+  service_scope: global
+  tier: core
+  category: browser-search
+  capabilities: [local-server]
+  transports: [stdio]
+  auth: [none]
+  official_links:
+    - https://developer.chrome.com/docs/devtools/agents
+  repo: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  evidence_level: A
+  risk_tags: [browser-automation, local-files, code]
+  last_checked: 2026-12-17
+  notes: Official Chrome team MCP server giving coding agents live DOM, console, network inspection, and Lighthouse/performance traces.
+
+- id: browserbase-mcp
+  name: Browserbase MCP Server
+  organization: Browserbase
+  service_scope: global
+  tier: ecosystem
+  category: browser-search
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [api-key]
+  official_links:
+    - https://docs.browserbase.com/integrations/mcp/introduction
+    - https://docs.browserbase.com/integrations/mcp/configuration
+  repo: https://github.com/browserbase/mcp-server-browserbase
+  evidence_level: A
+  risk_tags: [browser-automation, credentials]
+  last_checked: 2026-12-17
+  notes: Hosted and local MCP server for cloud browser automation backed by Browserbase infrastructure and Stagehand.
+
+# ==============================================================================
+# 7. Commerce, Payments, Mobility, Maps & Vertical Services
+# ==============================================================================
+
+- id: stripe-mcp
+  name: Stripe MCP
+  organization: Stripe
+  service_scope: global
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, docs-server]
+  transports: [streamable-http]
+  auth: [oauth, api-key]
+  official_links:
+    - https://docs.stripe.com/mcp
+    - https://docs.stripe.com/agents
+  repo: https://github.com/stripe/ai
+  evidence_level: A
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote MCP server for Stripe payment APIs, subscriptions, invoices, and developer knowledge base search.
+
+- id: shopify-mcp
+  name: Shopify MCP Servers
   organization: Shopify
   service_scope: global
-  category: official-mcp-server
-  role:
-    - commerce
-    - shopping
-    - api-development
-    - hosted-server
-    - local-server
-  protocols:
-    - stdio
-    - http
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [oauth, token]
   official_links:
     - https://shopify.dev/docs/apps/build/ai-toolkit
     - https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront
     - https://shopify.dev/docs/agents/catalog/mcp
     - https://shopify.dev/docs/agents/checkout/mcp
   evidence_level: A
-  risk_tags:
-    - commerce
-    - payment
-    - personal-data
-    - write-actions
-  last_checked: 2026-05-20
-  notes: Shopify documents Dev MCP, Storefront MCP, Catalog MCP, and Checkout MCP surfaces for developer and agentic commerce workflows.
+  risk_tags: [payment, personal-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Dev MCP, Storefront MCP, Catalog MCP, and Checkout MCP surfaces for developer and agentic commerce workflows.
 
-- name: Postman Official MCP Server List
-  organization: Postman
+- id: paypal-mcp
+  name: PayPal MCP Server
+  organization: PayPal
   service_scope: global
-  category: mcp-registry
-  role:
-    - official-catalog
-    - api-development
-  protocols:
-    - unknown
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [oauth, token]
   official_links:
-    - https://www.postman.com/getmcp/official-mcp-server-list/overview
-    - https://www.postman.com/explore/mcp-servers
+    - https://developer.paypal.com/ai-tools/mcp-server
+    - https://developer.paypal.com/ai-tools/toolkit
+  repo: https://github.com/paypal/agent-toolkit
+  endpoint: https://mcp.paypal.com/http
   evidence_level: A
-  risk_tags:
-    - api
-    - third-party-apps
-  last_checked: 2026-05-20
-  notes: Postman maintains an official directory of vetted, first-party MCP server collections in the Postman API Network.
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official remote and local MCP server exposing PayPal orders, invoices, subscriptions, disputes, and shipment tracking.
 
-- name: Sentry MCP Server and Monitoring
-  organization: Sentry
+- id: square-mcp
+  name: Square MCP Server
+  organization: Square (Block)
   service_scope: global
-  category: official-mcp-server
-  role:
-    - remote-server
-    - observability
-    - issue-triage
-    - monitoring
-  protocols:
-    - remote-mcp
-    - oauth
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [oauth, token]
   official_links:
-    - https://docs.sentry.io/product/sentry-mcp/
-    - https://mcp.sentry.dev/
-    - https://docs.sentry.io/product/insights/ai/
-    - https://sentry.io/changelog/mcp-monitoring---generally-available/
-    - https://docs.sentry.io/platforms/javascript/guides/cloudflare/tracing/instrumentation/ai-agents-module/
+    - https://developer.squareup.com/docs/mcp
+  repo: https://github.com/square/square-mcp-server
+  endpoint: https://mcp.squareup.com/mcp
   evidence_level: A
-  risk_tags:
-    - telemetry
-    - enterprise-data
-  last_checked: 2026-05-20
-  notes: Sentry provides an official MCP server plus MCP monitoring for tool executions, resources, prompts, transport usage, latency, and failures.
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official hosted remote and open-source local MCP server for Square payments, catalog, inventory, orders, and customers.
+
+- id: alipay-mcp
+  name: Alipay / Alipay+ MCP
+  organization: Ant Group / Alipay
+  service_scope: mainland-china / international
+  tier: core
+  category: commerce-vertical
+  capabilities: [local-server, sdk-toolkit]
+  transports: [stdio]
+  auth: [api-key]
+  official_links:
+    - https://opendocs.alipay.com/open/0h3irn
+    - https://www.npmjs.com/package/@alipay/mcp-server-alipay
+    - https://www.npmjs.com/package/@alipay/open-mcp-server
+  repo: https://github.com/alipay/global-alipayplus-mcp
+  editions:
+    - name: Alipay Mainland China
+      service_scope: mainland-china
+      domains: [opendocs.alipay.com, open.alipay.com]
+    - name: Alipay+ Global
+      service_scope: international
+      domains: [docs.alipayplus.com]
+  evidence_level: A
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Alipay Payment MCP quickstart docs and restricted-key npm packages for mainland China plus official international Alipay+ MCP repo.
+
+- id: wechat-pay-mcp
+  name: WeChat Pay MCP
+  organization: Tencent / WeChat Pay
+  service_scope: mainland-china
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server]
+  transports: [unknown]
+  auth: [api-key]
+  official_links:
+    - https://yuanqi.tencent.com/guide/wechat-pay-mcp-plugin
+    - https://yuanqi.tencent.com/guide/agent-build-wechat-pay-mcp
+  evidence_level: A
+  risk_tags: [payment, financial-data, write-actions]
+  last_checked: 2026-12-17
+  notes: Official Tencent Yuanqi documentation covering the WeChat Pay MCP plugin for payment-enabled agents.
+
+- id: didi-mcp
+  name: DiDi MCP Service
+  organization: DiDi
+  service_scope: mainland-china
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server]
+  transports: [streamable-http]
+  auth: [api-key]
+  official_links:
+    - https://mcp.didichuxing.com/
+    - https://mcp.didichuxing.com/api
+  evidence_level: A
+  risk_tags: [payment, personal-data, real-world-actions]
+  last_checked: 2026-12-17
+  notes: Official DiDi Streamable HTTP MCP service exposing ride-hailing, route, and maps tools.
+
+- id: amap-mcp
+  name: AMap MCP
+  organization: AutoNavi / AMap
+  service_scope: mainland-china
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, stdio]
+  auth: [api-key]
+  official_links:
+    - https://lbs.amap.com/api/mcp-server/summary
+    - https://www.npmjs.com/package/@amap/amap-maps-mcp-server
+  endpoint: https://mcp.amap.com/mcp
+  evidence_level: A
+  risk_tags: [read-only, personal-data]
+  last_checked: 2026-12-17
+  notes: Official AMap Open Platform MCP server supporting Streamable HTTP and stdio for geocoding, routing, POI search, and weather.
+
+- id: baidu-maps-mcp
+  name: Baidu Maps MCP
+  organization: Baidu Maps
+  service_scope: mainland-china
+  tier: core
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [streamable-http, sse, stdio]
+  auth: [api-key]
+  official_links:
+    - https://lbsyun.baidu.com/faq/api?title=mcpserver/base
+  repo: https://github.com/baidu-maps/mcp
+  endpoint: https://mcp.map.baidu.com/mcp
+  evidence_level: A
+  risk_tags: [read-only, personal-data]
+  last_checked: 2026-12-17
+  notes: Official Baidu Maps MCP documentation, hosted Streamable HTTP/SSE endpoints, and first-party stdio packages.
+
+- id: kuaidi100-mcp
+  name: Kuaidi100 MCP
+  organization: Kuaidi100 API
+  service_scope: mainland-china
+  tier: ecosystem
+  category: commerce-vertical
+  capabilities: [remote-server, local-server]
+  transports: [stdio, streamable-http]
+  auth: [api-key]
+  official_links:
+    - https://docs.cloudbase.net/en/ai/mcp/develop/server-templates/cloudrun-mcp-kuaidi100
+  repo: https://github.com/kuaidi100-api/kuaidi100-MCP
+  evidence_level: A
+  risk_tags: [personal-data]
+  last_checked: 2026-12-17
+  notes: Official Kuaidi100 MCP server for parcel trace lookup, delivery ETA, and shipping price estimation.
