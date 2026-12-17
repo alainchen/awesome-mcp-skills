@@ -3,7 +3,7 @@
 > Official-first, evidence-graded index of first-party MCP servers, MCP platforms, registries, Agent Skills (SKILL.md / AGENTS.md), and China vertical app official-or-not verification status.
 
 - Last verified: 2026-12-17
-- Counts: 89 official MCP entries, 55 official Agent Skills & hosts, 25 China vertical app audits (17 official/partial, 8 community-only/not-confirmed), 4 watchlist candidates
+- Counts: 88 official MCP entries, 55 official Agent Skills & hosts, 25 China vertical app audits (17 official/partial, 8 community-only/not-confirmed), 4 watchlist candidates
 - Full machine-readable JSON index: dist/index.json
 - Inclusion criteria & evidence rubric: docs/criteria.md
 - Evidence levels: A (2+ official sources), B (single official source), C (verifiable official registry listing), D (media/community only), X (third-party/unconfirmed — do NOT treat as official)
@@ -105,7 +105,6 @@
 - Playwright MCP (Microsoft / Playwright) [global | core | Ev:A | stdio,streamable-http; none] — Official Playwright MCP server exposing browser automation through structured accessibility snapshots and optional vision mode. (https://playwright.dev/docs/getting-started-mcp | repo:https://github.com/microsoft/playwright-mcp)
 - Chrome DevTools MCP (Google (Chrome DevTools)) [global | core | Ev:A | stdio; none] — Official Chrome team MCP server giving coding agents live DOM, console, network inspection, and Lighthouse/performance traces. (https://developer.chrome.com/docs/devtools/agents | repo:https://github.com/ChromeDevTools/chrome-devtools-mcp)
 - Browserbase MCP Server (Browserbase) [global | ecosystem | Ev:A | streamable-http,stdio; api-key] — Hosted and local MCP server for cloud browser automation backed by Browserbase infrastructure and Stagehand. (https://docs.browserbase.com/integrations/mcp/introduction | repo:https://github.com/browserbase/mcp-server-browserbase)
-- Agent QA MCP Server (Vostride AI) [global | ecosystem | Ev:A | stdio,streamable-http; local-session,api-key] — Source-available (FSL-1.1-ALv2) natural-language web and mobile E2E test harness with first-party MCP server; full authoring and run tools require the Agent QA dashboard API. (https://vostride.com/docs/agent-qa/mcp | repo:https://github.com/vostride/agent-qa)
 
 ### Commerce, Payments, Mobility, Maps & Vertical Services
 

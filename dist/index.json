@@ -3,8 +3,8 @@
   "repository": "https://github.com/alainchen/awesome-mcp-skills",
   "last_verified": "2026-12-17",
   "stats": {
-    "total_entries": 173,
-    "official_mcp_servers": 89,
+    "total_entries": 172,
+    "official_mcp_servers": 88,
     "agent_skills": 55,
     "china_vertical_apps": 25,
     "china_vertical_official_or_partial": 17,
@@ -16,11 +16,11 @@
       "dev-cloud": 14,
       "data-observability": 11,
       "workplace-saas": 22,
-      "browser-search": 4,
+      "browser-search": 3,
       "commerce-vertical": 10
     },
     "mcp_by_scope": {
-      "global": 61,
+      "global": 60,
       "mainland-china / international": 12,
       "mainland-china": 16
     },
@@ -2774,41 +2774,6 @@
       ],
       "last_checked": "2026-12-17",
       "notes": "Hosted and local MCP server for cloud browser automation backed by Browserbase infrastructure and Stagehand."
-    },
-    {
-      "id": "agent-qa-mcp",
-      "name": "Agent QA MCP Server",
-      "organization": "Vostride AI",
-      "service_scope": "global",
-      "tier": "ecosystem",
-      "category": "browser-search",
-      "capabilities": [
-        "local-server"
-      ],
-      "transports": [
-        "stdio",
-        "streamable-http"
-      ],
-      "auth": [
-        "local-session",
-        "api-key"
-      ],
-      "official_links": [
-        "https://vostride.com/docs/agent-qa/mcp",
-        "https://github.com/vostride/agent-qa/tree/main/packages/mcp"
-      ],
-      "repo": "https://github.com/vostride/agent-qa",
-      "evidence_level": "A",
-      "risk_tags": [
-        "browser-automation",
-        "local-files",
-        "code",
-        "credentials",
-        "write-actions",
-        "third-party-apps"
-      ],
-      "last_checked": "2026-12-17",
-      "notes": "Source-available (FSL-1.1-ALv2) natural-language web and mobile E2E test harness with first-party MCP server; full authoring and run tools require the Agent QA dashboard API."
     },
     {
       "id": "stripe-mcp",

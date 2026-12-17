@@ -4,7 +4,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Inclusion Criteria](docs/criteria.md) | [JSON Index](dist/index.json) | [llms.txt](llms.txt) | [Changelog](CHANGELOG.md)
 
-> **89** Official MCP Servers & Platforms · **55** Official Agent Skills & Hosts · **25** China Vertical Apps Audited · Last Verified: **2026-12-17**
+> **88** Official MCP Servers & Platforms · **55** Official Agent Skills & Hosts · **25** China Vertical Apps Audited · Last Verified: **2026-12-17**
 
 An **official-first**, evidence-graded index of Model Context Protocol (MCP) servers, platforms, registries, and Agent Skills (`SKILL.md` / `AGENTS.md`) ecosystems across **global**, **mainland China**, and **dual-edition** services.
 
@@ -24,7 +24,7 @@ An **official-first**, evidence-graded index of Model Context Protocol (MCP) ser
   - [Developer Tools, IDEs, Cloud & Deployment](#developer-tools-ides-cloud--deployment-14)
   - [Databases, Data Platforms & Observability](#databases-data-platforms--observability-11)
   - [Workplace, Collaboration, CRM & Design](#workplace-collaboration-crm--design-22)
-  - [Browser Automation & Web Infrastructure](#browser-automation--web-infrastructure-4)
+  - [Browser Automation & Web Infrastructure](#browser-automation--web-infrastructure-3)
   - [Commerce, Payments, Mobility, Maps & Vertical Services](#commerce-payments-mobility-maps--vertical-services-10)
 - [Official Agent Skills & Customization](#official-agent-skills--customization)
   - [Open Standards & Distribution Hubs](#open-standards--distribution-hubs-4)
@@ -156,13 +156,12 @@ See [docs/criteria.md](docs/criteria.md) for the full **Core vs. Ecosystem** not
 | Tencent RTC / Instant Messaging MCP | Tencent Cloud | `mainland-china / international` | stdio · API Key | Credentials, Code | A | [Docs](https://cloud.tencent.com/document/product/269/126983) · [Repo](https://github.com/Tencent-RTC/mcp) |
 | Webflow MCP Server | Webflow | `global` | Streamable HTTP, stdio · OAuth, API Key | Write actions, Deployment | A | [Docs](https://developers.webflow.com/mcp) · [Repo](https://github.com/webflow/mcp-server) |
 
-### Browser Automation & Web Infrastructure (4)
+### Browser Automation & Web Infrastructure (3)
 
 | Name | Organization | Scope | Transport & Auth | Risk Tags | Ev. | Links |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Chrome DevTools MCP** | Google (Chrome DevTools) | `global` | stdio · None | Browser automation, Local files, Code | A | [Docs](https://developer.chrome.com/docs/devtools/agents) · [Repo](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 | **Playwright MCP** | Microsoft / Playwright | `global` | stdio, Streamable HTTP · None | Browser automation, Local files, Code | A | [Docs](https://playwright.dev/docs/getting-started-mcp) · [Repo](https://github.com/microsoft/playwright-mcp) |
-| Agent QA MCP Server | Vostride AI | `global` | stdio, Streamable HTTP · Local Session, API Key | Browser automation, Local files, Code, Credentials, Write actions, Third-party apps | A | [Docs](https://vostride.com/docs/agent-qa/mcp) · [Repo](https://github.com/vostride/agent-qa) |
 | Browserbase MCP Server | Browserbase | `global` | Streamable HTTP, stdio · API Key | Browser automation, Credentials | A | [Docs](https://docs.browserbase.com/integrations/mcp/introduction) · [Repo](https://github.com/browserbase/mcp-server-browserbase) |
 
 ### Commerce, Payments, Mobility, Maps & Vertical Services (10)

@@ -4,7 +4,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [收录标准](docs/criteria.md) | [JSON 索引](dist/index.json) | [llms.txt](llms.txt) | [更新日志](CHANGELOG.md)
 
-> **89** 个官方 MCP 服务与平台 · **55** 个官方 Agent Skills 生态与技能库 · **25** 个中国区垂直应用真假官方核查 · 最近核验：**2026-12-17**
+> **88** 个官方 MCP 服务与平台 · **55** 个官方 Agent Skills 生态与技能库 · **25** 个中国区垂直应用真假官方核查 · 最近核验：**2026-12-17**
 
 一个坚持 **Official-First（官方优先）** 与证据分级的 MCP Server、MCP 平台、官方注册表及 Agent Skills（`SKILL.md` / `AGENTS.md`）生态索引，系统覆盖**全球服务**、**中国大陆版**与**国内/海外双版本**能力。
 
@@ -24,7 +24,7 @@
   - [开发工具、IDE、云基础设施与部署](#开发工具ide云基础设施与部署-14)
   - [数据库、数据平台与可观测性](#数据库数据平台与可观测性-11)
   - [办公协作、项目管理、CRM 与设计](#办公协作项目管理crm-与设计-22)
-  - [浏览器自动化与网页基础设施](#浏览器自动化与网页基础设施-4)
+  - [浏览器自动化与网页基础设施](#浏览器自动化与网页基础设施-3)
   - [商业支付、出行地图与垂直生活服务](#商业支付出行地图与垂直生活服务-10)
 - [官方 Agent Skills 与自定义生态](#官方-agent-skills-与自定义生态)
   - [开放标准与分发枢纽](#开放标准与分发枢纽-4)
@@ -156,13 +156,12 @@
 | Tencent RTC / Instant Messaging MCP | Tencent Cloud | `mainland-china / international` | stdio · API Key | 凭据/密钥, 代码访问 | A | [Docs](https://cloud.tencent.com/document/product/269/126983) · [Repo](https://github.com/Tencent-RTC/mcp) |
 | Webflow MCP Server | Webflow | `global` | Streamable HTTP, stdio · OAuth, API Key | 写操作, 部署发布 | A | [Docs](https://developers.webflow.com/mcp) · [Repo](https://github.com/webflow/mcp-server) |
 
-### 浏览器自动化与网页基础设施 (4)
+### 浏览器自动化与网页基础设施 (3)
 
 | 名称 | 组织 | 服务范围 | 传输与鉴权 | 风险标签 | 证据 | 链接 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Chrome DevTools MCP** | Google (Chrome DevTools) | `global` | stdio · 无需鉴权 | 浏览器自动化, 本地文件, 代码访问 | A | [Docs](https://developer.chrome.com/docs/devtools/agents) · [Repo](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 | **Playwright MCP** | Microsoft / Playwright | `global` | stdio, Streamable HTTP · 无需鉴权 | 浏览器自动化, 本地文件, 代码访问 | A | [Docs](https://playwright.dev/docs/getting-started-mcp) · [Repo](https://github.com/microsoft/playwright-mcp) |
-| Agent QA MCP Server | Vostride AI | `global` | stdio, Streamable HTTP · 本地会话, API Key | 浏览器自动化, 本地文件, 代码访问, 凭据/密钥, 写操作, 第三方应用 | A | [Docs](https://vostride.com/docs/agent-qa/mcp) · [Repo](https://github.com/vostride/agent-qa) |
 | Browserbase MCP Server | Browserbase | `global` | Streamable HTTP, stdio · API Key | 浏览器自动化, 凭据/密钥 | A | [Docs](https://docs.browserbase.com/integrations/mcp/introduction) · [Repo](https://github.com/browserbase/mcp-server-browserbase) |
 
 ### 商业支付、出行地图与垂直生活服务 (10)

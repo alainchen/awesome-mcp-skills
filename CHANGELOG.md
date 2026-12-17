@@ -2,6 +2,11 @@
 
 All notable changes to `awesome-mcp-skills` are documented in this file.
 
+## [1.0.1] - 2026-12-17
+
+### Curation Tightening
+- Removed `agent-qa-mcp` (`vostride/agent-qa`, PR #4) after a deeper post-release quality and adoption audit to keep the `ecosystem` tier strictly aligned with established, broadly adopted first-party infrastructure in `docs/criteria.md` (172 total entries: 88 MCP, 55 Skills, 25 China verticals, 4 Watchlist; 324 live URLs verified with 0 broken links).
+
 ## [1.0.0] - 2026-12-17
 
 ### Architecture & Tooling
@@ -18,7 +23,7 @@ All notable changes to `awesome-mcp-skills` are documented in this file.
 - Switched PR workflow ([`CONTRIBUTING.md`](CONTRIBUTING.md)) to edit `data/*.yml` only, backed by `.github/workflows/sync-generated.yml` (auto-syncing generated files on `main`) and `.github/workflows/health-check.yml` (weekly link & staleness audit).
 
 ### Ecosystem Data Refresh (2026-05 → 2026-12)
-- **Official MCP Servers, Platforms & Registries:** Expanded from 32 to **89** verified entries, adding the Official MCP Registry, MCP Spec & MCP Apps (AAIF), GitHub MCP Registry, Anthropic Connectors Directory, Google Cloud/Workspace/Firebase/Chrome DevTools MCP, Microsoft Learn/Azure/M365 MCP, Slack, JetBrains IDE, Datadog, Grafana, PostHog, Snowflake, Databricks, Canva, PayPal, Square, HubSpot, Intercom, Asana, Box, Dropbox, Webflow, HashiCorp Terraform, Elastic, Prisma, Render, Netlify, Context7, Agent QA (from PR #4), Dify, Volcengine, TRAE, Qwen Code, Qoder, CodeBuddy/WorkBuddy, iFlytek Astron, Coze, Kimi Code, DeepSeek Harness, and promoted verified official China vertical app MCPs (Feishu/Lark, DingTalk, WPS 365, Tencent Docs, Tencent Meeting, Tencent RTC, Tencent Lexiang, WeChat Pay, Alipay/Alipay+, DiDi, AMap, Baidu Maps, Baidu Netdisk, Kuaidi100).
+- **Official MCP Servers, Platforms & Registries:** Expanded from 32 to **89** verified entries, adding the Official MCP Registry, MCP Spec & MCP Apps (AAIF), GitHub MCP Registry, Anthropic Connectors Directory, Google Cloud/Workspace/Firebase/Chrome DevTools MCP, Microsoft Learn/Azure/M365 MCP, Slack, JetBrains IDE, Datadog, Grafana, PostHog, Snowflake, Databricks, Canva, PayPal, Square, HubSpot, Intercom, Asana, Box, Dropbox, Webflow, HashiCorp Terraform, Elastic, Prisma, Render, Netlify, Context7, Agent QA (reverted in 1.0.1), Dify, Volcengine, TRAE, Qwen Code, Qoder, CodeBuddy/WorkBuddy, iFlytek Astron, Coze, Kimi Code, DeepSeek Harness, and promoted verified official China vertical app MCPs (Feishu/Lark, DingTalk, WPS 365, Tencent Docs, Tencent Meeting, Tencent RTC, Tencent Lexiang, WeChat Pay, Alipay/Alipay+, DiDi, AMap, Baidu Maps, Baidu Netdisk, Kuaidi100).
 - **Official Agent Skills & Customization:** Expanded from 22 to **55** verified entries across open standards (`SKILL.md` / `AGENTS.md` / `skills.sh` / SkillHub), agent hosts & IDEs (including Google Antigravity, AWS Kiro, Goose, OpenCode, Roo Code, Amp, TRAE, Qwen Code, Qoder, CodeBuddy, Kimi Code, DeepSeek Harness, and `SKILL.md` upgrades across Cursor, GitHub Copilot, Gemini CLI, OpenHands, Junie, Warp, Zed), and first-party vendor skill libraries.
 - **China Vertical Apps Matrix:** Audited **25** super-apps (13 verified official, 4 partial-official, 8 community-only/not-confirmed including 12306).
 - **Watchlist:** Promoted Slack, JetBrains, WPS 365, and iFlytek Spark to official tables; kept DeepSeek Official API MCP Server alongside Discord, X, and Apple Developer / Xcode.
