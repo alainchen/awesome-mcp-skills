@@ -2,6 +2,20 @@
 
 All notable changes to `awesome-mcp-skills` are documented in this file.
 
+## [1.1.0] - 2026-12-17
+
+### New Flagship Modules: AI-for-AI / Neolabs & 3D / Game Engines
+- Added dedicated **`ai-labs-neolabs`** MCP category (*Frontier AI Labs, Neolabs & AI-for-AI Infrastructure*) and **`ai-lab-skills`** Agent Skills category (*Frontier Labs, Neolabs & AI-for-AI Skills*), spotlighting frontier labs (**Hugging Face, Mistral Vibe, xAI Grok Build, Perplexity, ElevenLabs, Cartesia, Deepgram, AssemblyAI, Kling AI**), 2024–2026 research neolabs (**Thinking Machines Lab, World Labs Atlas, Harmonic Aristotle, Parallel Web Systems, Poolside, Nous Research Hermes, Reflection AI, Prime Intellect**), and AI-for-AI infrastructure (**Modal, W&B/Weave, Replicate, Fal.ai, Baseten, Groq, LangChain/LangSmith, LlamaIndex, Pydantic AI/Logfire, Mastra, Letta, E2B, Daytona, Langfuse, Braintrust, RAGFlow, PaddleOCR, Preferred Networks Optuna, Factory Droid, Augment Code**).
+- Added dedicated **`creative-3d`** MCP category (*3D, Game Engines & Creative Production*) covering first-party official MCP/Skills from **Unreal Engine & UEFN (Epic Games), Unity, Blender Lab (Blender Foundation), Adobe, Autodesk, and Runway**.
+
+### High-Bar Ecosystem & APAC Expansion
+- **AI Web Search (`browser-search`):** Added **Firecrawl, Exa, Tavily, Apify, Bright Data, and Browser Use** (all with companion `SKILL.md` libraries).
+- **Elite Dev, Auth, Cloud & Data Stack:** Added **GitLab** (`core`), **Replit, Lovable, Buildkite, Semgrep, LaunchDarkly, Clerk, WorkOS, Auth0, Resend, Fly.io, Railway, Pulumi, Temporal, Trigger.dev, Inngest, n8n, Raycast, ClickHouse, Convex, PlanetScale, Turso, Pinecone, Qdrant, Milvus/Zilliz, TiDB, OceanBase, Apache Doris, MotherDuck, Confluent, dbt Labs, Fivetran, Amplitude, Mixpanel, Hex, Honeycomb, Axiom, PagerDuty, Airtable, Miro, Framer, Retool, Granola, Attio, Clay, Plaid, Ramp, Coinbase CDP/x402, Adyen, Mercury**.
+- **China & APAC Gateways / Regional Platforms:** Added **Higress AI Gateway, Nacos 3.0 MCP Registry, Apache APISIX, Ant Design/AntV, Gitee, StepFun**, plus Japan & Korea first-party platforms (**freee, Cybozu/kintone, LINE Bot MCP, Money Forward Cloud, Kakao PlayMCP, Toss Payments**).
+- **Watchlist & Anti-Spoof Updates:** Added frontier neolabs & platform watchlist entries (**SSI, Periodic Labs, Physical Intelligence, Magic, Sakana AI, Cohere API MCP, Godot Engine**) and noted JD's scoped B2B `jd-opensource/jd-aipay-skill` in `data/china-vertical-apps.yml`.
+- **Governance:** Documented the frontier talent-density & AI-for-AI reference bar in `docs/criteria.md`.
+- **Scale & Verification:** **351 verified entries** (197 MCP, 118 Skills, 25 China verticals, 11 Watchlist); all live official URLs audited with `npm run check:links -- --strict` (**0 broken links**).
+
 ## [1.0.1] - 2026-12-17
 
 ### Curation Tightening
