@@ -1,46 +1,51 @@
-name: Add official MCP or Skill entry
-description: Suggest an official MCP server, MCP platform, registry, or Agent Skill entry.
+name: Nominate official MCP or Skill entry
+description: Nominate an established platform's official MCP server, registry, or Agent Skill ecosystem (read docs/criteria.md first).
 title: "Add: "
 labels:
   - data
-  - official-entry
+  - nomination
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This index is **official-first and curated for broad ecosystem adoption** (`core` / `ecosystem` tiers in `docs/criteria.md`).
+        If you are launching a new or niche vendor MCP server, please publish it to the [Official MCP Registry](https://registry.modelcontextprotocol.io/) instead.
   - type: input
     id: name
     attributes:
-      label: Name
-      description: Official product or project name.
+      label: Official Product / Project Name
     validations:
       required: true
   - type: input
     id: organization
     attributes:
-      label: Organization
-      description: Provider or owning organization.
+      label: Owning Organization
     validations:
       required: true
   - type: dropdown
     id: entry_type
     attributes:
-      label: Entry type
+      label: Target Dataset
       options:
-        - Official MCP server or platform
-        - Official Agent Skill ecosystem
-        - China vertical app tracking
-        - Watchlist candidate
+        - Official MCP Server / Platform / Registry (data/official-mcp-servers.yml)
+        - Official Agent Skills / Host / Standard (data/agent-skills.yml)
+        - China Vertical App Official-or-Not Tracker (data/china-vertical-apps.yml)
+        - Unverified Watchlist Candidate (data/watchlist.yml)
     validations:
       required: true
-  - type: input
-    id: official_links
+  - type: dropdown
+    id: affiliation
     attributes:
-      label: Official evidence links
-      description: Official docs, official repository, product page, or marketplace listing.
+      label: Your Affiliation
+      options:
+        - Independent community contributor
+        - Maintainer / employee / representative of the vendor (self-submission)
     validations:
       required: true
   - type: dropdown
     id: service_scope
     attributes:
-      label: Service scope
+      label: Service Scope
       options:
         - global
         - mainland-china
@@ -50,7 +55,16 @@ body:
     validations:
       required: true
   - type: textarea
-    id: notes
+    id: official_links
     attributes:
-      label: Notes
-      description: Short evidence summary, risks, or caveats.
+      label: Official Evidence Links (HTTPS)
+      description: Canonical docs, official repository, hosted endpoint, and/or regional edition domains.
+    validations:
+      required: true
+  - type: textarea
+    id: notability
+    attributes:
+      label: Adoption & Notability Rationale
+      description: Explain why this meets the `core` or `ecosystem` bar in docs/criteria.md (not just that it is first-party), plus transport/auth and risk notes.
+    validations:
+      required: true

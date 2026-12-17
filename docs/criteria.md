@@ -1,93 +1,129 @@
-# Inclusion Criteria
+# Inclusion Criteria & Governance (Schema v1)
 
-This project is official-first.
+This project is an **official-first, high-signal curated index** of MCP servers, MCP platforms, official registries, and Agent Skills (`SKILL.md` / `AGENTS.md`) ecosystems.
 
-## Included
+Being first-party ("we built an MCP server for our own product") is **necessary, not sufficient** for inclusion in this curated repository.
 
-- Official MCP servers from the service provider.
-- Official MCP clients or first-party MCP support in agent platforms.
-- Official MCP marketplaces, registries, gateways, or governance surfaces.
-- Official Agent Skills, `SKILL.md` systems, skill stores, platform skill ecosystems, and official skill-like agent customization surfaces.
-- High-quality entries from global, mainland China, and international service editions when official evidence is available.
+---
 
-## Not Included In Main Tables
+## 1. Two-Tier Notability Bar (`core` vs. `ecosystem`)
 
-- Third-party MCP servers for a platform unless the platform officially references or publishes them.
-- Media-only announcements without official docs or official product pages.
-- Generic MCP tutorials that do not identify an official platform capability.
-- Dead repositories or unmaintained experiments unless they are historically important.
+Every entry in `data/official-mcp-servers.yml` and `data/agent-skills.yml` must declare a `tier`:
 
-## Evidence Levels
+| Tier | Bar | Examples |
+| --- | --- | --- |
+| `core` | Open protocol/skill standards, official registries/catalogs, major cloud/model/AI/IDE platforms, or foundational developer, workplace, payment, and vertical infrastructure with broad industry adoption. | Official MCP Registry, GitHub, Cloudflare, AWS, Google Cloud, Azure, Anthropic, OpenAI, Slack, Figma, Stripe, Supabase, Feishu/Lark, DingTalk, Alipay, AMap, Agent Skills (`SKILL.md`), `AGENTS.md` |
+| `ecosystem` | Official first-party MCP servers or skill libraries from established, category-recognized developer tools, SaaS platforms, or vertical services with meaningful independent developer adoption. | Netlify, Render, Prisma, PostHog, Intercom, Asana, Box, Dropbox, Webflow, Context7, Dify, Roo Code, Warp, Zed, Kuaidi100 |
+
+### Out of Scope (Even When First-Party)
+
+To keep the index useful and prevent promotional bloat, the following are **not included** in the main official tables:
+
+- **Newly launched or niche indie SaaS self-submissions** without broad ecosystem adoption (even if they publish official docs and a hosted MCP endpoint). Please publish these to the **[Official MCP Registry](https://registry.modelcontextprotocol.io/)** instead.
+- **Third-party or community-only wrappers** for another company's service (unless the platform officially publishes or endorses them). Notable high-risk consumer apps with community-only wrappers belong in `data/china-vertical-apps.yml` (`evidence_level: X`) or `data/watchlist.yml`, never in main official tables.
+- **Media-only rumors or announcements** lacking primary official documentation or repositories (`evidence_level: D` -> watchlist).
+- **Generic tutorials, boilerplate templates, or unmaintained demos.**
+
+---
+
+## 2. Self-Submission & AI-Assisted Contribution Policy
+
+- **Mandatory affiliation disclosure:** Founders, employees, agencies, or contractors nominating their own product must disclose their affiliation in the PR or issue.
+- **Demonstrate adoption, not just existence:** Self-submissions must explain why the service meets the `core` or `ecosystem` notability bar (independent adoption, developer ecosystem footprint, established platform status).
+- **Open an Issue first when unsure:** If your product is not an established platform, use the *Add official entry* issue template before opening a PR.
+- **No automated spray-and-pray PRs:** Unreviewed bot-generated promotional PRs or mass submissions across awesome lists may be closed without review.
+
+---
+
+## 3. Evidence Levels
 
 | Level | Meaning | Main Table? |
 | --- | --- | --- |
-| A | Official docs plus official repo, endpoint, server, marketplace, or product page | Yes |
-| B | Official docs or official repo only | Yes, with caution |
-| C | Official marketplace or registry listing with a verifiable publisher | Case by case |
-| D | Media/community evidence only | Watchlist |
-| X | Third-party only | No |
+| `A` | At least two distinct primary official sources (e.g., official docs + official repo, hosted endpoint, official marketplace listing, or second canonical docs surface) | Yes |
+| `B` | Single official documentation page, official repository, or official endpoint only | Yes (scoped) |
+| `C` | Official marketplace or registry listing with a verifiable first-party publisher | Case by case |
+| `D` | Media or community evidence only | Watchlist / Tracker only |
+| `X` | Third-party wrapper only or no official support confirmed | Anti-Spoof Tracker only (`data/china-vertical-apps.yml`) |
 
-## Required Fields
+---
 
-Every entry should include:
+## 4. Service Scope & Dual-Edition Rules
 
-- `name`
-- `organization` (`owner` in vertical app tracking)
-- `service_scope`
-- `category`
-- `official_links`
-- `evidence_level`
-- `last_checked`
+`service_scope` describes the **service/API surface**, not company headquarters:
 
-MCP entries should also include:
+| Value | Meaning |
+| --- | --- |
+| `global` | One unified worldwide service/API surface |
+| `mainland-china` | Mainland China edition or mainland-only docs/endpoints |
+| `international` | Non-mainland / overseas edition only |
+| `mainland-china / international` | Separate domestic and overseas editions with distinct domains, accounts, or API hosts |
+| `unknown` | Unconfirmed scope (allowed only in `data/watchlist.yml` and unconfirmed tracker entries) |
 
-- `role`
-- `protocols` when known
-- `risk_tags`
-
-Skill entries should also include:
-
-- `skill_format`
-
-Skill-like entries may use names such as Skills, Rules, Guidelines, Instructions, Prompt Files, Chat Modes, Microagents, or Context Files. They should stay in this data set only when an official product surface documents reusable agent behavior or reusable task guidance.
-
-## Service Scope
-
-`service_scope` describes the service/API edition, not where the company is based. Keep it as a simple market label, not a detailed taxonomy.
-
-Use these values:
-
-- `global`: one global service/API surface.
-- `mainland-china`: mainland China edition or mainland-only docs/endpoints.
-- `international`: non-mainland or overseas edition.
-- `mainland-china / international`: both domestic and overseas editions matter for this entry.
-- `unknown`: scope is not confirmed yet.
-
-When a platform has separate domestic and international editions, keep `service_scope` simple and include details in `editions`:
+Whenever `service_scope: mainland-china / international` is used, the entry **must** include an `editions` block covering both `mainland-china` and `international` with verified domains:
 
 ```yaml
 service_scope: mainland-china / international
 editions:
   - name: Feishu
     service_scope: mainland-china
-    domains:
-      - open.feishu.cn
+    domains: [open.feishu.cn, accounts.feishu.cn]
   - name: Lark
     service_scope: international
-    domains:
-      - open.larksuite.com
+    domains: [open.larksuite.com, accounts.larksuite.com]
 ```
 
-## Risk Tags
+---
 
-Use risk tags when an entry can access sensitive systems:
+## 5. Schema v1 Controlled Vocabularies
 
-- `payment`
-- `financial-data`
-- `enterprise-data`
-- `local-files`
-- `code`
-- `cloud-write`
-- `deployment`
-- `write-actions`
-- `third-party-apps`
+All fields are strictly validated by `scripts/validate-data.mjs` against `scripts/lib/schema.mjs`. Unknown keys, duplicate IDs, non-HTTPS URLs, and invalid enum values fail CI.
+
+### Common Required Fields
+
+- `id`: unique kebab-case slug (`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+- `name`: official product or specification name
+- `organization` (`owner` in `data/china-vertical-apps.yml`)
+- `service_scope`
+- `evidence_level` (main tables accept `A`, `B`, `C` only)
+- `last_checked`: valid calendar date in `YYYY-MM-DD` format
+- `notes`: concise factual summary (≤ 280 characters, no marketing copy)
+
+### MCP Server / Platform Fields (`data/official-mcp-servers.yml`)
+
+- `tier`: `core` | `ecosystem`
+- `category`: `standard-registry` | `platform-gateway` | `dev-cloud` | `data-observability` | `workplace-saas` | `browser-search` | `commerce-vertical`
+- `capabilities`: `protocol-spec`, `remote-server`, `local-server`, `registry`, `marketplace`, `gateway`, `runtime`, `hosting`, `governance`, `client-integration`, `docs-server`, `sdk-toolkit`, `monitoring`, `benchmark`
+- `transports`: `streamable-http`, `stdio`, `sse`, `rest-api`, `unknown`
+- `auth`: `oauth`, `api-key`, `token`, `local-session`, `none`, `unknown`
+- `official_links`: non-empty list of HTTPS URLs (do not duplicate `repo` or `endpoint`)
+- `repo` *(optional)*: canonical official repository HTTPS URL
+- `endpoint` *(optional)*: canonical hosted MCP endpoint HTTPS URL
+- `risk_tags`: controlled vocabulary below
+
+### Agent Skills Fields (`data/agent-skills.yml`)
+
+- `tier`: `core` | `ecosystem`
+- `category`: `open-standard` | `agent-host` | `vendor-skills`
+- `skill_format`: `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions`, `cursor-rules`, `ide-rules`, `cli-skills`, `platform-skills`, `plugins-extensions`, `mcp-backed-skills`, `downloadable-package`, `prompt-workflows`, `checks-hooks`
+- `distribution` *(optional)*: `open-spec`, `git-repo`, `npx-skills`, `marketplace`, `built-in`, `cli-package`, `zip-download`
+- `official_links` and optional `repo`
+
+### Controlled Risk Tags
+
+- `read-only` — public docs, registries, or read-only lookup surfaces
+- `write-actions` — creates, mutates, publishes, or deletes user/workspace resources
+- `code` — reads or modifies source code repositories
+- `local-files` — accesses local filesystem or workspace state
+- `cloud-write` — provisions or mutates cloud infrastructure
+- `deployment` — triggers production builds or deployments
+- `database` — executes queries or schema operations against databases
+- `enterprise-data` — accesses organizational docs, issues, tickets, or CRM records
+- `personal-data` — accesses user messages, contacts, location, or personal files
+- `payment` — initiates or modifies payments, orders, or refunds
+- `financial-data` — accesses billing, transactions, or financial records
+- `credentials` — handles API keys, tokens, or account secrets
+- `browser-automation` — drives live browser sessions
+- `third-party-apps` — bridges or invokes third-party integrations/connectors
+- `real-world-actions` — triggers physical-world services (e.g., ride-hailing, errands)
+- `telemetry` — accesses production logs, traces, metrics, or incident records
+- `cookies-scraping` — unofficial wrappers relying on user cookies or scraping (anti-spoof tracker)
