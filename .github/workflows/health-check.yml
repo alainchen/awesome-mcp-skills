@@ -1,0 +1,24 @@
+name: Weekly Link & Staleness Audit
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check entry staleness (>180 days)
+        run: npm run check:stale
+      - name: Check official link health
+        run: node scripts/check-links.mjs --json --summary-file="$GITHUB_STEP_SUMMARY" > link-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-health-report
+          path: link-report.json
+          retention-days: 30

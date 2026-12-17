@@ -13,6 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm run validate:data
-      - run: npm run generate:readme -- --check
+          node-version: 22
+      - name: Validate structured YAML datasets
+        run: npm run validate:data
+      - name: Run unit tests
+        run: npm test
+      - name: Verify generators compile cleanly
+        run: npm run build

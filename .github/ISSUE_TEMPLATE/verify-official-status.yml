@@ -1,5 +1,5 @@
 name: Verify or dispute official status
-description: Report an entry whose official status, evidence level, or scope may be wrong.
+description: Report a broken link, stale status, wrong service scope, or unofficial wrapper misclassified as official.
 title: "Verify: "
 labels:
   - verification
@@ -7,26 +7,27 @@ body:
   - type: input
     id: entry
     attributes:
-      label: Entry name
+      label: Entry ID or Name
     validations:
       required: true
   - type: dropdown
     id: concern
     attributes:
-      label: Concern
+      label: Issue Type
       options:
-        - Not official
-        - Evidence level too high
-        - Service scope is wrong
-        - Link is broken or stale
-        - Duplicate entry
+        - Not official / third-party wrapper
+        - Now has official MCP or official Skill (upgrade from watchlist / X)
+        - Evidence level is inaccurate
+        - Service scope or regional editions are wrong
+        - Official link moved or broken
+        - Duplicate or deprecated entry
         - Other
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Evidence
-      description: Add official links or explain why the current evidence should change.
+      label: Official Evidence & Details
+      description: Provide canonical HTTPS official links or explain what changed.
     validations:
       required: true

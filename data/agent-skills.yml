@@ -1,319 +1,934 @@
-- name: Anthropic Agent Skills
+# Official Agent Skills Standards, Agent Hosts, and First-Party Skill Libraries
+# Schema v1 — validated by `npm run validate:data`
+
+# ==============================================================================
+# 1. Open Standards & Distribution Hubs
+# ==============================================================================
+
+- id: agent-skills-standard
+  name: Agent Skills Open Standard
+  organization: Agentic AI Foundation (Linux Foundation)
+  service_scope: global
+  tier: core
+  category: open-standard
+  skill_format: [SKILL.md]
+  distribution: [open-spec, git-repo]
+  official_links:
+    - https://agentskills.io/
+    - https://agentskills.io/specification
+    - https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+  repo: https://github.com/agentskills/agentskills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Vendor-neutral folder-and-SKILL.md progressive-disclosure specification donated by Anthropic to AAIF (Linux Foundation) in October 2026.
+
+- id: agents-md-standard
+  name: AGENTS.md Open Standard
+  organization: Agentic AI Foundation (Linux Foundation)
+  service_scope: global
+  tier: core
+  category: open-standard
+  skill_format: [AGENTS.md]
+  distribution: [open-spec, git-repo]
+  official_links:
+    - https://agents.md/
+    - https://aaif.io/
+  repo: https://github.com/agentsmd/agents.md
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Vendor-neutral Markdown standard ("README for agents") providing persistent repository instructions under AAIF governance.
+
+- id: vercel-skills-ecosystem
+  name: Vercel Agent Skills & skills.sh
+  organization: Vercel Labs
+  service_scope: global
+  tier: core
+  category: open-standard
+  skill_format: [SKILL.md]
+  distribution: [marketplace, npx-skills, git-repo]
+  official_links:
+    - https://skills.sh/
+    - https://skills.sh/docs/cli
+    - https://github.com/vercel-labs/agent-skills
+  repo: https://github.com/vercel-labs/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open Agent Skills directory (`skills.sh`), cross-agent `npx skills` CLI package manager, and official React/Next.js skill packages.
+
+- id: iflytek-skillhub
+  name: iFlytek Skills & SkillHub
+  organization: iFlytek
+  service_scope: mainland-china
+  tier: core
+  category: open-standard
+  skill_format: [SKILL.md, platform-skills]
+  distribution: [marketplace, git-repo]
+  official_links:
+    - https://github.com/iflytek/skillhub
+    - https://agent.xfyun.cn/
+  repo: https://github.com/iflytek/iFly-Skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: First-party iFlytek reusable skill library (`iFly-Skills`) paired with the open-source `iflytek/skillhub` skill registry.
+
+# ==============================================================================
+# 2. Agent Hosts, IDEs & CLI Platforms (Skills, Plugins & Rules)
+# ==============================================================================
+
+- id: anthropic-agent-skills
+  name: Anthropic Agent Skills (Claude Platform)
   organization: Anthropic
   service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, platform-skills]
+  distribution: [built-in, git-repo]
   official_links:
-    - https://docs.claude.com/en/docs/agents-and-tools/agent-skills
+    - https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+  repo: https://github.com/anthropics/skills
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Agent Skills for Claude products, including prebuilt document skills and custom skills.
+  last_checked: 2026-12-17
+  notes: Prebuilt document skills (pptx, xlsx, docx, pdf) and custom uploaded Agent Skills across Claude products and the Messages API.
 
-- name: Claude Code Skills
+- id: claude-code-skills
+  name: Claude Code Skills & Plugins
   organization: Anthropic
   service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, CLAUDE.md, plugins-extensions, checks-hooks]
+  distribution: [marketplace, git-repo, built-in]
   official_links:
-    - https://docs.claude.com/en/docs/claude-code/skills
+    - https://code.claude.com/docs/en/skills
+    - https://code.claude.com/docs/en/plugins
+    - https://code.claude.com/docs/en/memory
+  repo: https://github.com/anthropics/claude-plugins-official
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Claude Code discovers skills from personal, project, and plugin locations.
+  last_checked: 2026-12-17
+  notes: Progressive-disclosure SKILL.md skills, deployable Plugins bundling skills/hooks/MCP, GitHub marketplaces, and CLAUDE.md memory.
 
-- name: OpenAI / Codex Skills
+- id: openai-codex-skills
+  name: OpenAI Codex Skills & Plugins
   organization: OpenAI
   service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, plugins-extensions]
+  distribution: [git-repo, marketplace, built-in]
   official_links:
-    - https://github.com/openai/skills
-    - https://github.com/openai/codex
+    - https://developers.openai.com/codex/skills
+    - https://developers.openai.com/codex/plugins
+    - https://github.com/openai/plugins
+  repo: https://github.com/openai/skills
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Official skills repository and Codex skill format.
+  last_checked: 2026-12-17
+  notes: OpenAI Codex and ChatGPT SKILL.md skills, hierarchical AGENTS.md instructions, and `.codex-plugin/plugin.json` MCP+skill bundles.
 
-- name: Windsurf Cascade Skills
-  organization: Windsurf
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
-  official_links:
-    - https://docs.windsurf.com/windsurf/cascade/skills
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Workspace, global, and enterprise system skills for Cascade.
-
-- name: Salesforce Agentforce Skills
-  organization: Salesforce
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - agentforce-skills
-    - abilities
-  official_links:
-    - https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/mdexperts.html
-    - https://developer.salesforce.com/blogs/2026/05/intent-driven-tool-selection-using-abilities-in-agentforce-vibes
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Agentforce Vibes uses Skills/Abilities alongside MCP tools.
-
-- name: MiniMax Skills
-  organization: MiniMax
-  service_scope: mainland-china / international
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
-  official_links:
-    - https://github.com/MiniMax-AI/skills
-    - https://www.minimax.io/
-  evidence_level: A
-  last_checked: 2026-05-19
-  notes: Official MiniMax skills repository; MiniMax API docs distinguish international and mainland China hosts.
-
-- name: Huawei AgentArts Skill
-  organization: Huawei Cloud
-  service_scope: mainland-china
-  category: platform-skills
-  skill_format:
-    - platform-skill
-  official_links:
-    - https://www.huaweicloud.com/product/agentarts.html
-    - https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_01301.html
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: AgentArts public product page mentions rich Skills; deep support docs cover Skill packaging and SKILL.md-style fields but may be region/session sensitive.
-
-- name: Coze Skills
-  organization: Coze
-  service_scope: mainland-china / international
-  category: platform-skills
-  skill_format:
-    - platform-skill
-  official_links:
-    - https://www.coze.cn/overview
-    - https://www.coze.com/
-    - https://space.coze.cn/space-intro
-  editions:
-    - name: Coze China
-      service_scope: mainland-china
-      domains:
-        - coze.cn
-        - space.coze.cn
-    - name: Coze International
-      service_scope: international
-      domains:
-        - coze.com
-  evidence_level: B
-  last_checked: 2026-05-19
-  notes: Coze China pages mention skills; international edition exists at coze.com, but MCP relationship still needs more verification.
-
-- name: DiDi Skills
-  organization: DiDi
-  service_scope: mainland-china
-  category: platform-skills
-  skill_format:
-    - mcp-backed-skill
-  official_links:
-    - https://mcp.didichuxing.com/claw
-  evidence_level: B
-  last_checked: 2026-05-19
-  notes: DiDi page describes lightweight skills built on DiDi MCP Server.
-
-- name: Sentry Agent Skills
-  organization: Sentry
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - dotagents
-    - npx-skills
-  official_links:
-    - https://docs.sentry.io/platforms/javascript/guides/cloudflare/tracing/instrumentation/ai-agents-module/
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Sentry docs publish agent skills for setting up AI Agent Monitoring in coding assistants.
-
-- name: GitHub Copilot Custom Instructions
-  organization: GitHub / Microsoft
-  service_scope: global
-  category: agent-customization
-  skill_format:
-    - copilot-instructions.md
-    - instructions.md
-    - prompt.md
-    - chatmode.md
-    - AGENTS.md
-  official_links:
-    - https://docs.github.com/en/copilot/concepts/prompting/response-customization
-    - https://code.visualstudio.com/docs/copilot/customization/custom-instructions
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: GitHub Copilot and VS Code document repository, organization, file-based, prompt-file, chat-mode, and AGENTS.md style customizations.
-
-- name: Devin Skills
-  organization: Cognition
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
-    - playbooks
-  official_links:
-    - https://docs.devin.ai/product-guides/skills
-    - https://cli.devin.ai/docs/extensibility/rules
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Devin documents SKILL.md files that follow the open Agent Skills standard, plus playbooks and AGENTS.md/rules support.
-
-- name: Manus Skills
-  organization: Manus
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - manus-skill
-    - skill-upload
-    - official-skill-library
-  official_links:
-    - https://manus.im/docs/features/skills
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Manus documents user-created, uploaded, GitHub-imported, and official prebuilt Skills maintained by the Manus team.
-
-- name: Cline Skills
-  organization: Cline
-  service_scope: global
-  category: official-agent-skills
-  skill_format:
-    - SKILL.md
-    - rules
-    - workflows
-  official_links:
-    - https://docs.cline.bot/customization/skills
-    - https://docs.cline.bot/customization/overview
-    - https://docs.cline.bot/customization/cline-rules
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Cline documents on-demand Skills, always-active Rules, Workflows, Hooks, and ignore files for agent customization.
-
-- name: Cursor Rules
-  organization: Anysphere / Cursor
-  service_scope: global
-  category: agent-customization
-  skill_format:
-    - .cursor/rules
-    - .cursorrules
-  official_links:
-    - https://docs.cursor.com/en/context/rules
-    - https://docs.cursor.com/en/context
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Cursor documents project Rules in `.cursor/rules` and related context customization surfaces for its coding agent.
-
-- name: Continue Rules and Checks
-  organization: Continue
-  service_scope: global
-  category: agent-customization
-  skill_format:
-    - .continue/rules
-    - .continue/checks
-    - .agents/checks
-  official_links:
-    - https://docs.continue.dev/customize/rules
-    - https://docs.continue.dev/checks/reference
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: Continue documents local Rules for AI agents and check files for review-style agent behavior.
-
-- name: OpenHands Microagents
-  organization: OpenHands
-  service_scope: global
-  category: agent-customization
-  skill_format:
-    - AGENTS.md
-    - microagents
-    - .openhands/microagents
-  official_links:
-    - https://docs.openhands.dev/overview/skills/repo
-    - https://docs.openhands.dev/openhands/usage/microagents/microagents-repo
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: OpenHands documents repository skills and microagent-style files for reusable project context and behavior guidance.
-
-- name: JetBrains Junie Guidelines
-  organization: JetBrains
-  service_scope: global
-  category: agent-customization
-  skill_format:
-    - .junie/AGENTS.md
-    - AGENTS.md
-    - guidelines.md
-  official_links:
-    - https://www.jetbrains.com/help/ai-assistant/junie-agent.html
-    - https://junie.jetbrains.com/
-  evidence_level: A
-  last_checked: 2026-05-20
-  notes: JetBrains Junie documents persistent, reusable Guidelines stored in `.junie/AGENTS.md`, AGENTS.md, or legacy guidelines files.
-
-- name: Gemini CLI Context Files
+- id: google-antigravity-skills
+  name: Google Antigravity Skills & Plugins
   organization: Google
   service_scope: global
-  category: agent-customization
-  skill_format:
-    - GEMINI.md
-    - memory
-    - context-imports
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions, ide-rules, checks-hooks]
+  distribution: [marketplace, built-in, cli-package]
   official_links:
-    - https://google-gemini.github.io/gemini-cli/docs/cli/gemini-md.html
-    - https://github.com/google-gemini/gemini-cli
+    - https://antigravity.google/docs/skills
+    - https://antigravity.google/docs/plugins
+    - https://antigravity.google/docs/rules
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Gemini CLI documents hierarchical GEMINI.md context files, memory commands, and file imports for agent customization.
+  last_checked: 2026-12-17
+  notes: Google's agent-first IDE and CLI (`agy`) supporting unified Plugins bundling SKILL.md skills, MCP servers, subagents, glob-scoped rules, and hooks.
 
-- name: Warp Agent Rules
+- id: gemini-cli-skills
+  name: Gemini CLI Skills, Extensions & Context
+  organization: Google
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, GEMINI.md, plugins-extensions]
+  distribution: [git-repo, cli-package, built-in]
+  official_links:
+    - https://geminicli.com/docs/cli/skills
+    - https://geminicli.com/docs/extensions
+  repo: https://github.com/google-gemini/gemini-cli
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Enterprise and API-backed Gemini CLI with on-demand SKILL.md skills, shareable Extensions, and hierarchical GEMINI.md context files.
+
+- id: github-copilot-skills
+  name: GitHub Copilot & VS Code Agent Skills
+  organization: GitHub / Microsoft
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, copilot-instructions, prompt-workflows]
+  distribution: [git-repo, marketplace, cli-package]
+  official_links:
+    - https://docs.github.com/en/copilot/concepts/customizations/agent-skills
+    - https://code.visualstudio.com/docs/copilot/customization/agent-skills
+    - https://docs.github.com/en/copilot/reference/custom-instructions-support
+  repo: https://github.com/github/awesome-copilot
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official SKILL.md Agent Skills (`.github/skills`, `.agents/skills`, `gh skill install`) plus custom instructions, prompt files, and AGENTS.md.
+
+- id: cursor-skills-rules
+  name: Cursor Agent Skills, Rules & Plugins
+  organization: Anysphere / Cursor
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, cursor-rules, plugins-extensions]
+  distribution: [marketplace, built-in, git-repo]
+  official_links:
+    - https://cursor.com/docs/context/skills
+    - https://cursor.com/docs/context/rules
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-standard SKILL.md Agent Skills (`.cursor/skills/`, `.agents/skills/`), distributable Plugins/Marketplaces, and persistent `.cursor/rules`.
+
+- id: windsurf-cascade-skills
+  name: Windsurf Cascade Skills & Rules
+  organization: Windsurf
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, ide-rules, prompt-workflows]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.windsurf.com/windsurf/cascade/skills
+    - https://docs.windsurf.com/windsurf/cascade/agents-md
+    - https://docs.windsurf.com/windsurf/cascade/workflows
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Progressive-disclosure SKILL.md skills (`.windsurf/skills/`), directory-scoped AGENTS.md rules, and slash-invoked Cascade workflows.
+
+- id: aws-kiro-skills
+  name: AWS Kiro Skills, Powers & Steering
+  organization: AWS
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions, ide-rules, checks-hooks]
+  distribution: [marketplace, built-in, git-repo]
+  official_links:
+    - https://kiro.dev/docs/skills/
+    - https://kiro.dev/docs/powers/
+    - https://kiro.dev/docs/steering/
+    - https://kiro.dev/docs/hooks/
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Agentic IDE combining SKILL.md Skills, on-demand Powers (portable plugins with skills + MCP), `.kiro/steering` rules, and event hooks.
+
+- id: cline-skills
+  name: Cline Skills, Rules & Hooks
+  organization: Cline
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, ide-rules, prompt-workflows, checks-hooks]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.cline.bot/customization/skills
+    - https://docs.cline.bot/customization/cline-rules
+    - https://docs.cline.bot/features/hooks
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: On-demand SKILL.md skills, path-conditional `.clinerules` and AGENTS.md support, workflows, and lifecycle hooks.
+
+- id: jetbrains-junie-skills
+  name: JetBrains Junie & AI Assistant Skills
+  organization: JetBrains
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, ide-rules]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://www.jetbrains.com/help/junie/agent-skills.html
+    - https://www.jetbrains.com/help/junie/guidelines-and-memory.html
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-standard SKILL.md skills (`.junie/skills/`, `.claude/skills/` interoperability) plus always-on AGENTS.md guidelines across JetBrains IDEs and Junie CLI.
+
+- id: goose-skills
+  name: Goose Skills & Recipes
+  organization: Agentic AI Foundation (orig. Block)
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, prompt-workflows, mcp-backed-skills]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://goose-docs.ai/docs/guides/context-engineering/using-skills
+    - https://goose-docs.ai/docs/guides/recipes
+  repo: https://github.com/aaif-goose/goose
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: AAIF-governed open-source agent natively supporting open-standard SKILL.md skills, reusable YAML/Markdown Recipes, and MCP Extensions.
+
+- id: openhands-skills
+  name: OpenHands Agent Skills
+  organization: OpenHands
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, ide-rules]
+  distribution: [git-repo, marketplace]
+  official_links:
+    - https://docs.openhands.dev/overview/skills
+    - https://docs.openhands.dev/openhands/usage/customization/repository
+    - https://docs.openhands.dev/sdk/guides/skill
+  repo: https://github.com/OpenHands/extensions
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Migrated from legacy microagents to open-standard SKILL.md skills (`.agents/skills/`) with keyword/path triggers and the `OpenHands/extensions` registry.
+
+- id: opencode-skills
+  name: OpenCode Skills & Plugins
+  organization: Anomaly (OpenCode)
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, CLAUDE.md, plugins-extensions]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://opencode.ai/docs/skills
+    - https://opencode.ai/docs/instructions
+    - https://opencode.ai/docs/plugins
+  repo: https://github.com/anomalyco/opencode
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-source coding agent with on-demand SKILL.md skills (`.opencode/skills/`, `.agents/skills/`), AGENTS.md instructions, and extensible Plugins.
+
+- id: roo-code-skills
+  name: Roo Code Skills & Custom Modes
+  organization: Roo Code
+  service_scope: global
+  tier: ecosystem
+  category: agent-host
+  skill_format: [SKILL.md, ide-rules, prompt-workflows]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.roocode.com/features/skills
+    - https://docs.roocode.com/features/custom-instructions
+  repo: https://github.com/RooVetGit/Roo-Code
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Progressive-disclosure SKILL.md skills (`.roo/skills/`) with optional mode targeting alongside persona-based Custom Modes and `.roorules`.
+
+- id: devin-skills
+  name: Devin Skills & AGENTS.md
+  organization: Cognition
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.devin.ai/product-guides/skills
+    - https://docs.devin.ai/onboard-devin/agents-md
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Consolidated legacy playbooks into open-standard SKILL.md skills (`.agents/skills/`, `.devin/skills/`) paired with always-on AGENTS.md.
+
+- id: manus-skills
+  name: Manus Skills
+  organization: Manus
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, platform-skills, downloadable-package]
+  distribution: [marketplace, git-repo, zip-download]
+  official_links:
+    - https://manus.im/docs/features/skills
+    - https://manus.im/docs
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Sandboxed SKILL.md skills supporting chat-to-skill creation, `.skill`/`.zip` upload, GitHub import, Project Skills, and Manus API v2.
+
+- id: warp-agent-skills
+  name: Warp Agent Skills & Rules
   organization: Warp
   service_scope: global
-  category: agent-customization
-  skill_format:
-    - AGENTS.md
-    - WARP.md
-    - global-rules
-    - project-rules
+  tier: ecosystem
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, ide-rules]
+  distribution: [git-repo, built-in]
   official_links:
-    - https://docs.warp.dev/agent-platform/capabilities/rules
-    - https://docs.warp.dev/agents/overview
+    - https://docs.warp.dev/agents/capabilities/skills
+    - https://docs.warp.dev/agents/capabilities/rules/
+    - https://github.com/warpdotdev/common-skills
+  repo: https://github.com/warpdotdev/oz-skills
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Warp documents Global Rules and Project Rules, including AGENTS.md and WARP.md support for agent context.
+  last_checked: 2026-12-17
+  notes: Official SKILL.md skills (`.agents/skills/`), AGENTS.md/WARP.md rules, and first-party `oz-skills` and `common-skills` repositories.
 
-- name: Zed Agent Rules
-  organization: Zed
+- id: zed-agent-skills
+  name: Zed Agent Skills & Instructions
+  organization: Zed Industries
   service_scope: global
-  category: agent-customization
-  skill_format:
-    - .rules
-    - AGENTS.md
-    - CLAUDE.md
-    - GEMINI.md
-    - rules-library
+  tier: ecosystem
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, ide-rules]
+  distribution: [built-in, git-repo]
   official_links:
-    - https://zed.dev/docs/ai/rules
-    - https://zed.dev/docs/ai/agent-settings
+    - https://zed.dev/docs/ai/skills
+    - https://zed.dev/docs/ai/instructions
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Zed documents `.rules`, Rules Library, and compatibility with common agent instruction files for its Agent Panel.
+  last_checked: 2026-12-17
+  notes: Native SKILL.md Agent Skills (`.agents/skills/`) alongside unified AGENTS.md instructions compatible with `.rules`, CLAUDE.md, and GEMINI.md.
 
-- name: WeChat Read Skill
+- id: amp-skills
+  name: Sourcegraph Amp Skills & AGENTS.md
+  organization: Sourcegraph (Amp)
+  service_scope: global
+  tier: ecosystem
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md, mcp-backed-skills]
+  distribution: [built-in, cli-package]
+  official_links:
+    - https://ampcode.com/manual
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: On-demand SKILL.md skills (`.agents/skills/`, `amp skill add`) with optional co-located `mcp.json` lazy loading and hierarchical AGENTS.md.
+
+- id: continue-rules-checks
+  name: Continue Rules, Prompts & Checks
+  organization: Continue
+  service_scope: global
+  tier: ecosystem
+  category: agent-host
+  skill_format: [ide-rules, prompt-workflows, checks-hooks]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.continue.dev/customize/rules
+    - https://docs.continue.dev/customize/prompts
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Repository `.continue/rules`, reusable prompt templates, and automated `.continue/checks` / `.agents/checks` review files.
+
+- id: trae-skills-rules
+  name: TRAE Skills & Rules
+  organization: ByteDance / TRAE
+  service_scope: mainland-china / international
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, ide-rules]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://docs.trae.ai/ide/skills
+    - https://docs.trae.ai/ide/rules
+    - https://docs.trae.cn/ide/
+  editions:
+    - name: TRAE China
+      service_scope: mainland-china
+      domains: [trae.cn, docs.trae.cn]
+    - name: TRAE International
+      service_scope: international
+      domains: [trae.ai, docs.trae.ai]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Dual-edition TRAE IDE supporting on-demand SKILL.md Agent Skills (`.trae/skills/`) and persistent project/user rules (`.trae/rules/`).
+
+- id: qwen-code-skills
+  name: Qwen Code Skills
+  organization: Alibaba / Qwen
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, ide-rules]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://qwenlm.github.io/qwen-code-docs
+  repo: https://github.com/QwenLM/qwen-code
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Open-source Qwen Code terminal agent natively loading SKILL.md Agent Skills and workspace settings.
+
+- id: qoder-skills
+  name: Qoder Skills & Plugins
+  organization: Alibaba / Qoder
+  service_scope: mainland-china / international
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [marketplace, built-in]
+  official_links:
+    - https://docs.qoder.com/extensions/skills
+    - https://docs.qoder.cn/qoder/skills
+  editions:
+    - name: Qoder China (ex-Tongyi Lingma)
+      service_scope: mainland-china
+      domains: [docs.qoder.cn]
+    - name: Qoder International
+      service_scope: international
+      domains: [docs.qoder.com]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Dual-edition Qoder IDE and CLI supporting open SKILL.md skills and bundled MCP+Skills extension plugins.
+
+- id: codebuddy-skills
+  name: CodeBuddy / WorkBuddy Code Skills
+  organization: Tencent Cloud
+  service_scope: mainland-china / international
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://cloud.tencent.com/document/product/1749
+    - https://cloud.tencent.com/product/acc
+    - https://workbuddy.ai/
+  editions:
+    - name: CodeBuddy / WorkBuddy Code China
+      service_scope: mainland-china
+      domains: [cloud.tencent.com]
+    - name: WorkBuddy International
+      service_scope: international
+      domains: [workbuddy.ai]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Tencent Cloud's dual-edition coding agent supporting open SKILL.md skills in `.codebuddy/skills/`.
+
+- id: kimi-code-skills
+  name: Moonshot AI / Kimi Code Skills
+  organization: Moonshot AI
+  service_scope: mainland-china / international
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, AGENTS.md]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://www.kimi.com/code/docs
+  repo: https://github.com/MoonshotAI/kimi-code
+  editions:
+    - name: Moonshot China
+      service_scope: mainland-china
+      domains: [platform.moonshot.cn, api.moonshot.cn]
+    - name: Kimi International
+      service_scope: international
+      domains: [platform.kimi.ai, kimi.com]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: TypeScript Kimi Code CLI natively discovering SKILL.md Agent Skills and AGENTS.md project instructions.
+
+- id: deepseek-harness-skills
+  name: DeepSeek Harness Skills
+  organization: DeepSeek
+  service_scope: global
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://github.com/deepseek-ai/deepseek-harness
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official Cordis-based DeepSeek agent harness supporting open SKILL.md skills alongside its native MCP client plugin.
+
+- id: coze-skills
+  name: Coze Skills
+  organization: ByteDance / Coze
+  service_scope: mainland-china / international
+  tier: core
+  category: agent-host
+  skill_format: [platform-skills]
+  distribution: [marketplace, built-in]
+  official_links:
+    - https://www.coze.cn/
+    - https://www.coze.com/
+    - https://lite.trae.cn/
+  editions:
+    - name: Coze China / TRAE Lite
+      service_scope: mainland-china
+      domains: [coze.cn, space.coze.cn, lite.trae.cn]
+    - name: Coze International
+      service_scope: international
+      domains: [coze.com]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Platform-managed custom Skills and agent marketplace on Coze China / TRAE Lite and Coze International.
+
+- id: huawei-agentarts-skills
+  name: Huawei Cloud AgentArts Skills
+  organization: Huawei Cloud
+  service_scope: mainland-china
+  tier: core
+  category: agent-host
+  skill_format: [SKILL.md, platform-skills]
+  distribution: [marketplace, built-in]
+  official_links:
+    - https://www.huaweicloud.com/product/agentarts.html
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Rule + SKILL.md Skill + MCP architecture spanning Huawei Cloud AgentArts, CodeArts Agent, and ModelArts Studio.
+
+# ==============================================================================
+# 3. First-Party Service & Platform Skill Libraries
+# ==============================================================================
+
+- id: cloudflare-skills
+  name: Cloudflare Agent Skills
+  organization: Cloudflare
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, npx-skills, marketplace]
+  official_links:
+    - https://developers.cloudflare.com/agents/skills/
+  repo: https://github.com/cloudflare/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Cloudflare SKILL.md library for Workers, Agents SDK, and web frameworks installable via npx skills, gh skill, or plugin marketplaces.
+
+- id: stripe-skills
+  name: Stripe Agent Skills
+  organization: Stripe
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://docs.stripe.com/agents
+  repo: https://github.com/stripe/ai
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Stripe SKILL.md packages (`stripe-best-practices`, `stripe-docs`, `stripe-apps`) and agent plugins in `stripe/ai`.
+
+- id: supabase-skills
+  name: Supabase Agent Skills
+  organization: Supabase
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo, npx-skills]
+  official_links:
+    - https://supabase.com/docs/guides/ai-tools/ai-skills
+  repo: https://github.com/supabase/agent-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Supabase and Postgres best-practices SKILL.md packages installable via `npx skills add supabase/agent-skills`.
+
+- id: notion-skills
+  name: Notion Agent Skills & Plugins
+  organization: Notion
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, plugins-extensions]
+  distribution: [git-repo, npx-skills, marketplace]
+  official_links:
+    - https://developers.notion.com/docs/mcp
+    - https://github.com/makenotion/cursor-notion-plugin
+    - https://github.com/makenotion/claude-code-notion-plugin
+  repo: https://github.com/makenotion/skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Notion SKILL.md library plus first-party Cursor and Claude Code plugins pairing skills with `mcp.notion.com/mcp`.
+
+- id: figma-skills
+  name: Figma Agent Skills
+  organization: Figma
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://developers.figma.com/docs/figma-mcp-server/create-skills/
+  repo: https://github.com/figma/mcp-server-guide
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Figma SKILL.md workflows (`figma-use`, `figma-generate-design`, `figma-code-connect`, `figma-spec`) for the Figma MCP server.
+
+- id: salesforce-agentforce-skills
+  name: Salesforce Agentforce Skills
+  organization: Salesforce
+  service_scope: global
+  tier: core
+  category: vendor-skills
+  skill_format: [platform-skills]
+  distribution: [built-in]
+  official_links:
+    - https://developer.salesforce.com/blogs/2026/05/intent-driven-tool-selection-using-abilities-in-agentforce-vibes
+    - https://help.salesforce.com/s/articleView?id=ai.agent_mcp.htm&type=5
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Salesforce Agentforce Vibes Skills and Abilities paired with enterprise MCP tools.
+
+- id: sentry-skills
+  name: Sentry Agent Skills
+  organization: Sentry
+  service_scope: global
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [npx-skills]
+  official_links:
+    - https://docs.sentry.io/platforms/javascript/guides/cloudflare/tracing/instrumentation/ai-agents-module/
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official Sentry docs publish agent skills via `npx skills` for instrumenting AI Agent Monitoring in coding assistants.
+
+- id: minimax-skills
+  name: MiniMax Skills
+  organization: MiniMax
+  service_scope: mainland-china / international
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://www.minimax.io/
+    - https://platform.minimax.io/docs/guides/mcp-guide
+  repo: https://github.com/MiniMax-AI/skills
+  editions:
+    - name: MiniMax Mainland China
+      service_scope: mainland-china
+      domains: [platform.minimaxi.com, api.minimaxi.com]
+    - name: MiniMax International
+      service_scope: international
+      domains: [platform.minimax.io, api.minimax.io]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official MiniMax SKILL.md repository (`frontend-dev`, `minimax-pdf`, `minimax-xlsx`) paired with dual-region APIs and `mmx-cli`.
+
+- id: zhipu-glm-skills
+  name: Zhipu / Z.ai GLM Skills
+  organization: Zhipu AI / Z.ai
+  service_scope: mainland-china / international
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.bigmodel.cn/cn/coding-plan/mcp/vision-mcp-server
+    - https://docs.z.ai/guides/capabilities/mcp-call
+  repo: https://github.com/zai-org/GLM-skills
+  editions:
+    - name: Zhipu BigModel China
+      service_scope: mainland-china
+      domains: [docs.bigmodel.cn, open.bigmodel.cn]
+    - name: Z.ai International
+      service_scope: international
+      domains: [docs.z.ai, api.z.ai]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `zai-org/GLM-skills` repository complementing BigModel Managed Agents and Z.ai MCP capabilities.
+
+- id: modelscope-skills
+  name: ModelScope Skills
+  organization: ModelScope (Alibaba)
+  service_scope: mainland-china / international
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://modelscope.cn/mcp
+    - https://www.modelscope.ai/
+  repo: https://github.com/modelscope/modelscope-skills
+  editions:
+    - name: ModelScope China
+      service_scope: mainland-china
+      domains: [modelscope.cn]
+    - name: ModelScope International
+      service_scope: international
+      domains: [modelscope.ai]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `modelscope/modelscope-skills` repository (`ms-hub`, `ms-studio-deploy`) for coding agents interacting with ModelScope.
+
+- id: cloudbase-skills
+  name: Tencent CloudBase Skills
+  organization: Tencent Cloud / CloudBase
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://docs.cloudbase.net/ai/skill
+  repo: https://github.com/TencentCloudBase/cloudbase-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official CloudBase SKILL.md library for full-stack serverless backend, database, and mini-program cloud development.
+
+- id: feishu-lark-skills
+  name: Feishu / Lark CLI & Agent Skills
+  organization: ByteDance / Lark
+  service_scope: mainland-china / international
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, npx-skills, cli-package]
+  official_links:
+    - https://open.feishu.cn/document/no_class/mcp-archive/feishu-cli-installation-guide.md
+  repo: https://github.com/larksuite/cli
+  editions:
+    - name: Feishu
+      service_scope: mainland-china
+      domains: [open.feishu.cn, accounts.feishu.cn]
+    - name: Lark
+      service_scope: international
+      domains: [open.larksuite.com, accounts.larksuite.com]
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `@larksuite/cli` packaging 200+ commands and 20+ domain Agent Skills across chat, docs, base, calendar, mail, and tasks.
+
+- id: dingtalk-workspace-skills
+  name: DingTalk Workspace CLI & Skills
+  organization: Alibaba / DingTalk
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://open.dingtalk.com/document/ai-dev/dingtalk-server-api-mcp-overview
+  repo: https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official open-source DingTalk Workspace CLI (`dws`) bundling native Agent Skills for enterprise workspace automation.
+
+- id: wecom-cli-skills
+  name: WeCom CLI & Agent Skills
+  organization: Tencent / WeCom
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo, npx-skills, cli-package]
+  official_links:
+    - https://github.com/WecomTeam/wecom-cli/blob/main/docs/skills.md
+  repo: https://github.com/WecomTeam/wecom-cli
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `@wecom/cli` with built-in Agent Skills for messages, docs, smart sheets, calendar, meetings, mail, and contacts.
+
+- id: wechat-read-skill
+  name: WeChat Read Skill
   organization: Tencent / WeChat Read
   service_scope: mainland-china
-  category: official-agent-skills
-  skill_format:
-    - downloadable-skill-zip
-    - api-key
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, downloadable-package]
+  distribution: [git-repo, npx-skills, zip-download]
   official_links:
     - https://weread.qq.com/r/weread-skills
     - https://cdn.weread.qq.com/skills/weread-skills.zip
+  repo: https://github.com/Tencent/WeChatReading
   evidence_level: A
-  last_checked: 2026-05-20
-  notes: Official WeChat Read Skill connects an AI assistant to a user's reading records, bookshelf, reading stats, notes, highlights, book search, and recommendations through an API key.
+  last_checked: 2026-12-17
+  notes: Official WeChat Read Skill (zip download and `Tencent/WeChatReading` GitHub repo) connecting agents to bookshelf, notes, highlights, and stats.
+
+- id: wechat-pay-skills
+  name: WeChat Pay Skills
+  organization: Tencent / WeChat Pay
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [git-repo]
+  official_links:
+    - https://yuanqi.tencent.com/guide/wechat-pay-mcp-plugin
+  repo: https://github.com/wechatpay-apiv3/wechatpay-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official `wechatpay-apiv3/wechatpay-skills` library providing APIv3 integration skills, security audits, and order/refund CLI diagnostics.
+
+- id: wechat-miniprogram-skills
+  name: WeChat Mini Program DevTools & AI Mode Skills
+  organization: Tencent / WeChat
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills]
+  distribution: [built-in, git-repo]
+  official_links:
+    - https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools-skills.html
+  repo: https://github.com/wechat-miniprogram/ai-mode-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official built-in `miniprogram-dev-skill` inside WeChat Developer Tools plus `wechat-miniprogram/ai-mode-skills` for Mini Program development.
+
+- id: tencent-meeting-skills
+  name: Tencent Meeting AI Skills
+  organization: Tencent / Tencent Meeting
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, cli-skills, mcp-backed-skills]
+  distribution: [git-repo, cli-package]
+  official_links:
+    - https://meeting.tencent.com/ai-skill/
+    - https://cloud.tencent.com/document/product/1095/
+  repo: https://github.com/tencentcloud/tencentmeeting-cli
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Tencent Meeting AI Skill token portal and open-source CLI supporting scheduling, transcripts, and AI minutes.
+
+- id: didi-skills
+  name: DiDi Skills
+  organization: DiDi
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md, mcp-backed-skills]
+  distribution: [marketplace]
+  official_links:
+    - https://mcp.didichuxing.com/claw
+    - https://clawhub.ai/didi/didi-ride-skill-official
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official lightweight ride-hailing and maps Agent Skills built on top of the DiDi MCP Server.
+
+- id: amap-skills
+  name: AMap Agent Skills
+  organization: AutoNavi / AMap
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://lbs.amap.com/api/mcp-server/summary
+    - https://github.com/AMap-Web/amap-lbs-skill
+  repo: https://github.com/AMap-Web/amap-skills
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official AMap location and LBS Agent Skills repositories (`amap-skills`, `amap-lbs-skill`) complementing AMap MCP.
+
+- id: baidu-netdisk-skills
+  name: Baidu Netdisk Skills
+  organization: Baidu / Baidu Netdisk
+  service_scope: mainland-china
+  tier: core
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://pan.baidu.com/apaastobui/developer#/developer/skill
+  repo: https://github.com/baidu-netdisk/bdpan-storage
+  evidence_level: A
+  last_checked: 2026-12-17
+  notes: Official Baidu Netdisk storage Agent Skills (`baidu-netdisk/bdpan-storage`) and developer portal for cloud file operations.
+
+- id: meituan-paotui-skill
+  name: Meituan Paotui Skill
+  organization: Meituan
+  service_scope: mainland-china
+  tier: ecosystem
+  category: vendor-skills
+  skill_format: [SKILL.md]
+  distribution: [git-repo]
+  official_links:
+    - https://github.com/meituan/MT-Paotui-For-Client
+  evidence_level: B
+  last_checked: 2026-12-17
+  notes: Official Meituan open-source SKILL.md client skill for Meituan Paotui errands; consumer Waimai/Dianping skills remain community-only.
